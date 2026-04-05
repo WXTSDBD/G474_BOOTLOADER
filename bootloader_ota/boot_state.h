@@ -29,7 +29,7 @@ boot_state_t boot_state_get(void);
 /** Short ASCII name for UART / telemetry (goal 7). */
 const char *boot_state_str(boot_state_t s);
 
-/** Run full cold-boot flow (same behavior as previous main USER block). @a work_buf size >= BOOT_MAX_BIN_SIZE. */
+/** Run full cold-boot flow. @a work_buf must be at least @ref BOOT_OTA_PAGE_SIZE (paged UART). */
 void boot_state_run(uint8_t *work_buf);
 
 #endif /* BOOT_STATE_H */

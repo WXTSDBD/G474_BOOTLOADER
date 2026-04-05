@@ -2,22 +2,22 @@
 #include "boot_config.h"
 #include "boot_layout.h"
 #include "boot_log.h"
-#include "fpt.h"
+#include "boot_meta.h"
+#include "ext_ota_layout.h"
+#include "ext_ota_storage.h"
+#include "ota_image.h"
+#include "w25qxx.h"
 
 #include "stm32g4xx_hal.h"
 #include "usart.h"
 
 #include <stdbool.h>
+#include <stdio.h>
 #include <string.h>
 
 static void paged_tx_u8(uint8_t b)
 {
     (void)HAL_UART_Transmit(&huart3, &b, 1U, 1000U);
-}
-
-static uint32_t paged_slot_base(uint8_t slot_id)
-{
-    return (slot_id == 0U) ? BOOT_SLOT_A_START : BOOT_SLOT_B_START;
 }
 
 static bool paged_hdr_valid(const ota_paged_hdr_t *h)
@@ -34,27 +34,90 @@ static bool paged_hdr_valid(const ota_paged_hdr_t *h)
     if (h->bin_len == 0U) {
         return false;
     }
-    uint32_t cap = (h->slot == 0U) ? BOOT_SLOT_A_SIZE : BOOT_SLOT_B_SIZE;
-    if (h->bin_len > cap) {
+    if (h->bin_len < OTA_IMAGE_HEADER_SIZE) {
+        return false;
+    }
+    if (h->bin_len > EXT_OTA_SLOT_SIZE) {
         return false;
     }
     return true;
 }
 
-/** After full valid header: erase, first ACK, pages, END. */
+static void paged_log_ext_verify(uint8_t ext_slot, uint32_t bin_len)
+{
+    uint8_t head[8];
+    uint8_t tail[8];
+    char line[96];
+
+    if (bin_len == 0U) {
+        return;
+    }
+    (void)memset(head, 0, sizeof(head));
+    (void)memset(tail, 0, sizeof(tail));
+
+    uint32_t nhead = (bin_len < 8U) ? bin_len : 8U;
+    if (!ExtOtaStorage_Read(&hflash, ext_slot, 0U, head, nhead)) {
+        boot_log("[ext_ota] verify: read head FAIL\r\n");
+        return;
+    }
+    {
+        size_t pos = 0U;
+        int n = snprintf(line + pos, sizeof(line) - pos, "[ext_ota] verify: head@0 (%lu B) ", (unsigned long)nhead);
+        if (n > 0) {
+            pos += (size_t)n;
+        }
+        for (uint32_t i = 0U; i < nhead && pos + 3U < sizeof(line); i++) {
+            n = snprintf(line + pos, sizeof(line) - pos, "%02X", (unsigned)head[i]);
+            if (n > 0) {
+                pos += (size_t)n;
+            }
+        }
+        (void)snprintf(line + pos, sizeof(line) - pos, "\r\n");
+        boot_log("%s", line);
+    }
+
+    if (bin_len > 8U) {
+        uint32_t off = bin_len - 8U;
+        if (!ExtOtaStorage_Read(&hflash, ext_slot, off, tail, 8U)) {
+            boot_log("[ext_ota] verify: read tail FAIL\r\n");
+            return;
+        }
+        (void)snprintf(line, sizeof(line),
+                       "[ext_ota] verify: tail@%lu %02X%02X%02X%02X %02X%02X%02X%02X\r\n", (unsigned long)off,
+                       (unsigned)tail[0], (unsigned)tail[1], (unsigned)tail[2], (unsigned)tail[3],
+                       (unsigned)tail[4], (unsigned)tail[5], (unsigned)tail[6], (unsigned)tail[7]);
+        boot_log("%s", line);
+    }
+}
+
+/** After full valid header: erase ext slot, ACK, pages, END. */
 static download_result_t paged_run_programming_session(const ota_paged_hdr_t *hdr, uint8_t *page_buf,
                                                        uint8_t *slot_out)
 {
-    /* Do not ACK yet: host must not send data pages until erase completes. */
+    const uint8_t ext_slot = EXT_OTA_PAGED_DEST_SLOT;
+    uint32_t abs0 = ext_ota_slot_base(ext_slot);
 
-    uint32_t dst = paged_slot_base(hdr->slot);
+    if (!ExtOtaStorage_SlotValid(ext_slot)) {
+        boot_log("[paged->ext] bad EXT_OTA_PAGED_DEST_SLOT\r\n");
+        paged_tx_u8(OTA_PAGED_NACK);
+        return DOWNLOAD_ERR_PAGED_HEADER;
+    }
+
     uint32_t n_pages = (hdr->bin_len + (uint32_t)BOOT_OTA_PAGE_SIZE - 1U) / (uint32_t)BOOT_OTA_PAGE_SIZE;
-    boot_log("[paged] hdr ok slot=%u dst=0x%08lX bin_len=%lu pages=%lu -> erase\r\n", (unsigned)hdr->slot,
-             (unsigned long)dst, (unsigned long)hdr->bin_len, (unsigned long)n_pages);
 
-    boot_log("[paged] erasing %lu B...\r\n", (unsigned long)hdr->bin_len);
-    fpt_erase_range(dst, hdr->bin_len);
-    boot_log("[paged] programming...\r\n");
+    boot_log("[paged->ext] hdr host_slot=%u dest_ext=%u abs=0x%08lX bin_len=%lu pages=%lu\r\n",
+             (unsigned)hdr->slot, (unsigned)ext_slot, (unsigned long)abs0, (unsigned long)hdr->bin_len,
+             (unsigned long)n_pages);
+    boot_log("[paged->ext] erasing SPI NOR slot %u (%lu B)...\r\n", (unsigned)ext_slot,
+             (unsigned long)EXT_OTA_SLOT_SIZE);
+
+    if (!ExtOtaStorage_EraseSlot(&hflash, ext_slot)) {
+        boot_log("[paged->ext] EraseSlot FAIL\r\n");
+        paged_tx_u8(OTA_PAGED_NACK);
+        return DOWNLOAD_ERR_OTA_FLASH_FAILED;
+    }
+
+    boot_log("[paged->ext] programming to external flash (full .ota: OTA magic @ SPI+0)...\r\n");
 
     paged_tx_u8(OTA_PAGED_ACK);
 
@@ -66,18 +129,36 @@ static download_result_t paged_run_programming_session(const ota_paged_hdr_t *hd
             return DOWNLOAD_ERR_PAGED_PAGE;
         }
 
+        if (i == 0U) {
+            uint32_t mg = (uint32_t)page_buf[0] | ((uint32_t)page_buf[1] << 8U) | ((uint32_t)page_buf[2] << 16U)
+                          | ((uint32_t)page_buf[3] << 24U);
+            if (mg != OTA_IMAGE_MAGIC) {
+                boot_log("[paged->ext] first page must start with OTA_IMAGE_MAGIC (full .ota from pack_ota.py)\r\n");
+                paged_tx_u8(OTA_PAGED_NACK);
+                return DOWNLOAD_ERR_PAGED_PAGE;
+            }
+        }
+
         uint32_t offset = i * (uint32_t)BOOT_OTA_PAGE_SIZE;
         uint32_t chunk = hdr->bin_len - offset;
         if (chunk > (uint32_t)BOOT_OTA_PAGE_SIZE) {
             chunk = (uint32_t)BOOT_OTA_PAGE_SIZE;
         }
-        fpt_program_region(page_buf, dst + offset, chunk);
+
+        if (!ExtOtaStorage_Write(&hflash, ext_slot, offset, page_buf, chunk)) {
+            boot_log("[paged->ext] write FAIL page %lu off=%lu\r\n", (unsigned long)(i + 1U),
+                     (unsigned long)offset);
+            paged_tx_u8(OTA_PAGED_NACK);
+            return DOWNLOAD_ERR_OTA_FLASH_FAILED;
+        }
 
         paged_tx_u8(OTA_PAGED_ACK);
-        boot_log("[paged] page %lu/%lu programmed\r\n", (unsigned long)(i + 1U), (unsigned long)n_pages);
+        boot_log("[paged->ext] page %lu/%lu -> ext off=%lu (%lu B)\r\n", (unsigned long)(i + 1U),
+                 (unsigned long)n_pages, (unsigned long)offset, (unsigned long)chunk);
     }
 
-    boot_log("flash program done\r\n");
+    boot_log("[paged->ext] program done; readback check\r\n");
+    paged_log_ext_verify(ext_slot, hdr->bin_len);
 
     uint8_t endb = 0U;
     if (HAL_UART_Receive(&huart3, &endb, 1U, (uint32_t)BOOT_PAGED_CHUNK_TIMEOUT_MS) != HAL_OK) {
@@ -92,8 +173,20 @@ static download_result_t paged_run_programming_session(const ota_paged_hdr_t *hd
     }
 
     paged_tx_u8(OTA_PAGED_ACK);
-    *slot_out = hdr->slot;
-    boot_log("[paged] END ok, session complete\r\n");
+    *slot_out = ext_slot;
+
+    {
+        boot_meta_t bm;
+        (void)boot_meta_load(&bm);
+        bm.upgrade_state = BOOT_EXT_UPGRADE_PENDING;
+        bm.ext_staged_len = hdr->bin_len;
+        bm.ext_staged_slot = ext_slot;
+        boot_meta_commit(&bm);
+        boot_log("[ext_ota] meta: PENDING install next boot (len=%lu SPI slot %u)\r\n",
+                 (unsigned long)hdr->bin_len, (unsigned)ext_slot);
+    }
+
+    boot_log("[paged->ext] END ok; staged on SPI slot %u (install from SPI on next boot)\r\n", (unsigned)ext_slot);
     return DOWNLOAD_OK;
 }
 
@@ -119,7 +212,8 @@ download_result_t download_paged_receive_after_magic_prefix(const uint8_t magic_
     }
 
     if (!paged_hdr_valid(&hdr)) {
-        boot_log("[paged] bad header (magic/ver/slot/len)\r\n");
+        boot_log("[paged] bad header (magic/ver/slot/len; max %lu B on SPI)\r\n",
+                 (unsigned long)EXT_OTA_SLOT_SIZE);
         paged_tx_u8(OTA_PAGED_NACK);
         return DOWNLOAD_ERR_PAGED_HEADER;
     }
@@ -146,7 +240,8 @@ download_result_t download_paged_receive_and_program(uint8_t *page_buf, uint8_t 
     }
 
     if (!paged_hdr_valid(&hdr)) {
-        boot_log("[paged] bad header (magic/ver/slot/len)\r\n");
+        boot_log("[paged] bad header (magic/ver/slot/len; max %lu B on SPI)\r\n",
+                 (unsigned long)EXT_OTA_SLOT_SIZE);
         paged_tx_u8(OTA_PAGED_NACK);
         return DOWNLOAD_ERR_PAGED_HEADER;
     }

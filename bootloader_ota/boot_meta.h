@@ -17,32 +17,37 @@
 #define BOOT_META_MAGIC   (0xB007A51EU)
 #define BOOT_META_VERSION (1U)
 
-/** Slot id for @c active_slot / @c pending_slot (phase 5+). */
+/** @c active_slot: only @ref BOOT_META_SLOT_A is used (single internal app region). */
 #define BOOT_META_SLOT_A  (0U)
+/** Legacy id; normalized to A on load. */
 #define BOOT_META_SLOT_B  (1U)
 #define BOOT_META_SLOT_NONE (0xFFU)
 
-/**
- * @c ota_target_slot: next UART OTA programs this slot (0=A, 1=B).
- * @c BOOT_OTA_TARGET_USE_INACTIVE: ignore field; OTA targets inactive slot (legacy).
- */
+/** Reserved; single-slot images always program slot A. */
 #define BOOT_OTA_TARGET_USE_INACTIVE (0xFFU)
+
+/** No pending external-SPI install. */
+#define BOOT_EXT_UPGRADE_IDLE (0U)
+/** Paged image stored on SPI NOR; bootloader will copy to internal slot on next boot. */
+#define BOOT_EXT_UPGRADE_PENDING (0xE51A0001U)
 
 /**
  * Packed layout: @c update_flag at byte offset 0xFC (252) from page base = BOOT_UPDATE_FLAG_ADDR.
- * Total 256 bytes; rest of metadata page reserved for future fields.
+ * Total 256 bytes.
  */
 #pragma pack(push, 1)
 typedef struct {
     uint32_t magic;
     uint32_t version;
-    uint8_t active_slot;
-    uint8_t pending_slot;
+    uint8_t active_slot;   /**< Always 0 (A); legacy flash may hold 1 — bootloader normalizes to 0. */
+    uint8_t pending_slot;  /**< Unused (always @ref BOOT_META_SLOT_NONE). */
     uint8_t boot_attempts;
     uint8_t health_ok;
     uint32_t upgrade_state;
     uint8_t ota_target_slot;
-    uint8_t reserved[0xFCU - 16U - 1U];
+    uint32_t ext_staged_len; /**< Bytes on external SPI (paged payload); 0 if none. */
+    uint8_t ext_staged_slot; /**< SPI slot 0/1 (see @ref EXT_OTA_PAGED_DEST_SLOT). */
+    uint8_t reserved[230];
     uint32_t update_flag;
 } boot_meta_t;
 #pragma pack(pop)

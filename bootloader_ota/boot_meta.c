@@ -1,6 +1,7 @@
 #include "boot_meta.h"
 #include "boot_config.h"
 #include "boot_log.h"
+#include "ext_ota_layout.h"
 #include "fpt.h"
 
 #include "stm32g4xx_hal.h"
@@ -15,6 +16,7 @@
 
 typedef char boot_meta_size_chk[(sizeof(boot_meta_t) == 256U) ? 1 : -1];
 typedef char boot_meta_off_chk[(offsetof(boot_meta_t, update_flag) == 0xFCU) ? 1 : -1];
+typedef char boot_meta_ext_chk[(offsetof(boot_meta_t, ext_staged_len) == 17U) ? 1 : -1];
 
 void boot_meta_default(boot_meta_t *out)
 {
@@ -28,8 +30,10 @@ void boot_meta_default(boot_meta_t *out)
     out->pending_slot = BOOT_META_SLOT_NONE;
     out->boot_attempts = 0U;
     out->health_ok = 0U;
-    out->upgrade_state = 0U;
+    out->upgrade_state = BOOT_EXT_UPGRADE_IDLE;
     out->ota_target_slot = BOOT_OTA_TARGET_USE_INACTIVE;
+    out->ext_staged_len = 0U;
+    out->ext_staged_slot = 0U;
     memset(out->reserved, 0, sizeof(out->reserved));
     out->update_flag = 0xFFFFFFFFU;
 }
@@ -43,9 +47,29 @@ bool boot_meta_load(boot_meta_t *out)
     memcpy(out, (const void *)BOOT_METADATA_PAGE_START, sizeof(boot_meta_t));
 
     if (out->magic == BOOT_META_MAGIC && out->version == BOOT_META_VERSION) {
+        if (out->active_slot == BOOT_META_SLOT_B) {
+            boot_log("[meta] normalize active_slot B -> A (single-slot)\r\n");
+            out->active_slot = BOOT_META_SLOT_A;
+        }
+        if (out->pending_slot != BOOT_META_SLOT_NONE) {
+            out->pending_slot = BOOT_META_SLOT_NONE;
+        }
         if (out->ota_target_slot != BOOT_META_SLOT_A && out->ota_target_slot != BOOT_META_SLOT_B
             && out->ota_target_slot != BOOT_OTA_TARGET_USE_INACTIVE) {
             out->ota_target_slot = BOOT_OTA_TARGET_USE_INACTIVE;
+        }
+        if (out->ext_staged_slot > 1U) {
+            out->ext_staged_slot = 0U;
+        }
+        if (out->upgrade_state != BOOT_EXT_UPGRADE_PENDING) {
+            out->ext_staged_len = 0U;
+            out->ext_staged_slot = 0U;
+        } else if (out->ext_staged_len == 0U || out->ext_staged_len > EXT_OTA_SLOT_SIZE) {
+            boot_log("[ext_ota] meta: invalid ext_staged_len %lu, clear pending\r\n",
+                     (unsigned long)out->ext_staged_len);
+            out->upgrade_state = BOOT_EXT_UPGRADE_IDLE;
+            out->ext_staged_len = 0U;
+            out->ext_staged_slot = 0U;
         }
         return true;
     }
@@ -69,7 +93,9 @@ void boot_meta_dump(const boot_meta_t *m, bool valid_from_flash)
     boot_log("  active_slot %u pending %u attempts %u health_ok %u upgrade_state 0x%08lX\r\n",
              (unsigned)m->active_slot, (unsigned)m->pending_slot, (unsigned)m->boot_attempts,
              (unsigned)m->health_ok, (unsigned long)m->upgrade_state);
-    boot_log("  ota_target_slot %u (255=use inactive)\r\n", (unsigned)m->ota_target_slot);
+    boot_log("  ext_staged: len %lu SPI slot %u\r\n", (unsigned long)m->ext_staged_len,
+             (unsigned)m->ext_staged_slot);
+    boot_log("  ota_target_slot %u (legacy; single internal slot A)\r\n", (unsigned)m->ota_target_slot);
     boot_log("  update_flag 0x%08lX @ meta+0xFC\r\n", (unsigned long)m->update_flag);
 }
 

@@ -6,9 +6,12 @@
 #include "boot_state.h"
 #include "cpu_boot.h"
 #include "download.h"
+#include "ext_ota_layout.h"
+#include "ext_ota_storage.h"
 #include "fpt.h"
 #include "ota_image.h"
 #include "paged_download.h"
+#include "w25qxx.h"
 
 #include "stm32g4xx_hal.h"
 #include "usart.h"
@@ -17,102 +20,179 @@
 
 #include <string.h>
 
-/** Inactive slot = the other of A/B from normalized active_slot. */
-static uint8_t service_inactive_slot_id(const boot_meta_t *meta)
+bool service_slot_id_valid(uint8_t slot_id);
+static void service_ota_commit_after_install(void);
+
+/** Stream SPI -> internal flash in @ref BOOT_OTA_PAGE_SIZE chunks (no full-image RAM). */
+static uint8_t s_install_chunk[BOOT_OTA_PAGE_SIZE];
+
+/**
+ * SPI must contain a full .ota file: 32-byte @ref OTA_IMAGE_MAGIC header + payload (scheme A).
+ * No CRC verification on stream path (same as previous note in header).
+ * @return false if layout invalid or not OTA-wrapped
+ */
+static bool ext_ota_spi_probe_layout(uint8_t spi_slot, uint32_t staged_total, uint32_t *spi_payload_off_out,
+                                     uint32_t *payload_len_out)
 {
-    uint8_t act = meta->active_slot;
-    if (!service_slot_id_valid(act)) {
-        act = BOOT_META_SLOT_A;
+    uint8_t hdr[OTA_IMAGE_HEADER_SIZE];
+
+    if (staged_total < OTA_IMAGE_HEADER_SIZE || staged_total > EXT_OTA_SLOT_SIZE) {
+        boot_log("[ext_ota] stream: staged len %lu invalid (need %u..%lu for full .ota)\r\n",
+                 (unsigned long)staged_total, (unsigned)OTA_IMAGE_HEADER_SIZE, (unsigned long)EXT_OTA_SLOT_SIZE);
+        return false;
     }
-    return (act == BOOT_META_SLOT_A) ? BOOT_META_SLOT_B : BOOT_META_SLOT_A;
+
+    if (!ExtOtaStorage_Read(&hflash, spi_slot, 0U, hdr, OTA_IMAGE_HEADER_SIZE)) {
+        boot_log("[ext_ota] stream: SPI read header FAIL\r\n");
+        return false;
+    }
+
+    const ota_image_header_t *h = (const ota_image_header_t *)(const void *)hdr;
+    if (h->magic != OTA_IMAGE_MAGIC) {
+        boot_log("[ext_ota] stream: not OTA-wrapped (need full .ota from pack_ota.py on SPI offset 0)\r\n");
+        return false;
+    }
+
+    if (h->hdr_version != OTA_IMAGE_HEADER_VERSION) {
+        boot_log("[ext_ota] stream: bad OTA hdr_version\r\n");
+        return false;
+    }
+    if (h->target_slot != BOOT_META_SLOT_A) {
+        boot_log("[ext_ota] stream: OTA target_slot must be 0 (A)\r\n");
+        return false;
+    }
+    if (h->payload_size == 0U || OTA_IMAGE_HEADER_SIZE + h->payload_size > staged_total) {
+        boot_log("[ext_ota] stream: bad payload_size vs staged %lu\r\n", (unsigned long)staged_total);
+        return false;
+    }
+    if (h->payload_size > BOOT_SLOT_A_SIZE) {
+        boot_log("[ext_ota] stream: payload %lu B > internal app cap %lu\r\n", (unsigned long)h->payload_size,
+                 (unsigned long)BOOT_SLOT_A_SIZE);
+        return false;
+    }
+    if ((h->flags & 1U) != 0U) {
+        boot_log("[ext_ota] stream: note: CRC flag set — not verified in stream install\r\n");
+    }
+
+    *spi_payload_off_out = OTA_IMAGE_HEADER_SIZE;
+    *payload_len_out = h->payload_size;
+    boot_log("[ext_ota] stream: OTA payload %lu B -> 0x%08lX\r\n", (unsigned long)*payload_len_out,
+             (unsigned long)BOOT_SLOT_A_START);
+    return true;
 }
 
 /**
- * Phase 5 step 2: pick application entry address from meta.
- * Prefer pending_slot when it is A/B and its vector table is valid (trial boot).
- * Otherwise use active_slot (invalid id -> slot A). Sets *jump_base_out to 0 if none.
+ * SPI NOR staged full .ota -> internal slot A by pages. Clears ext pending meta on success.
  */
+static bool service_ext_ota_try_install_from_spi(const boot_meta_t *pending)
+{
+    if (pending->ext_staged_len == 0U || pending->ext_staged_len > EXT_OTA_SLOT_SIZE) {
+        boot_log("[ext_ota] install: bad staged len %lu\r\n", (unsigned long)pending->ext_staged_len);
+        return false;
+    }
+    if (pending->ext_staged_slot > 1U) {
+        return false;
+    }
+
+    uint32_t spi_off = 0U;
+    uint32_t payload_len = 0U;
+
+    if (!ext_ota_spi_probe_layout(pending->ext_staged_slot, pending->ext_staged_len, &spi_off, &payload_len)) {
+        boot_log("[ext_ota] install: layout probe FAILED\r\n");
+        return false;
+    }
+
+    uint32_t dst = BOOT_SLOT_A_START;
+    uint32_t cap = BOOT_SLOT_A_SIZE;
+
+    if (payload_len > cap) {
+        boot_log("[ext_ota] install: payload %lu B > cap %lu\r\n", (unsigned long)payload_len,
+                 (unsigned long)cap);
+        return false;
+    }
+
+    boot_log("[ext_ota] stream: erase+prog dst=0x%08lX len=%lu chunk=%u\r\n", (unsigned long)dst,
+             (unsigned long)payload_len, (unsigned)BOOT_OTA_PAGE_SIZE);
+    BoardLed_SetMode(BOARD_LED_MODE_OTA_FLASHING);
+    fpt_erase_range(dst, payload_len);
+
+    for (uint32_t pos = 0U; pos < payload_len; ) {
+        uint32_t n = payload_len - pos;
+        if (n > BOOT_OTA_PAGE_SIZE) {
+            n = BOOT_OTA_PAGE_SIZE;
+        }
+        if (!ExtOtaStorage_Read(&hflash, pending->ext_staged_slot, spi_off + pos, s_install_chunk, n)) {
+            boot_log("[ext_ota] stream: SPI read @%lu FAIL\r\n", (unsigned long)pos);
+            return false;
+        }
+        fpt_program_region(s_install_chunk, dst + pos, n);
+        pos += n;
+        if ((pos % (BOOT_OTA_PAGE_SIZE * 8U)) == 0U || pos == payload_len) {
+            boot_log("[ext_ota] stream: prog %lu / %lu B\r\n", (unsigned long)pos, (unsigned long)payload_len);
+        }
+    }
+
+    boot_log("[ext_ota] stream: internal flash program done\r\n");
+    service_ota_commit_after_install();
+
+    boot_meta_t m;
+    (void)boot_meta_load(&m);
+    m.upgrade_state = BOOT_EXT_UPGRADE_IDLE;
+    m.ext_staged_len = 0U;
+    m.ext_staged_slot = 0U;
+    boot_meta_commit(&m);
+    boot_log("[ext_ota] install: SUCCESS (stream), SPI pending cleared\r\n");
+    return true;
+}
+
+/** Single internal app @ref BOOT_SLOT_A_START; vector-check. Sets *jump_base_out to 0 if none. */
 static void service_pick_boot_base(const boot_meta_t *meta, uint32_t *jump_base_out)
 {
-    uint32_t jump_base = 0U;
+    (void)meta;
 
-    if (meta == NULL || jump_base_out == NULL) {
+    if (jump_base_out == NULL) {
         return;
     }
     *jump_base_out = 0U;
 
-    if (service_slot_id_valid(meta->pending_slot)) {
-        uint32_t pb = service_slot_base(meta->pending_slot);
-        if (cpu_boot_is_app_vector_valid(pb)) {
-            jump_base = pb;
-            boot_log("[ab] trial pending slot=%u base=0x%08lX\r\n", (unsigned)meta->pending_slot,
-                     (unsigned long)pb);
-        } else {
-            boot_log("[ab] pending slot=%u base=0x%08lX vector invalid, try active\r\n",
-                     (unsigned)meta->pending_slot, (unsigned long)pb);
-        }
+    uint32_t ab = BOOT_SLOT_A_START;
+    if (cpu_boot_is_app_vector_valid(ab)) {
+        *jump_base_out = ab;
+        boot_log("[boot] jump app base=0x%08lX\r\n", (unsigned long)ab);
+    } else {
+        boot_log("[boot] no valid vector at 0x%08lX\r\n", (unsigned long)ab);
     }
-
-    if (jump_base == 0U) {
-        uint8_t act = meta->active_slot;
-        if (!service_slot_id_valid(act)) {
-            boot_log("[ab] active_slot=%u invalid, use slot A\r\n", (unsigned)act);
-            act = BOOT_META_SLOT_A;
-        }
-        uint32_t ab = service_slot_base(act);
-        if (cpu_boot_is_app_vector_valid(ab)) {
-            jump_base = ab;
-            boot_log("[ab] boot active slot=%u base=0x%08lX\r\n", (unsigned)act, (unsigned long)ab);
-        } else {
-            boot_log("[ab] active slot=%u base=0x%08lX vector invalid\r\n", (unsigned)act,
-                     (unsigned long)ab);
-        }
-    }
-
-    *jump_base_out = jump_base;
 }
 
 bool service_slot_id_valid(uint8_t slot_id)
 {
-    return (slot_id == BOOT_META_SLOT_A || slot_id == BOOT_META_SLOT_B) ? true : false;
+    return (slot_id == BOOT_META_SLOT_A) ? true : false;
 }
 
 uint32_t service_slot_base(uint8_t slot_id)
 {
-    switch (slot_id) {
-    case BOOT_META_SLOT_A:
+    if (slot_id == BOOT_META_SLOT_A) {
         return BOOT_SLOT_A_START;
-    case BOOT_META_SLOT_B:
-        return BOOT_SLOT_B_START;
-    default:
-        return 0U;
     }
+    return 0U;
 }
 
 uint32_t service_slot_size(uint8_t slot_id)
 {
-    switch (slot_id) {
-    case BOOT_META_SLOT_A:
+    if (slot_id == BOOT_META_SLOT_A) {
         return BOOT_SLOT_A_SIZE;
-    case BOOT_META_SLOT_B:
-        return BOOT_SLOT_B_SIZE;
-    default:
-        return 0U;
     }
+    return 0U;
 }
 
 void service_log_boot_banner(void)
 {
     boot_log("bootloader start\r\n");
     boot_log("VTOR (early): 0x%lX\r\n", (unsigned long)SCB->VTOR);
-    boot_log("phase0 layout: OTA slot max %lu B, metadata page 0x%08lX\r\n",
+    boot_log("phase0 layout: internal app max %lu B, metadata page 0x%08lX\r\n",
              (unsigned long)BOOT_APP_SLOT_SIZE_MAX, (unsigned long)BOOT_METADATA_PAGE_START);
-    boot_log("[slot] A 0x%08lX %lu B | B 0x%08lX %lu B | contiguous to meta: %lu B\r\n",
-             (unsigned long)service_slot_base(BOOT_META_SLOT_A),
-             (unsigned long)service_slot_size(BOOT_META_SLOT_A),
-             (unsigned long)service_slot_base(BOOT_META_SLOT_B),
-             (unsigned long)service_slot_size(BOOT_META_SLOT_B),
-             (unsigned long)BOOT_APP_SLOT_SIZE_MAX);
+    boot_log("[slot] app 0x%08lX %lu B (SPI holds full .ota; stream install strips 32 B hdr)\r\n",
+             (unsigned long)BOOT_SLOT_A_START, (unsigned long)BOOT_SLOT_A_SIZE);
 
     boot_meta_t meta;
     bool meta_ok = boot_meta_load(&meta);
@@ -122,6 +202,26 @@ void service_log_boot_banner(void)
 void service_handle_reset_boot_decision(void)
 {
     boot_meta_t meta;
+    (void)boot_meta_load(&meta);
+
+    if (meta.upgrade_state == BOOT_EXT_UPGRADE_PENDING && meta.ext_staged_len > 0U
+        && meta.ext_staged_len <= EXT_OTA_SLOT_SIZE) {
+        boot_log("[ext_ota] pending install: SPI slot %u, %lu B -> internal A\r\n",
+                 (unsigned)meta.ext_staged_slot, (unsigned long)meta.ext_staged_len);
+        if (service_ext_ota_try_install_from_spi(&meta)) {
+            boot_log("[ext_ota] cold reset after install\r\n");
+            HAL_NVIC_SystemReset();
+            while (1) {
+            }
+        }
+        boot_log("[ext_ota] install FAILED; clearing SPI pending in meta\r\n");
+        (void)boot_meta_load(&meta);
+        meta.upgrade_state = BOOT_EXT_UPGRADE_IDLE;
+        meta.ext_staged_len = 0U;
+        meta.ext_staged_slot = 0U;
+        boot_meta_commit(&meta);
+    }
+
     (void)boot_meta_load(&meta);
 
     boot_log("update flag (meta @+0xFC): 0x%lX\r\n", (unsigned long)meta.update_flag);
@@ -139,58 +239,8 @@ void service_handle_reset_boot_decision(void)
         if (jump_base != 0U) {
 #if BOOT_GOAL4_ENABLE
             if (meta.boot_attempts >= (uint8_t)BOOT_MAX_BOOT_ATTEMPTS) {
-                const bool trial_pending = service_slot_id_valid(meta.pending_slot);
-
-                if (trial_pending) {
-                    boot_log("[ab] rollback: pending_slot %u -> NONE (goal4 max, trial abandoned)\r\n",
-                             (unsigned)meta.pending_slot);
-                    meta.pending_slot = BOOT_META_SLOT_NONE;
-                }
-
-                uint8_t act = meta.active_slot;
-                if (!service_slot_id_valid(act)) {
-                    act = BOOT_META_SLOT_A;
-                }
-
-                uint32_t rollback_base = 0U;
-                bool change_active = false;
-                uint8_t new_active = act;
-
-                if (trial_pending) {
-                    uint32_t ab = service_slot_base(act);
-                    if (cpu_boot_is_app_vector_valid(ab)) {
-                        rollback_base = ab;
-                        boot_log("[ab] rollback: boot previous active slot=%u base=0x%08lX\r\n",
-                                 (unsigned)act, (unsigned long)ab);
-                    }
-                } else {
-                    uint8_t other = service_inactive_slot_id(&meta);
-                    uint32_t ob = service_slot_base(other);
-                    if (cpu_boot_is_app_vector_valid(ob)) {
-                        rollback_base = ob;
-                        change_active = true;
-                        new_active = other;
-                        boot_log("[ab] rollback: active_slot %u -> %u (alternate valid) base=0x%08lX\r\n",
-                                 (unsigned)act, (unsigned)other, (unsigned long)ob);
-                    }
-                }
-
-                if (rollback_base != 0U) {
-                    if (change_active) {
-                        meta.active_slot = new_active;
-                    }
-                    meta.boot_attempts = 0U;
-                    meta.health_ok = 0U;
-                    boot_meta_commit(&meta);
-                    boot_log("valid app vector, jumping to 0x%08lX\r\n", (unsigned long)rollback_base);
-                    cpu_boot_jump_to_app(rollback_base);
-                    while (1) {
-                        boot_log("jump returned (unexpected)\r\n");
-                    }
-                }
-
-                boot_log("[goal4] max attempts (had att=%u): no valid rollback slot, UART OTA\r\n",
-                         (unsigned)meta.boot_attempts);
+                boot_log("[goal4] max boot attempts (%u): no A/B fallback; UART OTA\r\n",
+                         (unsigned)BOOT_MAX_BOOT_ATTEMPTS);
                 meta.boot_attempts = 0U;
                 meta.health_ok = 0U;
                 boot_meta_commit(&meta);
@@ -225,30 +275,31 @@ void service_handle_reset_boot_decision(void)
     }
 }
 
-/** Shared by legacy one-shot OTA and paged OTA after flash is programmed. */
-static void service_ota_commit_active_slot(uint8_t target_slot)
+/** After successful internal program (paged path resets before jump). */
+static void service_ota_commit_after_install(void)
 {
     boot_meta_t meta;
     (void)boot_meta_load(&meta);
-    meta.active_slot = target_slot;
+    meta.active_slot = BOOT_META_SLOT_A;
     meta.pending_slot = BOOT_META_SLOT_NONE;
     meta.ota_target_slot = BOOT_OTA_TARGET_USE_INACTIVE;
 #if BOOT_GOAL4_ENABLE
-    boot_log("[goal4] OTA done: active_slot=%u pending cleared, ota_target cleared, attempts %u -> 0, "
-             "health_ok -> 0, meta commit\r\n",
-             (unsigned)target_slot, (unsigned)meta.boot_attempts);
+    boot_log("[goal4] OTA done: active_slot=A, attempts %u -> 0, health_ok -> 0, meta commit\r\n",
+             (unsigned)meta.boot_attempts);
     meta.boot_attempts = 0U;
     meta.health_ok = 0U;
 #else
-    boot_log("[ab] OTA done: active_slot=%u pending cleared, ota_target cleared, meta commit\r\n",
-             (unsigned)target_slot);
+    boot_log("[boot] OTA done: active_slot=A, meta commit\r\n");
 #endif
     boot_meta_commit(&meta);
 }
 
 download_result_t service_receive_ota_image(uint8_t *work_buf, uint32_t *size_out)
 {
-    return download_uart_recv_ota_image(work_buf, size_out);
+    (void)work_buf;
+    (void)size_out;
+    boot_log("[ota] legacy UART whole-image disabled; use paged OTA (--paged)\r\n");
+    return DOWNLOAD_ERR_SIZE_INVALID;
 }
 
 download_result_t service_receive_ota_paged_step1(uint8_t *work_buf)
@@ -258,7 +309,8 @@ download_result_t service_receive_ota_paged_step1(uint8_t *work_buf)
     if (dr != DOWNLOAD_OK) {
         return dr;
     }
-    service_ota_commit_active_slot(slot);
+    boot_log("[ext_ota] staged on SPI NOR slot %u; install on next boot (internal not programmed yet)\r\n",
+             (unsigned)slot);
     return DOWNLOAD_OK;
 }
 
@@ -287,28 +339,13 @@ download_result_t service_receive_ota_auto(uint8_t *work_buf)
         if (dr != DOWNLOAD_OK) {
             return dr;
         }
-        service_ota_commit_active_slot(slot);
+        boot_log("[ext_ota] staged on SPI NOR slot %u; install on next boot (internal not programmed yet)\r\n",
+                 (unsigned)slot);
         return DOWNLOAD_OK;
     }
 
-    boot_log("[ota] routed: legacy full image\r\n");
-    uint32_t bin_size = w;
-    boot_log("image size: %lu bytes\r\n", (unsigned long)bin_size);
-    if (bin_size == 0U || bin_size > BOOT_MAX_BIN_SIZE || bin_size > BOOT_APP_SLOT_SIZE_MAX) {
-        boot_log("invalid size (RAM max %u, slot max %lu)\r\n", (unsigned)BOOT_MAX_BIN_SIZE,
-                 (unsigned long)BOOT_APP_SLOT_SIZE_MAX);
-        return DOWNLOAD_ERR_SIZE_INVALID;
-    }
-
-    download_result_t dr = download_uart_recv_payload(work_buf, bin_size);
-    if (dr != DOWNLOAD_OK) {
-        return dr;
-    }
-    if (!service_erase_and_program_app(work_buf, bin_size)) {
-        boot_log("[ota] legacy program or meta failed\r\n");
-        return DOWNLOAD_ERR_OTA_FLASH_FAILED;
-    }
-    return DOWNLOAD_OK;
+    boot_log("[ota] probe is not paged magic — legacy UART disabled (use --paged)\r\n");
+    return DOWNLOAD_ERR_SIZE_INVALID;
 }
 
 bool service_erase_and_program_app(const uint8_t *buf, uint32_t image_size)
@@ -319,51 +356,34 @@ bool service_erase_and_program_app(const uint8_t *buf, uint32_t image_size)
     uint32_t payload_len;
 
     if (buf == NULL || image_size == 0U) {
-        boot_log("[ab] OTA abort: empty image\r\n");
+        boot_log("[ota] OTA abort: empty image\r\n");
         return false;
     }
 
     if (!ota_image_resolve(buf, image_size, &wrapped, &hdr_slot, &payload, &payload_len)) {
-        boot_log("[ab] OTA abort: OTA wrapper parse failed\r\n");
+        boot_log("[ota] OTA abort: parse failed (use pack_ota.py, slot A only)\r\n");
         return false;
     }
 
-    boot_meta_t meta;
-    (void)boot_meta_load(&meta);
+    (void)hdr_slot;
+    uint32_t dst = BOOT_SLOT_A_START;
+    uint32_t cap = BOOT_SLOT_A_SIZE;
 
-    uint8_t target_slot;
-    if (wrapped) {
-        target_slot = hdr_slot;
-        if ((meta.ota_target_slot == BOOT_META_SLOT_A || meta.ota_target_slot == BOOT_META_SLOT_B)
-            && meta.ota_target_slot != target_slot) {
-            boot_log("[ota] note: header slot=%u overrides meta ota_target_slot=%u\r\n", (unsigned)target_slot,
-                     (unsigned)meta.ota_target_slot);
-        }
-        boot_log("[ab] program target from OTA header: slot=%u dst=0x%08lX cap=%lu B\r\n",
-                 (unsigned)target_slot, (unsigned long)service_slot_base(target_slot),
-                 (unsigned long)service_slot_size(target_slot));
-    } else if (meta.ota_target_slot == BOOT_META_SLOT_A || meta.ota_target_slot == BOOT_META_SLOT_B) {
-        target_slot = meta.ota_target_slot;
-        boot_log("[ab] raw bin + meta ota_target_slot=%u dst=0x%08lX cap=%lu B (active_slot=%u)\r\n",
-                 (unsigned)target_slot, (unsigned long)service_slot_base(target_slot),
-                 (unsigned long)service_slot_size(target_slot), (unsigned)meta.active_slot);
-    } else {
-        target_slot = service_inactive_slot_id(&meta);
-        boot_log("[ab] raw bin + inactive slot=%u dst=0x%08lX cap=%lu B (active_slot=%u)\r\n",
-                 (unsigned)target_slot, (unsigned long)service_slot_base(target_slot),
-                 (unsigned long)service_slot_size(target_slot), (unsigned)meta.active_slot);
+    if (!wrapped) {
+        boot_log("[ota] raw bin not supported; use .ota with 32 B header\r\n");
+        return false;
     }
-
-    uint32_t dst = service_slot_base(target_slot);
-    uint32_t cap = service_slot_size(target_slot);
 
     if (payload_len > cap) {
-        boot_log("[ab] OTA abort: payload %lu B > slot %u cap %lu B\r\n", (unsigned long)payload_len,
-                 (unsigned)target_slot, (unsigned long)cap);
+        boot_log("[ota] OTA abort: payload %lu B > cap %lu B\r\n", (unsigned long)payload_len,
+                 (unsigned long)cap);
         return false;
     }
 
-    boot_log("erasing OTA slot region...\r\n");
+    boot_log("[ota] program slot A dst=0x%08lX payload %lu B\r\n", (unsigned long)dst,
+             (unsigned long)payload_len);
+
+    boot_log("erasing app region...\r\n");
     BoardLed_SetMode(BOARD_LED_MODE_OTA_FLASHING);
     fpt_erase_range(dst, payload_len);
 
@@ -371,14 +391,14 @@ bool service_erase_and_program_app(const uint8_t *buf, uint32_t image_size)
     fpt_program_region(payload, dst, payload_len);
     boot_log("flash program done\r\n");
 
-    service_ota_commit_active_slot(target_slot);
+    service_ota_commit_after_install();
 
     return true;
 }
 
 void service_system_reset_after_ota(void)
 {
-    boot_log("[ab] NVIC_SystemReset -> cold boot from active_slot\r\n");
+    boot_log("[boot] NVIC_SystemReset -> cold boot\r\n");
     // BoardLed_SetMode(BOARD_LED_MODE_OTA_SUCCESS);
     // {
     //     uint32_t t0 = HAL_GetTick();

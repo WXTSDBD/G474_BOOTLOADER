@@ -27,6 +27,8 @@
 #include "boot_config.h"
 #include "boot_state.h"
 #include "board_led.h"
+#include "ext_ota_storage.h"
+#include "flash_selftest.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -47,7 +49,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-uint8_t received_bin[BOOT_MAX_BIN_SIZE];
+uint8_t received_bin[BOOT_OTA_WORK_BUF_SIZE];
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -95,7 +97,12 @@ int main(void)
   MX_SPI1_Init();
   MX_USART3_UART_Init();
   /* USER CODE BEGIN 2 */
-  /* Use global received_bin[] (BOOT_MAX_BIN_SIZE from boot_config.h). */
+      if (W25QXX_Init_Device() != 0) {
+        BoardLed_FlashInitFail_Forever();
+    }
+//    FlashSelfTest_Run(&hflash);
+//    ExtOtaStorage_SelfTest(&hflash);
+  /* Paged OTA: work_buf >= BOOT_OTA_PAGE_SIZE (see boot_config.h). */
   boot_state_run(received_bin);
   /* USER CODE END 2 */
 

@@ -43,9 +43,13 @@ g4_ota_bootloader\boot_service.o: ..\bootloader_ota\boot_config.h
 g4_ota_bootloader\boot_service.o: ..\bootloader_ota\boot_log.h
 g4_ota_bootloader\boot_service.o: ..\bootloader_ota\boot_state.h
 g4_ota_bootloader\boot_service.o: ..\bootloader_ota\cpu_boot.h
+g4_ota_bootloader\boot_service.o: ../ext_ota/ext_ota_layout.h
+g4_ota_bootloader\boot_service.o: ../ext_ota/ext_ota_storage.h
+g4_ota_bootloader\boot_service.o: ../flash/w25qxx.h
+g4_ota_bootloader\boot_service.o: ../Core/Inc/spi.h
+g4_ota_bootloader\boot_service.o: ../Core/Inc/main.h
 g4_ota_bootloader\boot_service.o: ..\bootloader_ota\fpt.h
 g4_ota_bootloader\boot_service.o: ..\bootloader_ota\ota_image.h
 g4_ota_bootloader\boot_service.o: ..\bootloader_ota\paged_download.h
 g4_ota_bootloader\boot_service.o: ../Core/Inc/usart.h
-g4_ota_bootloader\boot_service.o: ../Core/Inc/main.h
 g4_ota_bootloader\boot_service.o: D:\keil5\ARM\ARMCC\Bin\..\include\string.h

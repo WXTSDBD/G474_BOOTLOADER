@@ -41,3 +41,7 @@ g4_ota_bootloader\main.o: ../bootloader_ota/boot_config.h
 g4_ota_bootloader\main.o: ../bootloader_ota/boot_layout.h
 g4_ota_bootloader\main.o: ../bootloader_ota/boot_state.h
 g4_ota_bootloader\main.o: ../board_led/board_led.h
+g4_ota_bootloader\main.o: ../ext_ota/ext_ota_storage.h
+g4_ota_bootloader\main.o: ../flash/w25qxx.h
+g4_ota_bootloader\main.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdbool.h
+g4_ota_bootloader\main.o: ../flash/flash_selftest.h

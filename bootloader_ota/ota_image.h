@@ -26,7 +26,7 @@
 typedef struct {
     uint32_t magic;
     uint16_t hdr_version;
-    uint8_t target_slot; /**< 0 = slot A, 1 = slot B */
+    uint8_t target_slot; /**< Must be 0 (slot A); single internal app region. */
     uint8_t flags;       /**< bit0: if set, payload_crc32 must match payload */
     uint32_t payload_size;
     uint32_t payload_crc32;

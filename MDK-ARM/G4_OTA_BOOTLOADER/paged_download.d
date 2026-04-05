@@ -5,7 +5,11 @@ g4_ota_bootloader\paged_download.o: ..\bootloader_ota\download.h
 g4_ota_bootloader\paged_download.o: ..\bootloader_ota\boot_config.h
 g4_ota_bootloader\paged_download.o: ..\bootloader_ota\boot_layout.h
 g4_ota_bootloader\paged_download.o: ..\bootloader_ota\boot_log.h
-g4_ota_bootloader\paged_download.o: ..\bootloader_ota\fpt.h
+g4_ota_bootloader\paged_download.o: ..\bootloader_ota\boot_meta.h
+g4_ota_bootloader\paged_download.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdbool.h
+g4_ota_bootloader\paged_download.o: ../ext_ota/ext_ota_layout.h
+g4_ota_bootloader\paged_download.o: ../ext_ota/ext_ota_storage.h
+g4_ota_bootloader\paged_download.o: ../flash/w25qxx.h
 g4_ota_bootloader\paged_download.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h
 g4_ota_bootloader\paged_download.o: ../Core/Inc/stm32g4xx_hal_conf.h
 g4_ota_bootloader\paged_download.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h
@@ -39,7 +43,9 @@ g4_ota_bootloader\paged_download.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4x
 g4_ota_bootloader\paged_download.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim_ex.h
 g4_ota_bootloader\paged_download.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h
 g4_ota_bootloader\paged_download.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h
-g4_ota_bootloader\paged_download.o: ../Core/Inc/usart.h
+g4_ota_bootloader\paged_download.o: ../Core/Inc/spi.h
 g4_ota_bootloader\paged_download.o: ../Core/Inc/main.h
-g4_ota_bootloader\paged_download.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdbool.h
+g4_ota_bootloader\paged_download.o: ..\bootloader_ota\ota_image.h
+g4_ota_bootloader\paged_download.o: ../Core/Inc/usart.h
+g4_ota_bootloader\paged_download.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdio.h
 g4_ota_bootloader\paged_download.o: D:\keil5\ARM\ARMCC\Bin\..\include\string.h

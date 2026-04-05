@@ -57,8 +57,8 @@ bool ota_image_resolve(const uint8_t *buf, uint32_t total_len, bool *wrapped_out
                  (unsigned)OTA_IMAGE_HEADER_VERSION);
         return false;
     }
-    if (h->target_slot != BOOT_META_SLOT_A && h->target_slot != BOOT_META_SLOT_B) {
-        boot_log("[ota] OTA wrapper: bad target_slot %u\r\n", (unsigned)h->target_slot);
+    if (h->target_slot != BOOT_META_SLOT_A) {
+        boot_log("[ota] OTA wrapper: target_slot %u invalid (only slot A supported)\r\n", (unsigned)h->target_slot);
         return false;
     }
     if (h->payload_size == 0U) {

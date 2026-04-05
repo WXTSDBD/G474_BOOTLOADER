@@ -39,4 +39,5 @@ g4_ota_bootloader\flash_selftest.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdbool.h
 g4_ota_bootloader\flash_selftest.o: ../Core/Inc/spi.h
 g4_ota_bootloader\flash_selftest.o: ../Core/Inc/main.h
 g4_ota_bootloader\flash_selftest.o: ../board_led/board_led.h
+g4_ota_bootloader\flash_selftest.o: ../bootloader_ota/boot_log.h
 g4_ota_bootloader\flash_selftest.o: D:\keil5\ARM\ARMCC\Bin\..\include\string.h

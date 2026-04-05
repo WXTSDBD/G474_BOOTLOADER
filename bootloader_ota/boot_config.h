@@ -16,15 +16,14 @@
 #define BOOT_UPDATE_FLAG         (0xAA55AAAAU)
 
 /**
- * RAM buffer for whole-image UART receive (legacy protocol).
- * Must be <= BOOT_APP_SLOT_SIZE_MAX; must fit in SRAM with stack/HAL.
- * 64 KB matches one slot; G4 typically has 128 KB SRAM.
+ * Legacy UART whole-image max (deprecated; paged + SPI stream install do not use this RAM size).
+ * Kept for any remaining size checks in download.c stubs.
  */
 #define BOOT_MAX_BIN_SIZE        (1024U * 64U)
 
-/** Flash range allowed for FPT program/erase (bootloader + OTA slots). */
+/** Flash range allowed for FPT program/erase (bootloader + single app slot @ref BOOT_SLOT_A_START). */
 #define BOOT_FLASH_REGION_START  (0x08000000U)
-#define BOOT_FLASH_REGION_END    (0x08030000U) /* first address after slot B */
+#define BOOT_FLASH_REGION_END    (0x08020000U) /* first address after internal app region */
 
 /** UART download: timeouts (ms) and size-field receive retries */
 #define BOOT_DL_SIZE_TIMEOUT_MS   (10000U)
@@ -54,6 +53,9 @@
 
 /** Logical page size on the wire (must match host script). */
 #define BOOT_OTA_PAGE_SIZE (512U)
+
+/** UART work buffer for paged OTA (one page). */
+#define BOOT_OTA_WORK_BUF_SIZE   (BOOT_OTA_PAGE_SIZE)
 
 /** Paged: per-chunk UART timeout (header / each 512 B / END). */
 #ifndef BOOT_PAGED_CHUNK_TIMEOUT_MS

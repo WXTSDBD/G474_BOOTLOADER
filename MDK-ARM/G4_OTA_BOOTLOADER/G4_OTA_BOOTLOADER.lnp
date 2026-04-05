@@ -39,6 +39,7 @@
 "g4_ota_bootloader\paged_download.o"
 "g4_ota_bootloader\flash_selftest.o"
 "g4_ota_bootloader\w25qxx.o"
+"g4_ota_bootloader\ext_ota_storage.o"
 "g4_ota_bootloader\board_led.o"
 --strict --scatter "G4_OTA_BOOTLOADER\G4_OTA_BOOTLOADER.sct"
 --summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
