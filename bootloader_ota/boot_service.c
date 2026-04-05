@@ -1,4 +1,5 @@
 #include "boot_service.h"
+#include "board_led.h"
 #include "boot_config.h"
 #include "boot_log.h"
 #include "boot_meta.h"
@@ -363,6 +364,7 @@ bool service_erase_and_program_app(const uint8_t *buf, uint32_t image_size)
     }
 
     boot_log("erasing OTA slot region...\r\n");
+    BoardLed_SetMode(BOARD_LED_MODE_OTA_FLASHING);
     fpt_erase_range(dst, payload_len);
 
     boot_log("programming flash...\r\n");
@@ -377,6 +379,13 @@ bool service_erase_and_program_app(const uint8_t *buf, uint32_t image_size)
 void service_system_reset_after_ota(void)
 {
     boot_log("[ab] NVIC_SystemReset -> cold boot from active_slot\r\n");
+    // BoardLed_SetMode(BOARD_LED_MODE_OTA_SUCCESS);
+    // {
+    //     uint32_t t0 = HAL_GetTick();
+    //     while ((HAL_GetTick() - t0) < 700U) {
+    //         BoardLed_Poll();
+    //     }
+    // }
     HAL_NVIC_SystemReset();
     while (1) {
     }

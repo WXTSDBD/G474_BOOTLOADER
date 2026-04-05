@@ -1,8 +1,8 @@
 /**
  * @file boot_config.h
- * @brief Bootloader protocol limits (STM32F103).
+ * @brief Bootloader protocol limits (STM32G4 OTA).
  *
- * Flash regions: boot_layout.h + FLASH_LAYOUT.md (phase 0).
+ * Flash regions: boot_layout.h (single source for addresses).
  */
 #ifndef BOOT_CONFIG_H
 #define BOOT_CONFIG_H
@@ -16,15 +16,15 @@
 #define BOOT_UPDATE_FLAG         (0xAA55AAAAU)
 
 /**
- * RAM buffer for whole-image UART receive (current protocol).
- * Must be <= BOOT_APP_SLOT_SIZE_MAX and match F1_OTA/Core/Src/main.c received_bin[].
- * 16 KB on F103 (20 KB total SRAM — leave headroom for stack/HAL); flash slots 20 KB (boot_layout.h).
+ * RAM buffer for whole-image UART receive (legacy protocol).
+ * Must be <= BOOT_APP_SLOT_SIZE_MAX; must fit in SRAM with stack/HAL.
+ * 64 KB matches one slot; G4 typically has 128 KB SRAM.
  */
-#define BOOT_MAX_BIN_SIZE        (1024U * 16U)
+#define BOOT_MAX_BIN_SIZE        (1024U * 64U)
 
-/** Flash range checked by FPT */
+/** Flash range allowed for FPT program/erase (bootloader + OTA slots). */
 #define BOOT_FLASH_REGION_START  (0x08000000U)
-#define BOOT_FLASH_REGION_END    (0x08010000U)
+#define BOOT_FLASH_REGION_END    (0x08030000U) /* first address after slot B */
 
 /** UART download: timeouts (ms) and size-field receive retries */
 #define BOOT_DL_SIZE_TIMEOUT_MS   (10000U)

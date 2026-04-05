@@ -38,5 +38,5 @@ g4_ota_bootloader\flash_selftest.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4x
 g4_ota_bootloader\flash_selftest.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdbool.h
 g4_ota_bootloader\flash_selftest.o: ../Core/Inc/spi.h
 g4_ota_bootloader\flash_selftest.o: ../Core/Inc/main.h
-g4_ota_bootloader\flash_selftest.o: ..\board_led\board_led.h
+g4_ota_bootloader\flash_selftest.o: ../board_led/board_led.h
 g4_ota_bootloader\flash_selftest.o: D:\keil5\ARM\ARMCC\Bin\..\include\string.h

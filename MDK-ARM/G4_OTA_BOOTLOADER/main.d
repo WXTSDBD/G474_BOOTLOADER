@@ -40,3 +40,4 @@ g4_ota_bootloader\main.o: ../Core/Inc/gpio.h
 g4_ota_bootloader\main.o: ../bootloader_ota/boot_config.h
 g4_ota_bootloader\main.o: ../bootloader_ota/boot_layout.h
 g4_ota_bootloader\main.o: ../bootloader_ota/boot_state.h
+g4_ota_bootloader\main.o: ../board_led/board_led.h

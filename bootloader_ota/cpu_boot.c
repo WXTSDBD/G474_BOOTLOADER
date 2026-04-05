@@ -10,7 +10,7 @@ typedef void (*pFunction)(void);
 
 uint8_t cpu_boot_is_app_vector_valid(uint32_t addr)
 {
-    /* F103 SRAM 0x20000000..0x20004FFF: stack pointer in first word of vector table */
+    /* Valid Cortex-M app stack in main SRAM (G4: typically 0x2000xxxx top) */
     if (((*(__IO uint32_t *)addr) & 0x2FFE0000U) == 0x20000000U) {
         return 1U;
     }
