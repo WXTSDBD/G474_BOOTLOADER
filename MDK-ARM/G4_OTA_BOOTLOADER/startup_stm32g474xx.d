@@ -1,0 +1,1 @@
+g4_ota_bootloader\startup_stm32g474xx.o: startup_stm32g474xx.s
