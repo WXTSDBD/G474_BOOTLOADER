@@ -20,6 +20,10 @@
 
 #define EXT_OTA_SLOT_SIZE    (0x00100000U)
 
+/* Persist KV area (does NOT participate in round-robin OTA slots). */
+#define EXT_OTA_PERSIST_BASE (0x00300000U) /* "slot3" 1 MiB region reserved */
+#define EXT_OTA_PERSIST_SIZE (0x00100000U)
+
 /** @deprecated Fixed slot; paged OTA uses @ref boot_meta_t.ext_ota_staging_cursor. */
 #ifndef EXT_OTA_PAGED_DEST_SLOT
 #define EXT_OTA_PAGED_DEST_SLOT (0U)

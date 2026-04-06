@@ -88,6 +88,50 @@ bool ExtOtaStorage_Read(W25QXX_Handle *hf, uint8_t slot_idx, uint32_t offset, ui
     return true;
 }
 
+bool ExtOtaStorage_EraseAbsSector(W25QXX_Handle *hf, uint32_t abs_addr)
+{
+    if (hf == NULL) {
+        return false;
+    }
+    uint32_t sec = abs_addr / W25_SECTOR_SIZE;
+    W25QXX_Erase_Sector(hf, sec);
+    return true;
+}
+
+bool ExtOtaStorage_WriteAbs(W25QXX_Handle *hf, uint32_t abs_addr, const uint8_t *data, uint32_t len)
+{
+    if (hf == NULL || data == NULL || len == 0U) {
+        return false;
+    }
+    uint32_t left = len;
+    uint32_t pos = 0U;
+    uint8_t chunk[WRITE_CHUNK];
+    while (left > 0U) {
+        uint16_t n = (left > WRITE_CHUNK) ? (uint16_t)WRITE_CHUNK : (uint16_t)left;
+        memcpy(chunk, data + pos, n);
+        W25QXX_Write(hf, chunk, abs_addr + pos, n);
+        pos += n;
+        left -= n;
+    }
+    return true;
+}
+
+bool ExtOtaStorage_ReadAbs(W25QXX_Handle *hf, uint32_t abs_addr, uint8_t *data, uint32_t len)
+{
+    if (hf == NULL || data == NULL || len == 0U) {
+        return false;
+    }
+    uint32_t left = len;
+    uint32_t pos = 0U;
+    while (left > 0U) {
+        uint16_t n = (left > 65535U) ? 65535U : (uint16_t)left;
+        W25QXX_Read(hf, data + pos, abs_addr + pos, n);
+        pos += n;
+        left -= n;
+    }
+    return true;
+}
+
 #define SELFTEST_PROBE_LEN  (32U)
 #define DIAG_N              (8U)
 #define SWEEP_PROGRESS_SEC  (32U)

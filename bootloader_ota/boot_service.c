@@ -24,10 +24,113 @@
 bool service_slot_id_valid(uint8_t slot_id);
 static void service_ota_commit_after_install(void);
 static void service_ext_ota_log_slot_inventory(const boot_meta_t *meta);
+static void service_ext_ota_integrity_scan_and_rebuild_meta(boot_meta_t *meta, bool meta_ok);
 static bool service_goal4_try_rollback_from_spi_history(const boot_meta_t *meta);
 
 /** Stream SPI -> internal flash in @ref BOOT_OTA_PAGE_SIZE chunks (no full-image RAM). */
 static uint8_t s_install_chunk[BOOT_OTA_PAGE_SIZE];
+
+/* ---- External persist KV (slot3) ---- */
+#define EXT_PERSIST_MAGIC      (0x50455253UL) /* 'PERS' */
+#define EXT_PERSIST_VERSION    (1U)
+#define EXT_PERSIST_REC_SIZE   (64U)
+#define EXT_PERSIST_SECTOR_SZ  (4096U)
+#define EXT_PERSIST_A_ADDR     (EXT_OTA_PERSIST_BASE + 0U)
+#define EXT_PERSIST_B_ADDR     (EXT_OTA_PERSIST_BASE + EXT_PERSIST_SECTOR_SZ)
+
+typedef struct __attribute__((packed)) {
+    uint32_t magic;
+    uint16_t version;
+    uint16_t reserved0;
+    uint32_t seq;
+    uint8_t last_good_slot; /* 0..2, 0xFF=none */
+    uint8_t reserved1[3];
+    uint32_t last_good_total_len; /* full .ota length */
+    uint32_t last_good_payload_crc32;
+    uint8_t reserved2[EXT_PERSIST_REC_SIZE - 4U - 2U - 2U - 4U - 1U - 3U - 4U - 4U - 4U];
+    uint32_t self_crc32; /* CRC of bytes [0..EXT_PERSIST_REC_SIZE-5] */
+} ext_persist_rec_t;
+
+typedef char ext_persist_sz_chk[(sizeof(ext_persist_rec_t) == EXT_PERSIST_REC_SIZE) ? 1 : -1];
+
+static uint32_t crc32_hw_buf(const uint8_t *p, uint32_t len)
+{
+    if (p == NULL || len == 0U) {
+        return 0U;
+    }
+    __HAL_CRC_DR_RESET(&hcrc);
+    uintptr_t a = (uintptr_t)(const void *)p;
+    if ((a & 3U) != 0U || (len & 3U) != 0U) {
+        uint32_t tmp[(EXT_PERSIST_REC_SIZE + 3U) / 4U];
+        memset(tmp, 0, sizeof(tmp));
+        memcpy(tmp, p, len);
+        (void)HAL_CRC_Accumulate(&hcrc, tmp, len);
+    } else {
+        (void)HAL_CRC_Accumulate(&hcrc, (uint32_t *)(const void *)p, len);
+    }
+    return hcrc.Instance->DR;
+}
+
+static bool ext_persist_read_one(uint32_t abs_addr, ext_persist_rec_t *out)
+{
+    if (out == NULL) {
+        return false;
+    }
+    if (!ExtOtaStorage_ReadAbs(&hflash, abs_addr, (uint8_t *)out, sizeof(*out))) {
+        return false;
+    }
+    if (out->magic != EXT_PERSIST_MAGIC || out->version != EXT_PERSIST_VERSION) {
+        return false;
+    }
+    uint32_t c = crc32_hw_buf((const uint8_t *)out, (uint32_t)(sizeof(*out) - 4U));
+    return (c == out->self_crc32);
+}
+
+static bool ext_persist_load(ext_persist_rec_t *best_out)
+{
+    if (best_out == NULL) {
+        return false;
+    }
+    ext_persist_rec_t a, b;
+    bool a_ok = ext_persist_read_one(EXT_PERSIST_A_ADDR, &a);
+    bool b_ok = ext_persist_read_one(EXT_PERSIST_B_ADDR, &b);
+    if (!a_ok && !b_ok) {
+        memset(best_out, 0, sizeof(*best_out));
+        best_out->magic = EXT_PERSIST_MAGIC;
+        best_out->version = EXT_PERSIST_VERSION;
+        best_out->last_good_slot = 0xFFU;
+        return false;
+    }
+    if (a_ok && (!b_ok || a.seq >= b.seq)) {
+        *best_out = a;
+        return true;
+    }
+    *best_out = b;
+    return true;
+}
+
+static bool ext_persist_store(uint8_t last_good_slot, uint32_t total_len, uint32_t payload_crc32)
+{
+    ext_persist_rec_t cur;
+    (void)ext_persist_load(&cur);
+
+    uint32_t next_addr = ((cur.seq & 1U) == 0U) ? EXT_PERSIST_B_ADDR : EXT_PERSIST_A_ADDR;
+    ext_persist_rec_t w;
+    memset(&w, 0, sizeof(w));
+    w.magic = EXT_PERSIST_MAGIC;
+    w.version = EXT_PERSIST_VERSION;
+    w.seq = cur.seq + 1U;
+    w.last_good_slot = last_good_slot;
+    w.last_good_total_len = total_len;
+    w.last_good_payload_crc32 = payload_crc32;
+    w.self_crc32 = crc32_hw_buf((const uint8_t *)&w, (uint32_t)(sizeof(w) - 4U));
+
+    (void)ExtOtaStorage_EraseAbsSector(&hflash, next_addr);
+    if (!ExtOtaStorage_WriteAbs(&hflash, next_addr, (const uint8_t *)&w, sizeof(w))) {
+        return false;
+    }
+    return true;
+}
 
 static uint32_t ext_ota_crc32_hw_stream(uint8_t spi_slot, uint32_t spi_off, uint32_t len)
 {
@@ -196,6 +299,7 @@ static bool service_ext_ota_try_install_from_spi(const boot_meta_t *pending)
     m.upgrade_state = BOOT_EXT_UPGRADE_IDLE;
     m.ext_staged_len = 0U;
     m.ext_staged_slot = 0U;
+    m.last_install_slot = pending->ext_staged_slot;
     boot_meta_commit(&m);
     boot_log("[ext_ota] install: SUCCESS (stream), SPI pending cleared\r\n");
     return true;
@@ -253,7 +357,181 @@ void service_log_boot_banner(void)
     boot_meta_t meta;
     bool meta_ok = boot_meta_load(&meta);
     boot_meta_dump(&meta, meta_ok);
+    service_ext_ota_integrity_scan_and_rebuild_meta(&meta, meta_ok);
+
+    ext_persist_rec_t pr;
+    bool pr_ok = ext_persist_load(&pr);
+    boot_log("[ext_ota] persist: %s seq=%lu last_good_slot=%u len=%lu crc=0x%08lX\r\n",
+             pr_ok ? "OK" : "none", (unsigned long)pr.seq, (unsigned)pr.last_good_slot,
+             (unsigned long)pr.last_good_total_len, (unsigned long)pr.last_good_payload_crc32);
     service_ext_ota_log_slot_inventory(&meta);
+}
+
+static void service_ext_ota_integrity_scan_and_rebuild_meta(boot_meta_t *meta, bool meta_ok)
+{
+    if (meta == NULL) {
+        return;
+    }
+
+    boot_log("[ext_ota] integrity: scan %u slots (hdr + CRC required)\r\n", (unsigned)EXT_OTA_SLOT_COUNT);
+
+    boot_meta_t rebuilt = *meta;
+    bool changed = (!meta_ok);
+
+    uint8_t first_empty = 0xFFU;
+    bool any_valid = false;
+    uint32_t slot_total_len[3] = {0U, 0U, 0U};
+    uint32_t slot_payload_crc[3] = {0U, 0U, 0U};
+
+    for (uint8_t s = 0U; s < (uint8_t)EXT_OTA_SLOT_COUNT && s < 3U; s++) {
+        uint8_t hdr_buf[OTA_IMAGE_HEADER_SIZE];
+        if (!ExtOtaStorage_Read(&hflash, s, 0U, hdr_buf, OTA_IMAGE_HEADER_SIZE)) {
+            boot_log("[ext_ota] integrity: slot%u HDR read FAIL -> treat EMPTY\r\n", (unsigned)s);
+            if (rebuilt.ext_slot_image_len[s] != 0U) {
+                rebuilt.ext_slot_image_len[s] = 0U;
+                changed = true;
+            }
+            if (first_empty == 0xFFU) {
+                first_empty = s;
+            }
+            continue;
+        }
+
+        const ota_image_header_t *h = (const ota_image_header_t *)(const void *)hdr_buf;
+        if (h->magic != OTA_IMAGE_MAGIC || h->hdr_version != OTA_IMAGE_HEADER_VERSION || h->target_slot != 0U) {
+            boot_log("[ext_ota] integrity: slot%u no valid OTA header -> EMPTY\r\n", (unsigned)s);
+            if (rebuilt.ext_slot_image_len[s] != 0U) {
+                rebuilt.ext_slot_image_len[s] = 0U;
+                changed = true;
+            }
+            if (first_empty == 0xFFU) {
+                first_empty = s;
+            }
+            continue;
+        }
+
+        if (h->payload_size == 0U || (OTA_IMAGE_HEADER_SIZE + h->payload_size) > EXT_OTA_SLOT_SIZE) {
+            boot_log("[ext_ota] integrity: slot%u bad payload_size %lu -> INVALID (treat EMPTY)\r\n", (unsigned)s,
+                     (unsigned long)h->payload_size);
+            if (rebuilt.ext_slot_image_len[s] != 0U) {
+                rebuilt.ext_slot_image_len[s] = 0U;
+                changed = true;
+            }
+            if (first_empty == 0xFFU) {
+                first_empty = s;
+            }
+            continue;
+        }
+
+        uint32_t total_len = OTA_IMAGE_HEADER_SIZE + h->payload_size;
+        if ((h->flags & 1U) == 0U) {
+            boot_log("[ext_ota] integrity: slot%u OTA len=%lu CRC REQUIRED (flag off) -> INVALID\r\n", (unsigned)s,
+                     (unsigned long)total_len);
+            if (rebuilt.ext_slot_image_len[s] != 0U) {
+                rebuilt.ext_slot_image_len[s] = 0U;
+                changed = true;
+            }
+            if (first_empty == 0xFFU) {
+                first_empty = s;
+            }
+            continue;
+        }
+
+        uint32_t crc_calc = ext_ota_crc32_hw_stream(s, OTA_IMAGE_HEADER_SIZE, h->payload_size);
+        bool crc_ok = true;
+        if (crc_calc == 0U && h->payload_crc32 != 0U) {
+            crc_ok = false;
+        } else if (crc_calc != h->payload_crc32) {
+            crc_ok = false;
+        }
+        boot_log("[ext_ota] integrity: slot%u OTA len=%lu CRC %s (calc=0x%08lX hdr=0x%08lX)\r\n",
+                 (unsigned)s, (unsigned long)total_len, crc_ok ? "OK" : "MISMATCH", (unsigned long)crc_calc,
+                 (unsigned long)h->payload_crc32);
+
+        if (!crc_ok) {
+            /* Treat CRC-bad images as empty for selection/rollback. */
+            if (rebuilt.ext_slot_image_len[s] != 0U) {
+                rebuilt.ext_slot_image_len[s] = 0U;
+                changed = true;
+            }
+            if (first_empty == 0xFFU) {
+                first_empty = s;
+            }
+            continue;
+        }
+
+        any_valid = true;
+        slot_total_len[s] = total_len;
+        slot_payload_crc[s] = h->payload_crc32;
+        if (rebuilt.ext_slot_image_len[s] != total_len) {
+            rebuilt.ext_slot_image_len[s] = total_len;
+            changed = true;
+        }
+    }
+
+    /* Choose next paged destination: empty/invalid first, else keep cursor if meta was valid. */
+    if (first_empty != 0xFFU) {
+        if (rebuilt.ext_ota_staging_cursor != first_empty) {
+            rebuilt.ext_ota_staging_cursor = first_empty;
+            changed = true;
+        }
+    } else {
+        if (rebuilt.ext_ota_staging_cursor >= (uint8_t)EXT_OTA_SLOT_COUNT) {
+            rebuilt.ext_ota_staging_cursor = 0U;
+            changed = true;
+        }
+        if (!meta_ok && any_valid) {
+            /* Meta was wiped; fall back to slot0 as deterministic "oldest" pointer. */
+            rebuilt.ext_ota_staging_cursor = 0U;
+            changed = true;
+        }
+    }
+
+    if (changed) {
+        boot_log("[ext_ota] integrity: meta rebuild/refresh -> commit (next_paged_slot=%u)\r\n",
+                 (unsigned)rebuilt.ext_ota_staging_cursor);
+        boot_meta_commit(&rebuilt);
+        *meta = rebuilt;
+    } else {
+        boot_log("[ext_ota] integrity: meta OK (next_paged_slot=%u)\r\n", (unsigned)meta->ext_ota_staging_cursor);
+    }
+
+    /* Update persist last_good based on local history newest VALID (CRC OK).
+     * IMPORTANT: do not overwrite persist when meta was invalid (e.g. bootloader reflashed and meta wiped),
+     * otherwise cursor fallback can "rewind" last_good. */
+    if (meta_ok) {
+        uint8_t cursor = rebuilt.ext_ota_staging_cursor;
+        if (cursor >= (uint8_t)EXT_OTA_SLOT_COUNT) {
+            cursor = 0U;
+        }
+        uint8_t s_newest = (uint8_t)(((uint32_t)cursor + (uint32_t)EXT_OTA_SLOT_COUNT - 1U) % (uint32_t)EXT_OTA_SLOT_COUNT);
+        uint8_t s_prev = (uint8_t)(((uint32_t)cursor + 1U) % (uint32_t)EXT_OTA_SLOT_COUNT);
+        uint8_t s_older = cursor;
+        const uint8_t order[3] = { s_newest, s_prev, s_older };
+
+        uint8_t pick = 0xFFU;
+        for (uint32_t i = 0U; i < 3U; i++) {
+            uint8_t s = order[i];
+            if (s < 3U && slot_total_len[s] != 0U) {
+                pick = s;
+                break;
+            }
+        }
+
+        if (pick != 0xFFU) {
+            ext_persist_rec_t pr;
+            bool pr_ok = ext_persist_load(&pr);
+            bool same = pr_ok && pr.last_good_slot == pick && pr.last_good_total_len == slot_total_len[pick]
+                        && pr.last_good_payload_crc32 == slot_payload_crc[pick];
+            if (!same) {
+                boot_log("[ext_ota] persist: update last_good -> slot%u (len=%lu crc=0x%08lX)\r\n",
+                         (unsigned)pick, (unsigned long)slot_total_len[pick], (unsigned long)slot_payload_crc[pick]);
+                (void)ext_persist_store(pick, slot_total_len[pick], slot_payload_crc[pick]);
+            }
+        }
+    } else {
+        boot_log("[ext_ota] persist: skip last_good update (meta invalid)\r\n");
+    }
 }
 
 static void service_ext_ota_log_slot_inventory(const boot_meta_t *meta)
@@ -425,6 +703,24 @@ void service_handle_reset_boot_decision(void)
             }
 #endif
         } else {
+            /* Condition A: internal app invalid -> try restore from last_good (external persist). */
+            ext_persist_rec_t pr;
+            if (ext_persist_load(&pr) && pr.last_good_slot < (uint8_t)EXT_OTA_SLOT_COUNT
+                && meta.ext_slot_image_len[pr.last_good_slot] != 0U) {
+                boot_log("[ext_ota] auto-restore: internal invalid -> try last_good slot%u len=%lu\r\n",
+                         (unsigned)pr.last_good_slot, (unsigned long)meta.ext_slot_image_len[pr.last_good_slot]);
+                boot_meta_t pend;
+                memset(&pend, 0, sizeof(pend));
+                pend.ext_staged_slot = pr.last_good_slot;
+                pend.ext_staged_len = meta.ext_slot_image_len[pr.last_good_slot];
+                if (service_ext_ota_try_install_from_spi(&pend)) {
+                    boot_log("[ext_ota] auto-restore: SUCCESS -> cold reset\r\n");
+                    HAL_NVIC_SystemReset();
+                    while (1) {
+                    }
+                }
+                boot_log("[ext_ota] auto-restore: FAIL\r\n");
+            }
             boot_log("no valid app (pending/active), waiting for .bin over UART\r\n");
         }
     }

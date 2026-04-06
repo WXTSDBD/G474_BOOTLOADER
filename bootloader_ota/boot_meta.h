@@ -16,7 +16,7 @@
 
 #define BOOT_META_MAGIC   (0xB007A51EU)
 /** Bump invalidates old meta page content; defaults applied (cursor 0, empty history). */
-#define BOOT_META_VERSION (2U)
+#define BOOT_META_VERSION (3U)
 
 /** @c active_slot: only @ref BOOT_META_SLOT_A is used (single internal app region). */
 #define BOOT_META_SLOT_A  (0U)
@@ -51,7 +51,9 @@ typedef struct {
     uint8_t ext_ota_staging_cursor; /**< Next SPI slot for paged UART OTA (round-robin). */
     uint8_t ext_ota_pad[3];
     uint32_t ext_slot_image_len[3]; /**< Last successful paged .ota length per SPI slot; 0 = none recorded. */
-    uint8_t reserved[214];
+    uint8_t last_install_slot; /**< Source external SPI slot for last internal install; 0xFF=unknown/none. */
+    uint8_t meta_pad0;
+    uint8_t reserved[212];
     uint32_t update_flag;
 } boot_meta_t;
 #pragma pack(pop)
