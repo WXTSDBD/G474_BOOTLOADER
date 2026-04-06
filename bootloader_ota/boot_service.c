@@ -20,6 +20,7 @@
 #include "stm32g4xx_hal_flash_ex.h"
 
 #include <string.h>
+#include <stdarg.h>
 
 bool service_slot_id_valid(uint8_t slot_id);
 static void service_ota_commit_after_install(void);
@@ -52,6 +53,10 @@ typedef struct __attribute__((packed)) {
 } ext_persist_rec_t;
 
 typedef char ext_persist_sz_chk[(sizeof(ext_persist_rec_t) == EXT_PERSIST_REC_SIZE) ? 1 : -1];
+
+/* ---- Error codes (0xCCRR: class/reason) ---- */
+#define BOOT_ERR(cls, reason, fmt, ...) \
+    boot_log("[err] code=0x%02X%02X " fmt, (unsigned)(cls), (unsigned)(reason), ##__VA_ARGS__)
 
 static uint32_t crc32_hw_buf(const uint8_t *p, uint32_t len)
 {
@@ -294,6 +299,24 @@ static bool service_ext_ota_try_install_from_spi(const boot_meta_t *pending)
     boot_log("[ext_ota] stream: internal flash program done\r\n");
     service_ota_commit_after_install();
 
+    /* last_good := last successfully installed external slot (integrity already verified). */
+    {
+        uint8_t s = pending->ext_staged_slot;
+        uint32_t total = pending->ext_staged_len;
+        uint32_t pcrc = hdr.payload_crc32;
+        ext_persist_rec_t pr;
+        bool pr_ok = ext_persist_load(&pr);
+        bool same = pr_ok && pr.last_good_slot == s && pr.last_good_total_len == total
+                    && pr.last_good_payload_crc32 == pcrc;
+        if (!same) {
+            boot_log("[ext_ota] persist: set last_good=slot%u (len=%lu crc=0x%08lX)\r\n", (unsigned)s,
+                     (unsigned long)total, (unsigned long)pcrc);
+            if (!ext_persist_store(s, total, pcrc)) {
+                boot_log("[ext_ota] persist: store FAIL\r\n");
+            }
+        }
+    }
+
     boot_meta_t m;
     (void)boot_meta_load(&m);
     m.upgrade_state = BOOT_EXT_UPGRADE_IDLE;
@@ -495,43 +518,6 @@ static void service_ext_ota_integrity_scan_and_rebuild_meta(boot_meta_t *meta, b
     } else {
         boot_log("[ext_ota] integrity: meta OK (next_paged_slot=%u)\r\n", (unsigned)meta->ext_ota_staging_cursor);
     }
-
-    /* Update persist last_good based on local history newest VALID (CRC OK).
-     * IMPORTANT: do not overwrite persist when meta was invalid (e.g. bootloader reflashed and meta wiped),
-     * otherwise cursor fallback can "rewind" last_good. */
-    if (meta_ok) {
-        uint8_t cursor = rebuilt.ext_ota_staging_cursor;
-        if (cursor >= (uint8_t)EXT_OTA_SLOT_COUNT) {
-            cursor = 0U;
-        }
-        uint8_t s_newest = (uint8_t)(((uint32_t)cursor + (uint32_t)EXT_OTA_SLOT_COUNT - 1U) % (uint32_t)EXT_OTA_SLOT_COUNT);
-        uint8_t s_prev = (uint8_t)(((uint32_t)cursor + 1U) % (uint32_t)EXT_OTA_SLOT_COUNT);
-        uint8_t s_older = cursor;
-        const uint8_t order[3] = { s_newest, s_prev, s_older };
-
-        uint8_t pick = 0xFFU;
-        for (uint32_t i = 0U; i < 3U; i++) {
-            uint8_t s = order[i];
-            if (s < 3U && slot_total_len[s] != 0U) {
-                pick = s;
-                break;
-            }
-        }
-
-        if (pick != 0xFFU) {
-            ext_persist_rec_t pr;
-            bool pr_ok = ext_persist_load(&pr);
-            bool same = pr_ok && pr.last_good_slot == pick && pr.last_good_total_len == slot_total_len[pick]
-                        && pr.last_good_payload_crc32 == slot_payload_crc[pick];
-            if (!same) {
-                boot_log("[ext_ota] persist: update last_good -> slot%u (len=%lu crc=0x%08lX)\r\n",
-                         (unsigned)pick, (unsigned long)slot_total_len[pick], (unsigned long)slot_payload_crc[pick]);
-                (void)ext_persist_store(pick, slot_total_len[pick], slot_payload_crc[pick]);
-            }
-        }
-    } else {
-        boot_log("[ext_ota] persist: skip last_good update (meta invalid)\r\n");
-    }
 }
 
 static void service_ext_ota_log_slot_inventory(const boot_meta_t *meta)
@@ -628,10 +614,19 @@ void service_handle_reset_boot_decision(void)
     boot_meta_t meta;
     (void)boot_meta_load(&meta);
 
-    if (meta.upgrade_state == BOOT_EXT_UPGRADE_PENDING && meta.ext_staged_len > 0U
-        && meta.ext_staged_len <= EXT_OTA_SLOT_SIZE) {
-        boot_log("[ext_ota] pending install: SPI slot %u, %lu B -> internal A\r\n",
+    /* Power-loss safe install: PENDING/INSTALLING always tries to install; never jump APP in INSTALLING. */
+    if ((meta.upgrade_state == BOOT_EXT_UPGRADE_PENDING || meta.upgrade_state == BOOT_EXT_UPGRADE_INSTALLING)
+        && meta.ext_staged_len > 0U && meta.ext_staged_len <= EXT_OTA_SLOT_SIZE) {
+        boot_log("[ext_ota] %s install: SPI slot %u, %lu B -> internal A\r\n",
+                 (meta.upgrade_state == BOOT_EXT_UPGRADE_PENDING) ? "pending" : "resuming",
                  (unsigned)meta.ext_staged_slot, (unsigned long)meta.ext_staged_len);
+
+        /* Mark INSTALLING before touching internal flash so a reset won't jump into half-written app. */
+        if (meta.upgrade_state != BOOT_EXT_UPGRADE_INSTALLING) {
+            meta.upgrade_state = BOOT_EXT_UPGRADE_INSTALLING;
+            boot_meta_commit(&meta);
+        }
+
         if (service_ext_ota_try_install_from_spi(&meta)) {
             boot_log("[ext_ota] cold reset after install\r\n");
             HAL_NVIC_SystemReset();
@@ -661,6 +656,11 @@ void service_handle_reset_boot_decision(void)
         uint32_t jump_base = 0U;
         service_pick_boot_base(&meta, &jump_base);
         if (jump_base != 0U) {
+            if (meta.upgrade_state == BOOT_EXT_UPGRADE_INSTALLING) {
+                boot_log("[ext_ota] INSTALLING: refuse jump; waiting for UART OTA / reset\r\n");
+                boot_state_set(BOOT_STATE_CHECK_UPDATE_PATH);
+                return;
+            }
 #if BOOT_GOAL4_ENABLE
             if (meta.boot_attempts >= (uint8_t)BOOT_MAX_BOOT_ATTEMPTS) {
                 boot_log("[goal4] max boot attempts (%u): try rollback from SPI history\r\n",
@@ -795,7 +795,7 @@ download_result_t service_receive_ota_auto(uint8_t *work_buf)
         return DOWNLOAD_OK;
     }
 
-    boot_log("[ota] probe is not paged magic — legacy UART disabled (use --paged)\r\n");
+    boot_log("[ota] probe is not paged magic - legacy UART disabled (use --paged)\r\n");
     return DOWNLOAD_ERR_SIZE_INVALID;
 }
 

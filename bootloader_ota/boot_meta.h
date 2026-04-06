@@ -31,6 +31,8 @@
 #define BOOT_EXT_UPGRADE_IDLE (0U)
 /** Paged image stored on SPI NOR; bootloader will copy to internal slot on next boot. */
 #define BOOT_EXT_UPGRADE_PENDING (0xE51A0001U)
+/** SPI->internal install in progress (power-loss safe: never jump app in this state). */
+#define BOOT_EXT_UPGRADE_INSTALLING (0xE51A0002U)
 
 /**
  * Packed layout: @c update_flag at byte offset 0xFC (252) from page base = BOOT_UPDATE_FLAG_ADDR.

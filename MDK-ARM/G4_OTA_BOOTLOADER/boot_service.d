@@ -56,3 +56,4 @@ g4_ota_bootloader\boot_service.o: ..\bootloader_ota\ota_image.h
 g4_ota_bootloader\boot_service.o: ..\bootloader_ota\paged_download.h
 g4_ota_bootloader\boot_service.o: ../Core/Inc/usart.h
 g4_ota_bootloader\boot_service.o: D:\keil5\ARM\ARMCC\Bin\..\include\string.h
+g4_ota_bootloader\boot_service.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdarg.h

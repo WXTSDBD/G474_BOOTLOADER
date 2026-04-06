@@ -27,7 +27,16 @@ Project File Date:  04/06/2026
 <h2>Output:</h2>
 *** Using Compiler 'V5.06 update 5 (build 528)', folder: 'D:\keil5\ARM\ARMCC\Bin'
 Build target 'G4_OTA_BOOTLOADER'
-"G4_OTA_BOOTLOADER\G4_OTA_BOOTLOADER.axf" - 0 Error(s), 0 Warning(s).
+compiling boot_service.c...
+..\bootloader_ota\boot_service.c(406): warning:  #550-D: variable "slot_total_len"  was set but never used
+      uint32_t slot_total_len[3] = {0U, 0U, 0U};
+..\bootloader_ota\boot_service.c(407): warning:  #550-D: variable "slot_payload_crc"  was set but never used
+      uint32_t slot_payload_crc[3] = {0U, 0U, 0U};
+..\bootloader_ota\boot_service.c: 2 warnings, 0 errors
+linking...
+Program Size: Code=31418 RO-data=3438 RW-data=60 ZI-data=7124  
+FromELF: creating hex file...
+"G4_OTA_BOOTLOADER\G4_OTA_BOOTLOADER.axf" - 0 Error(s), 2 Warning(s).
 
 <h2>Software Packages used:</h2>
 
@@ -51,7 +60,7 @@ Package Vendor: Keil
 
    * Component: ARM::CMSIS:CORE:5.4.0
       Include file:  CMSIS\Core\Include\tz_context.h
-Build Time Elapsed:  00:00:01
+Build Time Elapsed:  00:00:04
 </pre>
 </body>
 </html>

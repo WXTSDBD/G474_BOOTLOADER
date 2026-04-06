@@ -124,7 +124,7 @@ void boot_meta_commit(const boot_meta_t *in)
     for (uint32_t off = 0U; off < (uint32_t)sizeof(boot_meta_t); off += 8U) {
         uint64_t w = 0U;
 	    uint8_t copy_len = (off + 8U > sizeof(boot_meta_t)) ? (sizeof(boot_meta_t) - off) : 8U;
-        memcpy(&w, (const uint8_t *)in + off, sizeof(w));
+        memcpy(&w, (const uint8_t *)in + off, copy_len);
         uint32_t addr = BOOT_METADATA_PAGE_START + off;
         __disable_irq();
         if (HAL_FLASH_Program(FLASH_TYPEPROGRAM_DOUBLEWORD, addr, w) != HAL_OK) {

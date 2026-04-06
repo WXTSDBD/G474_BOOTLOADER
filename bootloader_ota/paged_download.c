@@ -16,6 +16,9 @@
 #include <stdio.h>
 #include <string.h>
 
+#define BOOT_ERR(cls, reason, fmt, ...) \
+    boot_log("[err] code=0x%02X%02X " fmt, (unsigned)(cls), (unsigned)(reason), ##__VA_ARGS__)
+
 static void paged_tx_u8(uint8_t b)
 {
     (void)HAL_UART_Transmit(&huart3, &b, 1U, 1000U);
@@ -178,6 +181,7 @@ static download_result_t paged_run_programming_session(const ota_paged_hdr_t *hd
 
     if (!ExtOtaStorage_SlotValid(ext_slot)) {
         boot_log("[paged->ext] bad SPI slot %u\r\n", (unsigned)ext_slot);
+        BOOT_ERR(0x04, 0x04, "SPI slot invalid=%u\r\n", (unsigned)ext_slot);
         paged_tx_u8(OTA_PAGED_NACK);
         return DOWNLOAD_ERR_PAGED_HEADER;
     }
@@ -203,6 +207,7 @@ static download_result_t paged_run_programming_session(const ota_paged_hdr_t *hd
 
     if (!ExtOtaStorage_EraseSlot(&hflash, ext_slot)) {
         boot_log("[paged->ext] EraseSlot FAIL\r\n");
+        BOOT_ERR(0x04, 0x03, "SPI erase slot%u FAIL\r\n", (unsigned)ext_slot);
         paged_tx_u8(OTA_PAGED_NACK);
         return DOWNLOAD_ERR_OTA_FLASH_FAILED;
     }
@@ -217,6 +222,7 @@ static download_result_t paged_run_programming_session(const ota_paged_hdr_t *hd
             if (HAL_UART_Receive(&huart3, page_buf, (uint16_t)BOOT_OTA_PAGE_SIZE, (uint32_t)BOOT_PAGED_CHUNK_TIMEOUT_MS)
                 != HAL_OK) {
                 boot_log("[paged] page %lu recv timeout/fail\r\n", (unsigned long)(i + 1U));
+                BOOT_ERR(0x02, 0x03, "page recv timeout page=%lu\r\n", (unsigned long)(i + 1U));
                 paged_tx_u8(OTA_PAGED_NACK);
                 return DOWNLOAD_ERR_PAGED_PAGE;
             }
@@ -224,6 +230,7 @@ static download_result_t paged_run_programming_session(const ota_paged_hdr_t *hd
             uint8_t crc_le4[4];
             if (HAL_UART_Receive(&huart3, crc_le4, 4U, (uint32_t)BOOT_PAGED_CHUNK_TIMEOUT_MS) != HAL_OK) {
                 boot_log("[paged] page %lu CRC recv timeout/fail\r\n", (unsigned long)(i + 1U));
+                BOOT_ERR(0x02, 0x04, "page crc timeout page=%lu\r\n", (unsigned long)(i + 1U));
                 paged_tx_u8(OTA_PAGED_NACK);
                 return DOWNLOAD_ERR_PAGED_PAGE;
             }
@@ -241,6 +248,9 @@ static download_result_t paged_run_programming_session(const ota_paged_hdr_t *hd
                 boot_log("[paged] CRC mismatch page %lu try %lu/10: wire=0x%08lX calc=0x%08lX -> NACK\r\n",
                          (unsigned long)(i + 1U), (unsigned long)(attempt + 1U), (unsigned long)crc_wire,
                          (unsigned long)crc_calc);
+                BOOT_ERR(0x02, 0x07, "frame crc mismatch page=%lu try=%lu wire=0x%08lX calc=0x%08lX\r\n",
+                         (unsigned long)(i + 1U), (unsigned long)(attempt + 1U), (unsigned long)crc_wire,
+                         (unsigned long)crc_calc);
                 paged_tx_u8(OTA_PAGED_NACK);
                 continue; /* host should resend same page */
             }
@@ -252,6 +262,7 @@ static download_result_t paged_run_programming_session(const ota_paged_hdr_t *hd
 
         if (!page_ok) {
             boot_log("[paged] CRC retry limit reached page %lu (10) -> FAIL\r\n", (unsigned long)(i + 1U));
+            BOOT_ERR(0x02, 0x07, "retry exhausted page=%lu\r\n", (unsigned long)(i + 1U));
             return DOWNLOAD_ERR_PAGED_PAGE;
         }
 
@@ -260,6 +271,7 @@ static download_result_t paged_run_programming_session(const ota_paged_hdr_t *hd
                           | ((uint32_t)page_buf[3] << 24U);
             if (mg != OTA_IMAGE_MAGIC) {
                 boot_log("[paged->ext] first page must start with OTA_IMAGE_MAGIC (full .ota from pack_ota.py)\r\n");
+                BOOT_ERR(0x03, 0x01, "OTA magic mismatch on first page\r\n");
                 paged_tx_u8(OTA_PAGED_NACK);
                 return DOWNLOAD_ERR_PAGED_PAGE;
             }
@@ -274,6 +286,7 @@ static download_result_t paged_run_programming_session(const ota_paged_hdr_t *hd
             memcpy(&ota_hdr, page_buf, OTA_IMAGE_HEADER_SIZE);
             if (ota_hdr.hdr_version != OTA_IMAGE_HEADER_VERSION || ota_hdr.target_slot != 0U) {
                 boot_log("[paged->ext] bad OTA header (ver/slot)\r\n");
+                BOOT_ERR(0x03, 0x02, "OTA header ver/slot invalid\r\n");
                 paged_tx_u8(OTA_PAGED_NACK);
                 return DOWNLOAD_ERR_PAGED_PAGE;
             }
@@ -294,6 +307,7 @@ static download_result_t paged_run_programming_session(const ota_paged_hdr_t *hd
         if (!ExtOtaStorage_Write(&hflash, ext_slot, offset, page_buf, chunk)) {
             boot_log("[paged->ext] write FAIL page %lu off=%lu\r\n", (unsigned long)(i + 1U),
                      (unsigned long)offset);
+            BOOT_ERR(0x04, 0x02, "SPI write FAIL slot%u off=%lu\r\n", (unsigned)ext_slot, (unsigned long)offset);
             paged_tx_u8(OTA_PAGED_NACK);
             return DOWNLOAD_ERR_OTA_FLASH_FAILED;
         }
@@ -309,11 +323,13 @@ static download_result_t paged_run_programming_session(const ota_paged_hdr_t *hd
     uint8_t endb = 0U;
     if (HAL_UART_Receive(&huart3, &endb, 1U, (uint32_t)BOOT_PAGED_CHUNK_TIMEOUT_MS) != HAL_OK) {
         boot_log("[paged] END byte timeout\r\n");
+        BOOT_ERR(0x02, 0x05, "END timeout\r\n");
         paged_tx_u8(OTA_PAGED_NACK);
         return DOWNLOAD_ERR_PAGED_END;
     }
     if (endb != OTA_PAGED_CMD_END) {
         boot_log("[paged] bad END 0x%02X\r\n", (unsigned)endb);
+        BOOT_ERR(0x02, 0x06, "bad END 0x%02X\r\n", (unsigned)endb);
         paged_tx_u8(OTA_PAGED_NACK);
         return DOWNLOAD_ERR_PAGED_END;
     }
@@ -324,11 +340,14 @@ static download_result_t paged_run_programming_session(const ota_paged_hdr_t *hd
         uint32_t c = paged_crc32_hw_stream_spi(ext_slot, OTA_IMAGE_HEADER_SIZE, len, page_buf);
         if (c == 0U && ota_hdr.payload_crc32 != 0U) {
             boot_log("[paged] ext_crc: calc FAIL (SPI read)\r\n");
+            BOOT_ERR(0x04, 0x01, "SPI read fail during ext_crc\r\n");
             paged_tx_u8(OTA_PAGED_NACK);
             return DOWNLOAD_ERR_OTA_FLASH_FAILED;
         }
         if (c != ota_hdr.payload_crc32) {
             boot_log("[paged] ext_crc: MISMATCH calc=0x%08lX hdr=0x%08lX -> NACK END\r\n", (unsigned long)c,
+                     (unsigned long)ota_hdr.payload_crc32);
+            BOOT_ERR(0x03, 0x06, "payload CRC mismatch calc=0x%08lX hdr=0x%08lX\r\n", (unsigned long)c,
                      (unsigned long)ota_hdr.payload_crc32);
             paged_tx_u8(OTA_PAGED_NACK);
             return DOWNLOAD_ERR_OTA_FLASH_FAILED;

@@ -1833,9 +1833,9 @@
       </Doc>
       <Doc>
         <Name>..\bootloader_ota\boot_service.c</Name>
-        <ColumnNumber>21</ColumnNumber>
-        <TopLine>796</TopLine>
-        <CurrentLine>807</CurrentLine>
+        <ColumnNumber>22</ColumnNumber>
+        <TopLine>667</TopLine>
+        <CurrentLine>692</CurrentLine>
         <Folding>1</Folding>
         <ContractedFolders></ContractedFolders>
         <PaneID>0</PaneID>
