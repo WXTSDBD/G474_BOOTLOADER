@@ -14,7 +14,7 @@
 /** Distinct from @ref OTA_IMAGE_MAGIC; first bytes of paged session. */
 #define OTA_PAGED_HDR_MAGIC (0x0FA470A2U)
 
-#define OTA_PAGED_HDR_VERSION (1U)
+#define OTA_PAGED_HDR_VERSION (2U)
 
 /** Host sends this single byte after all data pages. */
 #define OTA_PAGED_CMD_END (0xE5U)

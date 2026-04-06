@@ -2,27 +2,22 @@
 #include "boot_meta.h"
 #include "boot_log.h"
 #include <stdio.h>
-/** Simple CRC-32 (IEEE poly 0xEDB88320), init 0xFFFFFFFF, final xor 0xFFFFFFFF. */
-static uint32_t ota_crc32_update(uint32_t crc, const uint8_t *data, uint32_t len)
+/** CRC32 (non-reflect) to match MCU HW CRC config (poly 0x04C11DB7, init 0xFFFFFFFF, xorout 0). */
+static uint32_t ota_crc32_payload(const uint8_t *payload, uint32_t len)
 {
+    uint32_t poly = 0x04C11DB7U;
+    uint32_t crc = 0xFFFFFFFFU;
     for (uint32_t i = 0U; i < len; i++) {
-        crc ^= (uint32_t)data[i];
+        crc ^= ((uint32_t)payload[i] << 24U);
         for (uint8_t k = 0U; k < 8U; k++) {
-            uint32_t m = crc & 1U;
-            crc >>= 1U;
-            if (m != 0U) {
-                crc ^= 0xEDB88320U;
+            if ((crc & 0x80000000U) != 0U) {
+                crc = (crc << 1U) ^ poly;
+            } else {
+                crc <<= 1U;
             }
         }
     }
     return crc;
-}
-
-static uint32_t ota_crc32_payload(const uint8_t *payload, uint32_t len)
-{
-    uint32_t c = 0xFFFFFFFFU;
-    c = ota_crc32_update(c, payload, len);
-    return c ^ 0xFFFFFFFFU;
 }
 
 bool ota_image_resolve(const uint8_t *buf, uint32_t total_len, bool *wrapped_out, uint8_t *target_slot_out,

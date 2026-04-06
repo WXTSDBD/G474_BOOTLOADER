@@ -3,6 +3,7 @@
 #include "boot_layout.h"
 #include "boot_log.h"
 #include "boot_meta.h"
+#include "crc.h"
 #include "ext_ota_layout.h"
 #include "ext_ota_storage.h"
 #include "ota_image.h"
@@ -18,6 +19,65 @@
 static void paged_tx_u8(uint8_t b)
 {
     (void)HAL_UART_Transmit(&huart3, &b, 1U, 1000U);
+}
+
+static uint32_t paged_le32(const uint8_t b[4])
+{
+    return (uint32_t)b[0] | ((uint32_t)b[1] << 8U) | ((uint32_t)b[2] << 16U) | ((uint32_t)b[3] << 24U);
+}
+
+static uint32_t paged_crc32_hw_512(const uint8_t *page512)
+{
+    if (page512 == NULL) {
+        return 0U;
+    }
+
+    /* CRC peripheral is configured by MX_CRC_Init(): default poly (0x04C11DB7), init=0xFFFFFFFF,
+     * no input/output inversion, input format bytes. */
+    __HAL_CRC_DR_RESET(&hcrc);
+
+    /* HAL CRC expects uint32_t*; ensure word-aligned access even if page_buf is not aligned. */
+    uintptr_t a = (uintptr_t)(const void *)page512;
+    if ((a & 3U) != 0U) {
+        uint32_t tmp[BOOT_OTA_PAGE_SIZE / 4U];
+        memcpy(tmp, page512, BOOT_OTA_PAGE_SIZE);
+        return HAL_CRC_Accumulate(&hcrc, tmp, BOOT_OTA_PAGE_SIZE);
+    }
+    return HAL_CRC_Accumulate(&hcrc, (uint32_t *)(const void *)page512, BOOT_OTA_PAGE_SIZE);
+}
+
+static uint32_t paged_crc32_hw_stream_spi(uint8_t spi_slot, uint32_t spi_off, uint32_t len, uint8_t *scratch_512)
+{
+    if (len == 0U || scratch_512 == NULL) {
+        return 0U;
+    }
+
+    __HAL_CRC_DR_RESET(&hcrc);
+
+    uint32_t pos = 0U;
+    while (pos < len) {
+        uint32_t n = len - pos;
+        if (n > (uint32_t)BOOT_OTA_PAGE_SIZE) {
+            n = (uint32_t)BOOT_OTA_PAGE_SIZE;
+        }
+        if (!ExtOtaStorage_Read(&hflash, spi_slot, spi_off + pos, scratch_512, n)) {
+            return 0U;
+        }
+
+        uintptr_t a = (uintptr_t)(const void *)scratch_512;
+        if ((a & 3U) != 0U || (n & 3U) != 0U) {
+            uint32_t tmp[BOOT_OTA_PAGE_SIZE / 4U];
+            memset(tmp, 0, sizeof(tmp));
+            memcpy(tmp, scratch_512, n);
+            (void)HAL_CRC_Accumulate(&hcrc, tmp, n);
+        } else {
+            (void)HAL_CRC_Accumulate(&hcrc, (uint32_t *)(const void *)scratch_512, n);
+        }
+
+        pos += n;
+    }
+
+    return hcrc.Instance->DR;
 }
 
 static bool paged_hdr_valid(const ota_paged_hdr_t *h)
@@ -107,6 +167,17 @@ static download_result_t paged_run_programming_session(const ota_paged_hdr_t *hd
         return DOWNLOAD_ERR_PAGED_HEADER;
     }
 
+    uint32_t crc_ok = 0U;
+    uint32_t crc_bad = 0U;
+    uint32_t crc_retx = 0U;
+    uint32_t first_bad_page = 0U;
+    uint32_t first_bad_wire = 0U;
+    uint32_t first_bad_calc = 0U;
+
+    ota_image_header_t ota_hdr;
+    memset(&ota_hdr, 0, sizeof(ota_hdr));
+    bool ota_hdr_ok = false;
+
     uint32_t n_pages = (hdr->bin_len + (uint32_t)BOOT_OTA_PAGE_SIZE - 1U) / (uint32_t)BOOT_OTA_PAGE_SIZE;
 
     boot_log("[paged->ext] hdr host_slot=%u (ignored) dest_ext=%u abs=0x%08lX bin_len=%lu pages=%lu\r\n",
@@ -126,10 +197,46 @@ static download_result_t paged_run_programming_session(const ota_paged_hdr_t *hd
     paged_tx_u8(OTA_PAGED_ACK);
 
     for (uint32_t i = 0U; i < n_pages; i++) {
-        if (HAL_UART_Receive(&huart3, page_buf, (uint16_t)BOOT_OTA_PAGE_SIZE, (uint32_t)BOOT_PAGED_CHUNK_TIMEOUT_MS)
-            != HAL_OK) {
-            boot_log("[paged] page %lu recv timeout/fail\r\n", (unsigned long)(i + 1U));
-            paged_tx_u8(OTA_PAGED_NACK);
+        bool page_ok = false;
+        for (uint32_t attempt = 0U; attempt < 10U; attempt++) {
+            if (HAL_UART_Receive(&huart3, page_buf, (uint16_t)BOOT_OTA_PAGE_SIZE, (uint32_t)BOOT_PAGED_CHUNK_TIMEOUT_MS)
+                != HAL_OK) {
+                boot_log("[paged] page %lu recv timeout/fail\r\n", (unsigned long)(i + 1U));
+                paged_tx_u8(OTA_PAGED_NACK);
+                return DOWNLOAD_ERR_PAGED_PAGE;
+            }
+
+            uint8_t crc_le4[4];
+            if (HAL_UART_Receive(&huart3, crc_le4, 4U, (uint32_t)BOOT_PAGED_CHUNK_TIMEOUT_MS) != HAL_OK) {
+                boot_log("[paged] page %lu CRC recv timeout/fail\r\n", (unsigned long)(i + 1U));
+                paged_tx_u8(OTA_PAGED_NACK);
+                return DOWNLOAD_ERR_PAGED_PAGE;
+            }
+
+            uint32_t crc_wire = paged_le32(crc_le4);
+            uint32_t crc_calc = paged_crc32_hw_512(page_buf);
+            if (crc_wire != crc_calc) {
+                crc_bad++;
+                if (first_bad_page == 0U) {
+                    first_bad_page = i + 1U;
+                    first_bad_wire = crc_wire;
+                    first_bad_calc = crc_calc;
+                }
+                crc_retx++;
+                boot_log("[paged] CRC mismatch page %lu try %lu/10: wire=0x%08lX calc=0x%08lX -> NACK\r\n",
+                         (unsigned long)(i + 1U), (unsigned long)(attempt + 1U), (unsigned long)crc_wire,
+                         (unsigned long)crc_calc);
+                paged_tx_u8(OTA_PAGED_NACK);
+                continue; /* host should resend same page */
+            }
+
+            crc_ok++;
+            page_ok = true;
+            break;
+        }
+
+        if (!page_ok) {
+            boot_log("[paged] CRC retry limit reached page %lu (10) -> FAIL\r\n", (unsigned long)(i + 1U));
             return DOWNLOAD_ERR_PAGED_PAGE;
         }
 
@@ -141,6 +248,26 @@ static download_result_t paged_run_programming_session(const ota_paged_hdr_t *hd
                 paged_tx_u8(OTA_PAGED_NACK);
                 return DOWNLOAD_ERR_PAGED_PAGE;
             }
+
+            if (hdr->bin_len < OTA_IMAGE_HEADER_SIZE) {
+                boot_log("[paged->ext] bin_len %lu < OTA header %u\r\n", (unsigned long)hdr->bin_len,
+                         (unsigned)OTA_IMAGE_HEADER_SIZE);
+                paged_tx_u8(OTA_PAGED_NACK);
+                return DOWNLOAD_ERR_PAGED_PAGE;
+            }
+
+            memcpy(&ota_hdr, page_buf, OTA_IMAGE_HEADER_SIZE);
+            if (ota_hdr.hdr_version != OTA_IMAGE_HEADER_VERSION || ota_hdr.target_slot != 0U) {
+                boot_log("[paged->ext] bad OTA header (ver/slot)\r\n");
+                paged_tx_u8(OTA_PAGED_NACK);
+                return DOWNLOAD_ERR_PAGED_PAGE;
+            }
+            if (ota_hdr.payload_size == 0U || (OTA_IMAGE_HEADER_SIZE + ota_hdr.payload_size) > hdr->bin_len) {
+                boot_log("[paged->ext] bad OTA payload_size vs bin_len\r\n");
+                paged_tx_u8(OTA_PAGED_NACK);
+                return DOWNLOAD_ERR_PAGED_PAGE;
+            }
+            ota_hdr_ok = true;
         }
 
         uint32_t offset = i * (uint32_t)BOOT_OTA_PAGE_SIZE;
@@ -176,7 +303,33 @@ static download_result_t paged_run_programming_session(const ota_paged_hdr_t *hd
         return DOWNLOAD_ERR_PAGED_END;
     }
 
+    /* Whole-image CRC verify (payload CRC from OTA header), if enabled by flags. */
+    if (ota_hdr_ok && (ota_hdr.flags & 1U) != 0U) {
+        uint32_t len = ota_hdr.payload_size;
+        uint32_t c = paged_crc32_hw_stream_spi(ext_slot, OTA_IMAGE_HEADER_SIZE, len, page_buf);
+        if (c == 0U && ota_hdr.payload_crc32 != 0U) {
+            boot_log("[paged] ext_crc: calc FAIL (SPI read)\r\n");
+            paged_tx_u8(OTA_PAGED_NACK);
+            return DOWNLOAD_ERR_OTA_FLASH_FAILED;
+        }
+        if (c != ota_hdr.payload_crc32) {
+            boot_log("[paged] ext_crc: MISMATCH calc=0x%08lX hdr=0x%08lX -> NACK END\r\n", (unsigned long)c,
+                     (unsigned long)ota_hdr.payload_crc32);
+            paged_tx_u8(OTA_PAGED_NACK);
+            return DOWNLOAD_ERR_OTA_FLASH_FAILED;
+        }
+        boot_log("[paged] ext_crc: OK 0x%08lX (payload %lu B)\r\n", (unsigned long)c, (unsigned long)len);
+    } else {
+        boot_log("[paged] ext_crc: skipped (OTA flag off)\r\n");
+    }
+
     paged_tx_u8(OTA_PAGED_ACK);
+    boot_log("[paged] CRC summary (enforced): ok=%lu bad=%lu retx=%lu\r\n", (unsigned long)crc_ok,
+             (unsigned long)crc_bad, (unsigned long)crc_retx);
+    if (first_bad_page != 0U) {
+        boot_log("[paged] CRC first bad page %lu: wire=0x%08lX calc=0x%08lX\r\n", (unsigned long)first_bad_page,
+                 (unsigned long)first_bad_wire, (unsigned long)first_bad_calc);
+    }
     *slot_out = ext_slot;
 
     {

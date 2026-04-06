@@ -28,6 +28,8 @@ g4_ota_bootloader\boot_meta.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal
 g4_ota_bootloader\boot_meta.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h
 g4_ota_bootloader\boot_meta.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h
 g4_ota_bootloader\boot_meta.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h
+g4_ota_bootloader\boot_meta.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h
+g4_ota_bootloader\boot_meta.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h
 g4_ota_bootloader\boot_meta.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h
 g4_ota_bootloader\boot_meta.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h
 g4_ota_bootloader\boot_meta.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h

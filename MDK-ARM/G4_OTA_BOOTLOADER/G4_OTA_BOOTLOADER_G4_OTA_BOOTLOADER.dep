@@ -1,9 +1,9 @@
 Dependencies for Project 'G4_OTA_BOOTLOADER', Target 'G4_OTA_BOOTLOADER': (DO NOT MODIFY !)
-F (startup_stm32g474xx.s)(0x69D263B2)(--cpu Cortex-M4.fp -g --apcs=interwork -I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include--pd "__UVISION_VERSION SETA 524" --pd "_RTE_ SETA 1" --pd "STM32G474xx SETA 1"--list startup_stm32g474xx.lst --xref -o g4_ota_bootloader\startup_stm32g474xx.o --depend g4_ota_bootloader\startup_stm32g474xx.d)
-F (../Core/Src/main.c)(0x69D28BAD)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\main.o --omf_browse g4_ota_bootloader\main.crf --depend g4_ota_bootloader\main.d)
+F (startup_stm32g474xx.s)(0x69D38617)(--cpu Cortex-M4.fp -g --apcs=interwork -I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include--pd "__UVISION_VERSION SETA 524" --pd "_RTE_ SETA 1" --pd "STM32G474xx SETA 1"--list startup_stm32g474xx.lst --xref -o g4_ota_bootloader\startup_stm32g474xx.o --depend g4_ota_bootloader\startup_stm32g474xx.d)
+F (../Core/Src/main.c)(0x69D37F9B)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\main.o --omf_browse g4_ota_bootloader\main.crf --depend g4_ota_bootloader\main.d)
 I (../Core/Inc/main.h)(0x69D22265)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -23,6 +23,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -35,6 +37,7 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
+I (../Core/Inc/crc.h)(0x69D37F9A)
 I (../Core/Inc/spi.h)(0x69D22264)
 I (../Core/Inc/usart.h)(0x69D22265)
 I (../Core/Inc/gpio.h)(0x69D22264)
@@ -50,7 +53,7 @@ F (../Core/Src/gpio.c)(0x69D22264)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=int
 I (../Core/Inc/gpio.h)(0x69D22264)
 I (../Core/Inc/main.h)(0x69D22265)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -70,6 +73,46 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_spi.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_spi_ex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim_ex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
+F (../Core/Src/crc.c)(0x69D38616)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\crc.o --omf_browse g4_ota_bootloader\crc.crf --depend g4_ota_bootloader\crc.d)
+I (../Core/Inc/crc.h)(0x69D37F9A)
+I (../Core/Inc/main.h)(0x69D22265)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g474xx.h)(0x699C600A)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x699C5FC2)
+I (D:\keil5\ARM\ARMCC\include\stdint.h)(0x588B8344)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x699C5FC2)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x699C5FC2)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x699C5FC2)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x699C5FC2)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x699C600A)
+I (D:\keil5\ARM\ARMCC\include\stddef.h)(0x588B8344)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -86,7 +129,7 @@ F (../Core/Src/spi.c)(0x69D22264)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=inte
 I (../Core/Inc/spi.h)(0x69D22264)
 I (../Core/Inc/main.h)(0x69D22265)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -106,6 +149,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -122,7 +167,7 @@ F (../Core/Src/usart.c)(0x69D22265)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=in
 I (../Core/Inc/usart.h)(0x69D22265)
 I (../Core/Inc/main.h)(0x69D22265)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -142,6 +187,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -157,7 +204,7 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
 F (../Core/Src/stm32g4xx_it.c)(0x69D24E52)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\stm32g4xx_it.o --omf_browse g4_ota_bootloader\stm32g4xx_it.crf --depend g4_ota_bootloader\stm32g4xx_it.d)
 I (../Core/Inc/main.h)(0x69D22265)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -177,6 +224,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -193,7 +242,7 @@ I (../Core/Inc/stm32g4xx_it.h)(0x69D24E52)
 F (../Core/Src/stm32g4xx_hal_msp.c)(0x69D22265)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\stm32g4xx_hal_msp.o --omf_browse g4_ota_bootloader\stm32g4xx_hal_msp.crf --depend g4_ota_bootloader\stm32g4xx_hal_msp.d)
 I (../Core/Inc/main.h)(0x69D22265)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -213,6 +262,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -227,7 +278,7 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
 F (../Core/Src/stm32g4xx_hal_timebase_tim.c)(0x69D24E52)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\stm32g4xx_hal_timebase_tim.o --omf_browse g4_ota_bootloader\stm32g4xx_hal_timebase_tim.crf --depend g4_ota_bootloader\stm32g4xx_hal_timebase_tim.d)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -247,6 +298,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -259,9 +312,9 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
-F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_spi.c)(0x699C600A)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\stm32g4xx_hal_spi.o --omf_browse g4_ota_bootloader\stm32g4xx_hal_spi.crf --depend g4_ota_bootloader\stm32g4xx_hal_spi.d)
+F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_crc.c)(0x699C600A)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\stm32g4xx_hal_crc.o --omf_browse g4_ota_bootloader\stm32g4xx_hal_crc.crf --depend g4_ota_bootloader\stm32g4xx_hal_crc.d)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -281,6 +334,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -293,9 +348,9 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
-F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_spi_ex.c)(0x699C600A)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\stm32g4xx_hal_spi_ex.o --omf_browse g4_ota_bootloader\stm32g4xx_hal_spi_ex.crf --depend g4_ota_bootloader\stm32g4xx_hal_spi_ex.d)
+F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_crc_ex.c)(0x699C600A)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\stm32g4xx_hal_crc_ex.o --omf_browse g4_ota_bootloader\stm32g4xx_hal_crc_ex.crf --depend g4_ota_bootloader\stm32g4xx_hal_crc_ex.d)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -315,6 +370,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -329,7 +386,7 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
 F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal.c)(0x699C600A)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\stm32g4xx_hal.o --omf_browse g4_ota_bootloader\stm32g4xx_hal.crf --depend g4_ota_bootloader\stm32g4xx_hal.d)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -349,6 +406,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -363,7 +422,7 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
 F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc.c)(0x699C600A)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\stm32g4xx_hal_rcc.o --omf_browse g4_ota_bootloader\stm32g4xx_hal_rcc.crf --depend g4_ota_bootloader\stm32g4xx_hal_rcc.d)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -383,6 +442,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -397,7 +458,7 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
 F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c)(0x699C600A)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\stm32g4xx_hal_rcc_ex.o --omf_browse g4_ota_bootloader\stm32g4xx_hal_rcc_ex.crf --depend g4_ota_bootloader\stm32g4xx_hal_rcc_ex.d)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -417,6 +478,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -431,7 +494,7 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
 F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_flash.c)(0x699C600A)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\stm32g4xx_hal_flash.o --omf_browse g4_ota_bootloader\stm32g4xx_hal_flash.crf --depend g4_ota_bootloader\stm32g4xx_hal_flash.d)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -451,6 +514,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -465,7 +530,7 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
 F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_flash_ex.c)(0x699C600A)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\stm32g4xx_hal_flash_ex.o --omf_browse g4_ota_bootloader\stm32g4xx_hal_flash_ex.crf --depend g4_ota_bootloader\stm32g4xx_hal_flash_ex.d)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -485,6 +550,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -499,7 +566,7 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
 F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_flash_ramfunc.c)(0x699C600A)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\stm32g4xx_hal_flash_ramfunc.o --omf_browse g4_ota_bootloader\stm32g4xx_hal_flash_ramfunc.crf --depend g4_ota_bootloader\stm32g4xx_hal_flash_ramfunc.d)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -519,6 +586,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -533,7 +602,7 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
 F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_gpio.c)(0x699C600A)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\stm32g4xx_hal_gpio.o --omf_browse g4_ota_bootloader\stm32g4xx_hal_gpio.crf --depend g4_ota_bootloader\stm32g4xx_hal_gpio.d)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -553,6 +622,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -567,7 +638,7 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
 F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_exti.c)(0x699C600A)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\stm32g4xx_hal_exti.o --omf_browse g4_ota_bootloader\stm32g4xx_hal_exti.crf --depend g4_ota_bootloader\stm32g4xx_hal_exti.d)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -587,6 +658,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -601,7 +674,7 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
 F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_dma.c)(0x699C600A)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\stm32g4xx_hal_dma.o --omf_browse g4_ota_bootloader\stm32g4xx_hal_dma.crf --depend g4_ota_bootloader\stm32g4xx_hal_dma.d)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -621,6 +694,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -635,7 +710,7 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
 F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_dma_ex.c)(0x699C600A)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\stm32g4xx_hal_dma_ex.o --omf_browse g4_ota_bootloader\stm32g4xx_hal_dma_ex.crf --depend g4_ota_bootloader\stm32g4xx_hal_dma_ex.d)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -655,6 +730,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -669,7 +746,7 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
 F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_pwr.c)(0x699C600A)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\stm32g4xx_hal_pwr.o --omf_browse g4_ota_bootloader\stm32g4xx_hal_pwr.crf --depend g4_ota_bootloader\stm32g4xx_hal_pwr.d)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -689,6 +766,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -703,7 +782,7 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
 F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_pwr_ex.c)(0x699C600A)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\stm32g4xx_hal_pwr_ex.o --omf_browse g4_ota_bootloader\stm32g4xx_hal_pwr_ex.crf --depend g4_ota_bootloader\stm32g4xx_hal_pwr_ex.d)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -723,6 +802,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -737,7 +818,7 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
 F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_cortex.c)(0x699C600A)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\stm32g4xx_hal_cortex.o --omf_browse g4_ota_bootloader\stm32g4xx_hal_cortex.crf --depend g4_ota_bootloader\stm32g4xx_hal_cortex.d)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -757,6 +838,80 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_spi.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_spi_ex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim_ex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
+F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_spi.c)(0x699C600A)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\stm32g4xx_hal_spi.o --omf_browse g4_ota_bootloader\stm32g4xx_hal_spi.crf --depend g4_ota_bootloader\stm32g4xx_hal_spi.d)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g474xx.h)(0x699C600A)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x699C5FC2)
+I (D:\keil5\ARM\ARMCC\include\stdint.h)(0x588B8344)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x699C5FC2)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x699C5FC2)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x699C5FC2)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x699C5FC2)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x699C600A)
+I (D:\keil5\ARM\ARMCC\include\stddef.h)(0x588B8344)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ramfunc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_spi.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_spi_ex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim_ex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
+F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_spi_ex.c)(0x699C600A)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\stm32g4xx_hal_spi_ex.o --omf_browse g4_ota_bootloader\stm32g4xx_hal_spi_ex.crf --depend g4_ota_bootloader\stm32g4xx_hal_spi_ex.d)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g474xx.h)(0x699C600A)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x699C5FC2)
+I (D:\keil5\ARM\ARMCC\include\stdint.h)(0x588B8344)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x699C5FC2)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x699C5FC2)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x699C5FC2)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x699C5FC2)
+I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x699C600A)
+I (D:\keil5\ARM\ARMCC\include\stddef.h)(0x588B8344)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc_ex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -771,7 +926,7 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
 F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_tim.c)(0x699C600A)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\stm32g4xx_hal_tim.o --omf_browse g4_ota_bootloader\stm32g4xx_hal_tim.crf --depend g4_ota_bootloader\stm32g4xx_hal_tim.d)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -791,6 +946,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -805,7 +962,7 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
 F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_tim_ex.c)(0x699C600A)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\stm32g4xx_hal_tim_ex.o --omf_browse g4_ota_bootloader\stm32g4xx_hal_tim_ex.crf --depend g4_ota_bootloader\stm32g4xx_hal_tim_ex.d)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -825,6 +982,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -839,7 +998,7 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
 F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart.c)(0x699C600A)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\stm32g4xx_hal_uart.o --omf_browse g4_ota_bootloader\stm32g4xx_hal_uart.crf --depend g4_ota_bootloader\stm32g4xx_hal_uart.d)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -859,6 +1018,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -873,7 +1034,7 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
 F (../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart_ex.c)(0x699C600A)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\stm32g4xx_hal_uart_ex.o --omf_browse g4_ota_bootloader\stm32g4xx_hal_uart_ex.crf --depend g4_ota_bootloader\stm32g4xx_hal_uart_ex.d)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -893,6 +1054,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -916,7 +1079,7 @@ I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x699C5FC2)
 I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x699C5FC2)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/system_stm32g4xx.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x699C600A)
@@ -927,6 +1090,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -944,7 +1109,7 @@ I (..\bootloader_ota\boot_log.h)(0x69BF8202)
 I (../Core/Inc/usart.h)(0x69D22265)
 I (../Core/Inc/main.h)(0x69D22265)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -964,6 +1129,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -988,7 +1155,7 @@ I (..\bootloader_ota\boot_log.h)(0x69BF8202)
 I (../ext_ota/ext_ota_layout.h)(0x69D36B5F)
 I (..\bootloader_ota\fpt.h)(0x69D24AD5)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -1007,6 +1174,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -1020,7 +1189,7 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
 I (D:\keil5\ARM\ARMCC\include\string.h)(0x588B8344)
-F (..\bootloader_ota\boot_service.c)(0x69D376E9)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\boot_service.o --omf_browse g4_ota_bootloader\boot_service.crf --depend g4_ota_bootloader\boot_service.d)
+F (..\bootloader_ota\boot_service.c)(0x69D39898)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\boot_service.o --omf_browse g4_ota_bootloader\boot_service.crf --depend g4_ota_bootloader\boot_service.d)
 I (..\bootloader_ota\boot_service.h)(0x69D28FE2)
 I (D:\keil5\ARM\ARMCC\include\stdbool.h)(0x588B8344)
 I (D:\keil5\ARM\ARMCC\include\stdint.h)(0x588B8344)
@@ -1029,7 +1198,7 @@ I (..\bootloader_ota\boot_layout.h)(0x69D28F4A)
 I (..\bootloader_ota\download.h)(0x69C9495B)
 I (../board_led/board_led.h)(0x69D267B6)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -1048,6 +1217,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -1069,9 +1240,10 @@ I (../ext_ota/ext_ota_storage.h)(0x69D27ECD)
 I (../flash/w25qxx.h)(0x69BEB477)
 I (../Core/Inc/spi.h)(0x69D22264)
 I (../Core/Inc/main.h)(0x69D22265)
+I (../Core/Inc/crc.h)(0x69D37F9A)
 I (..\bootloader_ota\fpt.h)(0x69D24AD5)
 I (..\bootloader_ota\ota_image.h)(0x69D28F54)
-I (..\bootloader_ota\paged_download.h)(0x69D36B81)
+I (..\bootloader_ota\paged_download.h)(0x69D38F94)
 I (../Core/Inc/usart.h)(0x69D22265)
 I (D:\keil5\ARM\ARMCC\include\string.h)(0x588B8344)
 F (..\bootloader_ota\boot_state.c)(0x69D26985)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\boot_state.o --omf_browse g4_ota_bootloader\boot_state.crf --depend g4_ota_bootloader\boot_state.d)
@@ -1086,7 +1258,7 @@ I (..\bootloader_ota\boot_meta.h)(0x69D36B60)
 I (..\bootloader_ota\download.h)(0x69C9495B)
 I (..\bootloader_ota\boot_telemetry.h)(0x69BFF387)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -1105,6 +1277,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -1130,7 +1304,7 @@ I (..\bootloader_ota\cpu_boot.h)(0x69BF8202)
 I (D:\keil5\ARM\ARMCC\include\stdint.h)(0x588B8344)
 I (..\bootloader_ota\boot_log.h)(0x69BF8202)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -1149,6 +1323,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -1170,7 +1346,7 @@ I (..\bootloader_ota\boot_config.h)(0x69D28F4A)
 I (..\bootloader_ota\boot_layout.h)(0x69D28F4A)
 I (..\bootloader_ota\boot_log.h)(0x69BF8202)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32G4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -1189,6 +1365,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -1210,7 +1388,7 @@ I (..\bootloader_ota\boot_config.h)(0x69D28F4A)
 I (..\bootloader_ota\boot_layout.h)(0x69D28F4A)
 I (..\bootloader_ota\boot_log.h)(0x69BF8202)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -1229,6 +1407,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -1242,7 +1422,7 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
 I (D:\keil5\ARM\ARMCC\include\string.h)(0x588B8344)
-F (..\bootloader_ota\ota_image.c)(0x69D28F54)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\ota_image.o --omf_browse g4_ota_bootloader\ota_image.crf --depend g4_ota_bootloader\ota_image.d)
+F (..\bootloader_ota\ota_image.c)(0x69D39885)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\ota_image.o --omf_browse g4_ota_bootloader\ota_image.crf --depend g4_ota_bootloader\ota_image.d)
 I (..\bootloader_ota\ota_image.h)(0x69D28F54)
 I (D:\keil5\ARM\ARMCC\include\stdbool.h)(0x588B8344)
 I (D:\keil5\ARM\ARMCC\include\stdint.h)(0x588B8344)
@@ -1250,8 +1430,8 @@ I (..\bootloader_ota\boot_meta.h)(0x69D36B60)
 I (..\bootloader_ota\boot_layout.h)(0x69D28F4A)
 I (..\bootloader_ota\boot_log.h)(0x69BF8202)
 I (D:\keil5\ARM\ARMCC\include\stdio.h)(0x588B8344)
-F (..\bootloader_ota\paged_download.c)(0x69D36B72)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\paged_download.o --omf_browse g4_ota_bootloader\paged_download.crf --depend g4_ota_bootloader\paged_download.d)
-I (..\bootloader_ota\paged_download.h)(0x69D36B81)
+F (..\bootloader_ota\paged_download.c)(0x69D39BF6)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\paged_download.o --omf_browse g4_ota_bootloader\paged_download.crf --depend g4_ota_bootloader\paged_download.d)
+I (..\bootloader_ota\paged_download.h)(0x69D38F94)
 I (D:\keil5\ARM\ARMCC\include\stdint.h)(0x588B8344)
 I (..\bootloader_ota\download.h)(0x69C9495B)
 I (..\bootloader_ota\boot_config.h)(0x69D28F4A)
@@ -1259,11 +1439,10 @@ I (..\bootloader_ota\boot_layout.h)(0x69D28F4A)
 I (..\bootloader_ota\boot_log.h)(0x69BF8202)
 I (..\bootloader_ota\boot_meta.h)(0x69D36B60)
 I (D:\keil5\ARM\ARMCC\include\stdbool.h)(0x588B8344)
-I (../ext_ota/ext_ota_layout.h)(0x69D36B5F)
-I (../ext_ota/ext_ota_storage.h)(0x69D27ECD)
-I (../flash/w25qxx.h)(0x69BEB477)
+I (../Core/Inc/crc.h)(0x69D37F9A)
+I (../Core/Inc/main.h)(0x69D22265)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -1282,6 +1461,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -1294,8 +1475,10 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
+I (../ext_ota/ext_ota_layout.h)(0x69D36B5F)
+I (../ext_ota/ext_ota_storage.h)(0x69D27ECD)
+I (../flash/w25qxx.h)(0x69BEB477)
 I (../Core/Inc/spi.h)(0x69D22264)
-I (../Core/Inc/main.h)(0x69D22265)
 I (..\bootloader_ota\ota_image.h)(0x69D28F54)
 I (../Core/Inc/usart.h)(0x69D22265)
 I (D:\keil5\ARM\ARMCC\include\stdio.h)(0x588B8344)
@@ -1304,7 +1487,7 @@ F (..\flash\flash_selftest.c)(0x69D280A5)(--c99 -c --cpu Cortex-M4.fp -g -O3 --a
 I (..\flash\flash_selftest.h)(0x69BEB477)
 I (..\flash\w25qxx.h)(0x69BEB477)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -1324,6 +1507,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -1345,7 +1530,7 @@ I (D:\keil5\ARM\ARMCC\include\string.h)(0x588B8344)
 F (..\flash\w25qxx.c)(0x69BEB477)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\w25qxx.o --omf_browse g4_ota_bootloader\w25qxx.crf --depend g4_ota_bootloader\w25qxx.d)
 I (..\flash\w25qxx.h)(0x69BEB477)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -1365,6 +1550,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -1385,7 +1572,7 @@ F (..\ext_ota\ext_ota_storage.c)(0x69D27ED7)(--c99 -c --cpu Cortex-M4.fp -g -O3 
 I (..\ext_ota\ext_ota_storage.h)(0x69D27ECD)
 I (../flash/w25qxx.h)(0x69BEB477)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -1405,6 +1592,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)
@@ -1426,7 +1615,7 @@ I (D:\keil5\ARM\ARMCC\include\string.h)(0x588B8344)
 F (..\board_led\board_led.c)(0x69D267BF)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\board_led.o --omf_browse g4_ota_bootloader\board_led.crf --depend g4_ota_bootloader\board_led.d)
 I (..\board_led\board_led.h)(0x69D267B6)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
-I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D24E52)
+I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_def.h)(0x699C600A)
 I (../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h)(0x699C600A)
@@ -1446,6 +1635,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h)(0x699C600A)
+I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h)(0x699C600A)

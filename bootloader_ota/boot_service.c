@@ -8,6 +8,7 @@
 #include "download.h"
 #include "ext_ota_layout.h"
 #include "ext_ota_storage.h"
+#include "crc.h"
 #include "fpt.h"
 #include "ota_image.h"
 #include "paged_download.h"
@@ -27,6 +28,33 @@ static bool service_goal4_try_rollback_from_spi_history(const boot_meta_t *meta)
 
 /** Stream SPI -> internal flash in @ref BOOT_OTA_PAGE_SIZE chunks (no full-image RAM). */
 static uint8_t s_install_chunk[BOOT_OTA_PAGE_SIZE];
+
+static uint32_t ext_ota_crc32_hw_stream(uint8_t spi_slot, uint32_t spi_off, uint32_t len)
+{
+    __HAL_CRC_DR_RESET(&hcrc);
+    uint32_t pos = 0U;
+    while (pos < len) {
+        uint32_t n = len - pos;
+        if (n > BOOT_OTA_PAGE_SIZE) {
+            n = BOOT_OTA_PAGE_SIZE;
+        }
+        if (!ExtOtaStorage_Read(&hflash, spi_slot, spi_off + pos, s_install_chunk, n)) {
+            return 0U;
+        }
+        uintptr_t a = (uintptr_t)(const void *)s_install_chunk;
+        if ((a & 3U) != 0U) {
+            uint32_t tmp[BOOT_OTA_PAGE_SIZE / 4U];
+            memset(tmp, 0, sizeof(tmp));
+            memcpy(tmp, s_install_chunk, n);
+            (void)HAL_CRC_Accumulate(&hcrc, tmp, n);
+        } else {
+            (void)HAL_CRC_Accumulate(&hcrc, (uint32_t *)(const void *)s_install_chunk, n);
+        }
+        pos += n;
+    }
+    /* With current CRC peripheral config (no output inversion), CRC result is direct. */
+    return hcrc.Instance->DR;
+}
 
 /**
  * SPI must contain a full .ota file: 32-byte @ref OTA_IMAGE_MAGIC header + payload (scheme A).
@@ -72,9 +100,7 @@ static bool ext_ota_spi_probe_layout(uint8_t spi_slot, uint32_t staged_total, ui
                  (unsigned long)BOOT_SLOT_A_SIZE);
         return false;
     }
-    if ((h->flags & 1U) != 0U) {
-        boot_log("[ext_ota] stream: note: CRC flag set — not verified in stream install\r\n");
-    }
+    /* CRC is verified in service_ext_ota_try_install_from_spi when flag is set. */
 
     *spi_payload_off_out = OTA_IMAGE_HEADER_SIZE;
     *payload_len_out = h->payload_size;
@@ -102,6 +128,34 @@ static bool service_ext_ota_try_install_from_spi(const boot_meta_t *pending)
     if (!ext_ota_spi_probe_layout(pending->ext_staged_slot, pending->ext_staged_len, &spi_off, &payload_len)) {
         boot_log("[ext_ota] install: layout probe FAILED\r\n");
         return false;
+    }
+
+    /* Read header to get CRC policy/value. */
+    ota_image_header_t hdr;
+    if (!ExtOtaStorage_Read(&hflash, pending->ext_staged_slot, 0U, (uint8_t *)&hdr, OTA_IMAGE_HEADER_SIZE)) {
+        boot_log("[ext_ota] install: SPI read header FAIL\r\n");
+        return false;
+    }
+    if (hdr.magic != OTA_IMAGE_MAGIC) {
+        boot_log("[ext_ota] install: header magic mismatch\r\n");
+        return false;
+    }
+
+    if ((hdr.flags & 1U) != 0U) {
+        boot_log("[ext_ota] crc: verify payload len=%lu...\r\n", (unsigned long)payload_len);
+        uint32_t c = ext_ota_crc32_hw_stream(pending->ext_staged_slot, OTA_IMAGE_HEADER_SIZE, payload_len);
+        if (c == 0U && hdr.payload_crc32 != 0U) {
+            boot_log("[ext_ota] crc: calc FAIL (SPI read)\r\n");
+            return false;
+        }
+        if (c != hdr.payload_crc32) {
+            boot_log("[ext_ota] crc: MISMATCH calc=0x%08lX hdr=0x%08lX\r\n", (unsigned long)c,
+                     (unsigned long)hdr.payload_crc32);
+            return false;
+        }
+        boot_log("[ext_ota] crc: OK 0x%08lX\r\n", (unsigned long)c);
+    } else {
+        boot_log("[ext_ota] crc: skipped (flag off)\r\n");
     }
 
     uint32_t dst = BOOT_SLOT_A_START;

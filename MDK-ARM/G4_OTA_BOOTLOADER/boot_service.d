@@ -27,6 +27,8 @@ g4_ota_bootloader\boot_service.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_
 g4_ota_bootloader\boot_service.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h
 g4_ota_bootloader\boot_service.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma_ex.h
 g4_ota_bootloader\boot_service.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_cortex.h
+g4_ota_bootloader\boot_service.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc.h
+g4_ota_bootloader\boot_service.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_crc_ex.h
 g4_ota_bootloader\boot_service.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_exti.h
 g4_ota_bootloader\boot_service.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash.h
 g4_ota_bootloader\boot_service.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_flash_ex.h
@@ -48,6 +50,7 @@ g4_ota_bootloader\boot_service.o: ../ext_ota/ext_ota_storage.h
 g4_ota_bootloader\boot_service.o: ../flash/w25qxx.h
 g4_ota_bootloader\boot_service.o: ../Core/Inc/spi.h
 g4_ota_bootloader\boot_service.o: ../Core/Inc/main.h
+g4_ota_bootloader\boot_service.o: ../Core/Inc/crc.h
 g4_ota_bootloader\boot_service.o: ..\bootloader_ota\fpt.h
 g4_ota_bootloader\boot_service.o: ..\bootloader_ota\ota_image.h
 g4_ota_bootloader\boot_service.o: ..\bootloader_ota\paged_download.h

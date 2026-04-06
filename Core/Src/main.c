@@ -18,6 +18,7 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "crc.h"
 #include "spi.h"
 #include "usart.h"
 #include "gpio.h"
@@ -92,10 +93,9 @@ int main(void)
 
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
-  BoardLed_Init();
-  BoardLed_SetMode(BOARD_LED_MODE_BOOTLOADER_WAIT);
   MX_SPI1_Init();
   MX_USART3_UART_Init();
+  MX_CRC_Init();
   /* USER CODE BEGIN 2 */
       if (W25QXX_Init_Device() != 0) {
         BoardLed_FlashInitFail_Forever();
