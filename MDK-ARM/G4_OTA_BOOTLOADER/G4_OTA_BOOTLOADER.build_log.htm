@@ -27,30 +27,16 @@ Project File Date:  04/06/2026
 <h2>Output:</h2>
 *** Using Compiler 'V5.06 update 5 (build 528)', folder: 'D:\keil5\ARM\ARMCC\Bin'
 Build target 'G4_OTA_BOOTLOADER'
-compiling boot_telemetry.c...
-compiling ota_image.c...
-compiling download.c...
-compiling main.c...
-compiling boot_state.c...
-..\bootloader_ota\boot_state.c(44): warning:  #177-D: function "boot_state_fatal_blink_forever"  was declared but never referenced
-  static void boot_state_fatal_blink_forever(void)
-..\bootloader_ota\boot_state.c: 1 warning, 0 errors
-compiling boot_meta.c...
-..\bootloader_ota\boot_meta.c(115): warning:  #177-D: variable "copy_len"  was declared but never referenced
-  	    uint8_t copy_len = (off + 8U > sizeof(boot_meta_t)) ? (sizeof(boot_meta_t) - off) : 8U;
-..\bootloader_ota\boot_meta.c: 1 warning, 0 errors
 compiling boot_service.c...
-..\bootloader_ota\boot_service.c(74): warning:  #870-D: invalid multibyte character sequence
+..\bootloader_ota\boot_service.c(76): warning:  #870-D: invalid multibyte character sequence
           boot_log("[ext_ota] stream: note: CRC flag set â€? not verified in stream install\r\n");
-..\bootloader_ota\boot_service.c(347): warning:  #870-D: invalid multibyte character sequence
+..\bootloader_ota\boot_service.c(448): warning:  #870-D: invalid multibyte character sequence
       boot_log("[ota] probe is not paged magic â€? legacy UART disabled (use --paged)\r\n");
 ..\bootloader_ota\boot_service.c: 2 warnings, 0 errors
-compiling paged_download.c...
-compiling fpt.c...
 linking...
-Program Size: Code=25806 RO-data=2438 RW-data=60 ZI-data=7092  
+Program Size: Code=26850 RO-data=2682 RW-data=60 ZI-data=7092  
 FromELF: creating hex file...
-"G4_OTA_BOOTLOADER\G4_OTA_BOOTLOADER.axf" - 0 Error(s), 4 Warning(s).
+"G4_OTA_BOOTLOADER\G4_OTA_BOOTLOADER.axf" - 0 Error(s), 2 Warning(s).
 
 <h2>Software Packages used:</h2>
 
@@ -74,7 +60,7 @@ Package Vendor: Keil
 
    * Component: ARM::CMSIS:CORE:5.4.0
       Include file:  CMSIS\Core\Include\tz_context.h
-Build Time Elapsed:  00:00:12
+Build Time Elapsed:  00:00:04
 </pre>
 </body>
 </html>

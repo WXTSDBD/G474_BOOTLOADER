@@ -58,8 +58,11 @@ bool boot_meta_load(boot_meta_t *out)
             && out->ota_target_slot != BOOT_OTA_TARGET_USE_INACTIVE) {
             out->ota_target_slot = BOOT_OTA_TARGET_USE_INACTIVE;
         }
-        if (out->ext_staged_slot > 1U) {
+        if (out->ext_staged_slot >= EXT_OTA_SLOT_COUNT) {
             out->ext_staged_slot = 0U;
+        }
+        if (out->ext_ota_staging_cursor >= EXT_OTA_SLOT_COUNT) {
+            out->ext_ota_staging_cursor = 0U;
         }
         if (out->upgrade_state != BOOT_EXT_UPGRADE_PENDING) {
             out->ext_staged_len = 0U;
@@ -95,6 +98,9 @@ void boot_meta_dump(const boot_meta_t *m, bool valid_from_flash)
              (unsigned)m->health_ok, (unsigned long)m->upgrade_state);
     boot_log("  ext_staged: len %lu SPI slot %u\r\n", (unsigned long)m->ext_staged_len,
              (unsigned)m->ext_staged_slot);
+    boot_log("  ext_ota: next_paged_slot=%u hist_len[0..2]=%lu %lu %lu\r\n",
+             (unsigned)m->ext_ota_staging_cursor, (unsigned long)m->ext_slot_image_len[0],
+             (unsigned long)m->ext_slot_image_len[1], (unsigned long)m->ext_slot_image_len[2]);
     boot_log("  ota_target_slot %u (legacy; single internal slot A)\r\n", (unsigned)m->ota_target_slot);
     boot_log("  update_flag 0x%08lX @ meta+0xFC\r\n", (unsigned long)m->update_flag);
 }

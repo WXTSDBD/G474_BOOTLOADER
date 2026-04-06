@@ -1,8 +1,8 @@
 /**
  * @file paged_download.h
- * @brief Paged UART OTA: 16 B header, sequential 512 B pages, END; programs @ref EXT_OTA_PAGED_DEST_SLOT
- *        on external SPI NOR. Wire data must be a full .ota file (OTA_IMAGE_MAGIC @ byte 0 of first page).
- *        @c bin_len is total bytes (32 B OTA header + app payload). Bootloader installs payload to internal A on next boot.
+ * @brief Paged UART OTA: 16 B header, sequential 512 B pages, END; programs one SPI NOR slot.
+ *        Destination slot is @c boot_meta_t.ext_ota_staging_cursor (round-robin after each END); host @c slot is ignored.
+ *        Wire data must be a full .ota (OTA_IMAGE_MAGIC @ byte 0 of first page). Internal install on next boot.
  */
 #ifndef PAGED_DOWNLOAD_H
 #define PAGED_DOWNLOAD_H
@@ -29,7 +29,7 @@
 typedef struct {
     uint32_t magic;
     uint16_t version;
-    uint8_t slot; /**< Legacy: 0/1; destination is @ref EXT_OTA_PAGED_DEST_SLOT on SPI NOR, not this field. */
+    uint8_t slot; /**< Ignored for SPI destination (Bootloader uses meta round-robin). */
     uint8_t reserved0;
     uint32_t bin_len; /**< Full .ota length (bytes): 32 B header + payload; pages = ceil(bin_len/512). */
     uint32_t reserved1;

@@ -28,9 +28,7 @@ static bool paged_hdr_valid(const ota_paged_hdr_t *h)
     if (h->version != OTA_PAGED_HDR_VERSION) {
         return false;
     }
-    if (h->slot > 1U) {
-        return false;
-    }
+    /* Host wire field h->slot is ignored for SPI destination (see boot_meta.ext_ota_staging_cursor). */
     if (h->bin_len == 0U) {
         return false;
     }
@@ -94,18 +92,24 @@ static void paged_log_ext_verify(uint8_t ext_slot, uint32_t bin_len)
 static download_result_t paged_run_programming_session(const ota_paged_hdr_t *hdr, uint8_t *page_buf,
                                                        uint8_t *slot_out)
 {
-    const uint8_t ext_slot = EXT_OTA_PAGED_DEST_SLOT;
+    boot_meta_t bm_pick;
+    (void)boot_meta_load(&bm_pick);
+    uint8_t ext_slot = bm_pick.ext_ota_staging_cursor;
+    if (ext_slot >= EXT_OTA_SLOT_COUNT) {
+        ext_slot = 0U;
+    }
+
     uint32_t abs0 = ext_ota_slot_base(ext_slot);
 
     if (!ExtOtaStorage_SlotValid(ext_slot)) {
-        boot_log("[paged->ext] bad EXT_OTA_PAGED_DEST_SLOT\r\n");
+        boot_log("[paged->ext] bad SPI slot %u\r\n", (unsigned)ext_slot);
         paged_tx_u8(OTA_PAGED_NACK);
         return DOWNLOAD_ERR_PAGED_HEADER;
     }
 
     uint32_t n_pages = (hdr->bin_len + (uint32_t)BOOT_OTA_PAGE_SIZE - 1U) / (uint32_t)BOOT_OTA_PAGE_SIZE;
 
-    boot_log("[paged->ext] hdr host_slot=%u dest_ext=%u abs=0x%08lX bin_len=%lu pages=%lu\r\n",
+    boot_log("[paged->ext] hdr host_slot=%u (ignored) dest_ext=%u abs=0x%08lX bin_len=%lu pages=%lu\r\n",
              (unsigned)hdr->slot, (unsigned)ext_slot, (unsigned long)abs0, (unsigned long)hdr->bin_len,
              (unsigned long)n_pages);
     boot_log("[paged->ext] erasing SPI NOR slot %u (%lu B)...\r\n", (unsigned)ext_slot,
@@ -181,9 +185,11 @@ static download_result_t paged_run_programming_session(const ota_paged_hdr_t *hd
         bm.upgrade_state = BOOT_EXT_UPGRADE_PENDING;
         bm.ext_staged_len = hdr->bin_len;
         bm.ext_staged_slot = ext_slot;
+        bm.ext_slot_image_len[ext_slot] = hdr->bin_len;
+        bm.ext_ota_staging_cursor = (uint8_t)(((uint32_t)ext_slot + 1U) % (uint32_t)EXT_OTA_SLOT_COUNT);
         boot_meta_commit(&bm);
-        boot_log("[ext_ota] meta: PENDING install next boot (len=%lu SPI slot %u)\r\n",
-                 (unsigned long)hdr->bin_len, (unsigned)ext_slot);
+        boot_log("[ext_ota] meta: PENDING install next boot (len=%lu SPI slot %u); next_paged_slot=%u\r\n",
+                 (unsigned long)hdr->bin_len, (unsigned)ext_slot, (unsigned)bm.ext_ota_staging_cursor);
     }
 
     boot_log("[paged->ext] END ok; staged on SPI slot %u (install from SPI on next boot)\r\n", (unsigned)ext_slot);

@@ -22,6 +22,8 @@
 
 bool service_slot_id_valid(uint8_t slot_id);
 static void service_ota_commit_after_install(void);
+static void service_ext_ota_log_slot_inventory(const boot_meta_t *meta);
+static bool service_goal4_try_rollback_from_spi_history(const boot_meta_t *meta);
 
 /** Stream SPI -> internal flash in @ref BOOT_OTA_PAGE_SIZE chunks (no full-image RAM). */
 static uint8_t s_install_chunk[BOOT_OTA_PAGE_SIZE];
@@ -90,7 +92,7 @@ static bool service_ext_ota_try_install_from_spi(const boot_meta_t *pending)
         boot_log("[ext_ota] install: bad staged len %lu\r\n", (unsigned long)pending->ext_staged_len);
         return false;
     }
-    if (pending->ext_staged_slot > 1U) {
+    if (pending->ext_staged_slot >= EXT_OTA_SLOT_COUNT) {
         return false;
     }
 
@@ -197,6 +199,96 @@ void service_log_boot_banner(void)
     boot_meta_t meta;
     bool meta_ok = boot_meta_load(&meta);
     boot_meta_dump(&meta, meta_ok);
+    service_ext_ota_log_slot_inventory(&meta);
+}
+
+static void service_ext_ota_log_slot_inventory(const boot_meta_t *meta)
+{
+    boot_log("[ext_ota] SPI inventory: %u slots x %lu B; paged writes round-robin\r\n",
+             (unsigned)EXT_OTA_SLOT_COUNT, (unsigned long)EXT_OTA_SLOT_SIZE);
+    for (uint8_t s = 0U; s < (uint8_t)EXT_OTA_SLOT_COUNT; s++) {
+        uint32_t abs0 = ext_ota_slot_base(s);
+        if (abs0 == 0xFFFFFFFFU) {
+            boot_log("[ext_ota]  slot%u: invalid base\r\n", (unsigned)s);
+            continue;
+        }
+        uint8_t hdr[OTA_IMAGE_HEADER_SIZE];
+        if (!ExtOtaStorage_Read(&hflash, s, 0U, hdr, OTA_IMAGE_HEADER_SIZE)) {
+            boot_log("[ext_ota]  slot%u abs=0x%08lX: read hdr FAIL\r\n", (unsigned)s, (unsigned long)abs0);
+            continue;
+        }
+        const ota_image_header_t *h = (const ota_image_header_t *)(const void *)hdr;
+        uint32_t hist = 0U;
+        if (meta != NULL && s < 3U) {
+            hist = meta->ext_slot_image_len[s];
+        }
+        if (h->magic != OTA_IMAGE_MAGIC) {
+            boot_log("[ext_ota]  slot%u abs=0x%08lX: no OTA (meta_hist=%lu)\r\n", (unsigned)s,
+                     (unsigned long)abs0, (unsigned long)hist);
+            continue;
+        }
+        boot_log(
+            "[ext_ota]  slot%u abs=0x%08lX: OTA hdr_v=%u ota_tgt=%u fl=0x%02X psz=%lu crc=0x%08lX meta_hist=%lu\r\n",
+            (unsigned)s, (unsigned long)abs0, (unsigned)h->hdr_version, (unsigned)h->target_slot,
+            (unsigned)h->flags, (unsigned long)h->payload_size, (unsigned long)h->payload_crc32, (unsigned long)hist);
+    }
+    if (meta != NULL) {
+        boot_log("[ext_ota]  next_paged_dest_slot=%u\r\n", (unsigned)meta->ext_ota_staging_cursor);
+    }
+}
+
+/**
+ * Goal4 rollback: try to restore internal app from SPI history slots.
+ *
+ * Order is "previous -> older -> newest" based on round-robin cursor:
+ *   cursor = next paged destination slot
+ *   newest = cursor-1, prev = cursor-2, older = cursor
+ *
+ * On success, internal slot A is reprogrammed and meta is committed by the install routine.
+ */
+static bool service_goal4_try_rollback_from_spi_history(const boot_meta_t *meta)
+{
+    if (meta == NULL) {
+        return false;
+    }
+    if (EXT_OTA_SLOT_COUNT < 2U) {
+        return false;
+    }
+
+    uint8_t cursor = meta->ext_ota_staging_cursor;
+    if (cursor >= (uint8_t)EXT_OTA_SLOT_COUNT) {
+        cursor = 0U;
+    }
+
+    /* With 3 slots: prev=(cursor+1)%3, older=cursor, newest=(cursor+2)%3 */
+    uint8_t s_prev = (uint8_t)(((uint32_t)cursor + 1U) % (uint32_t)EXT_OTA_SLOT_COUNT);
+    uint8_t s_older = cursor;
+    uint8_t s_newest = (uint8_t)(((uint32_t)cursor + (uint32_t)EXT_OTA_SLOT_COUNT - 1U) % (uint32_t)EXT_OTA_SLOT_COUNT);
+
+    const uint8_t order[3] = { s_prev, s_older, s_newest };
+    const char *name[3] = { "prev", "older", "newest" };
+
+    for (uint32_t i = 0U; i < (uint32_t)EXT_OTA_SLOT_COUNT && i < 3U; i++) {
+        uint8_t s = order[i];
+        uint32_t total = meta->ext_slot_image_len[s];
+        if (total == 0U || total > EXT_OTA_SLOT_SIZE) {
+            boot_log("[goal4] rollback skip %s slot%u: meta len=%lu\r\n", name[i], (unsigned)s, (unsigned long)total);
+            continue;
+        }
+
+        boot_log("[goal4] rollback try %s slot%u len=%lu\r\n", name[i], (unsigned)s, (unsigned long)total);
+        boot_meta_t pend;
+        memset(&pend, 0, sizeof(pend));
+        pend.ext_staged_slot = s;
+        pend.ext_staged_len = total;
+        if (service_ext_ota_try_install_from_spi(&pend)) {
+            boot_log("[goal4] rollback SUCCESS from slot%u\r\n", (unsigned)s);
+            return true;
+        }
+        boot_log("[goal4] rollback FAIL from slot%u\r\n", (unsigned)s);
+    }
+
+    return false;
 }
 
 void service_handle_reset_boot_decision(void)
@@ -239,8 +331,17 @@ void service_handle_reset_boot_decision(void)
         if (jump_base != 0U) {
 #if BOOT_GOAL4_ENABLE
             if (meta.boot_attempts >= (uint8_t)BOOT_MAX_BOOT_ATTEMPTS) {
-                boot_log("[goal4] max boot attempts (%u): no A/B fallback; UART OTA\r\n",
+                boot_log("[goal4] max boot attempts (%u): try rollback from SPI history\r\n",
                          (unsigned)BOOT_MAX_BOOT_ATTEMPTS);
+
+                if (service_goal4_try_rollback_from_spi_history(&meta)) {
+                    boot_log("[goal4] rollback done; cold reset\r\n");
+                    HAL_NVIC_SystemReset();
+                    while (1) {
+                    }
+                }
+
+                boot_log("[goal4] rollback unavailable/failed: staying for UART OTA\r\n");
                 meta.boot_attempts = 0U;
                 meta.health_ok = 0U;
                 boot_meta_commit(&meta);

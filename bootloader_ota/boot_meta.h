@@ -15,7 +15,8 @@
 /* update_flag offset 0xFC matches BOOT_UPDATE_FLAG_ADDR (BOOT_METADATA_PAGE_START + 0xFC) */
 
 #define BOOT_META_MAGIC   (0xB007A51EU)
-#define BOOT_META_VERSION (1U)
+/** Bump invalidates old meta page content; defaults applied (cursor 0, empty history). */
+#define BOOT_META_VERSION (2U)
 
 /** @c active_slot: only @ref BOOT_META_SLOT_A is used (single internal app region). */
 #define BOOT_META_SLOT_A  (0U)
@@ -45,9 +46,12 @@ typedef struct {
     uint8_t health_ok;
     uint32_t upgrade_state;
     uint8_t ota_target_slot;
-    uint32_t ext_staged_len; /**< Bytes on external SPI (paged payload); 0 if none. */
-    uint8_t ext_staged_slot; /**< SPI slot 0/1 (see @ref EXT_OTA_PAGED_DEST_SLOT). */
-    uint8_t reserved[230];
+    uint32_t ext_staged_len; /**< Bytes on external SPI (full .ota); 0 if none. */
+    uint8_t ext_staged_slot; /**< SPI slot index for pending install (0..2). */
+    uint8_t ext_ota_staging_cursor; /**< Next SPI slot for paged UART OTA (round-robin). */
+    uint8_t ext_ota_pad[3];
+    uint32_t ext_slot_image_len[3]; /**< Last successful paged .ota length per SPI slot; 0 = none recorded. */
+    uint8_t reserved[214];
     uint32_t update_flag;
 } boot_meta_t;
 #pragma pack(pop)
