@@ -336,7 +336,7 @@
               <MiscControls></MiscControls>
               <Define>USE_HAL_DRIVER,STM32G474xx</Define>
               <Undefine></Undefine>
-              <IncludePath>../Core/Inc;../Drivers/STM32G4xx_HAL_Driver/Inc;../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32G4xx/Include;../Drivers/CMSIS/Include;../bootloader_ota;../flash;../board_led;../ext_ota</IncludePath>
+              <IncludePath>../Core/Inc;../Drivers/STM32G4xx_HAL_Driver/Inc;../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32G4xx/Include;../Drivers/CMSIS/Include;../bootloader_ota;../flash;../board_led;../ext_ota;..\product_config</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -836,6 +836,9 @@
               <FilePath>..\board_led\board_led.c</FilePath>
             </File>
           </Files>
+        </Group>
+        <Group>
+          <GroupName>product_config</GroupName>
         </Group>
         <Group>
           <GroupName>::CMSIS</GroupName>

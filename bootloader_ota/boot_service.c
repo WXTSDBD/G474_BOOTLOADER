@@ -2,6 +2,7 @@
 #include "board_led.h"
 #include "boot_config.h"
 #include "boot_log.h"
+#include "product_config.h"
 #include "boot_meta.h"
 #include "boot_state.h"
 #include "cpu_boot.h"
@@ -370,6 +371,13 @@ uint32_t service_slot_size(uint8_t slot_id)
 
 void service_log_boot_banner(void)
 {
+    boot_log("%s\r\n", PRODUCT_BL_BEE_LINE0);
+    boot_log("%s\r\n", PRODUCT_BL_BEE_LINE1);
+    boot_log("%s\r\n", PRODUCT_BL_BEE_LINE2);
+    boot_log("%s\r\n", PRODUCT_BL_BEE_LINE3);
+    boot_log("%s\r\n", PRODUCT_BL_BEE_LINE4);
+    boot_log("[bl] %s\r\n", PRODUCT_BL_VERSION_STRING);
+
     boot_log("bootloader start\r\n");
     boot_log("VTOR (early): 0x%lX\r\n", (unsigned long)SCB->VTOR);
     boot_log("phase0 layout: internal app max %lu B, metadata page 0x%08lX\r\n",
