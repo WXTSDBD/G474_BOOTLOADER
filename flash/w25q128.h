@@ -1,3 +1,7 @@
+/*
+ * w25q128.h — 遗留：原 STM32F1 标准库工程用 W25Q 头文件。
+ * 当前 G4 Bootloader 工程使用 flash/w25qxx.c（HAL），本文件未加入 Keil 工程。
+ */
 #ifndef __FLASH_H
 #define __FLASH_H			    
 #include "sys.h" 

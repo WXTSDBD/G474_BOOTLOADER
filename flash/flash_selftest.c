@@ -1,3 +1,6 @@
+/*
+ * flash_selftest.c — 固定地址 Hello 串测试 + 指定扇区反复擦写校验，LED 指示阶段。
+ */
 #include "flash_selftest.h"
 #include "board_led.h"
 #include "boot_log.h"
@@ -29,7 +32,7 @@ void FlashSelfTest_Run(W25QXX_Handle *hflash)
     uint8_t write_buf[] = "Hello W25Q128!";
     uint8_t read_buf[64] = {0};
     uint8_t sample8[LOG_HEX8_N];
-    uint32_t test_addr = 0x000000;
+    uint32_t test_addr = 0x000000; // 绝对地址 0 扇区开头
 
     boot_log("[flash_self] start abs=0x%08lX SR=0x%02X id=0x%04X\r\n", (unsigned long)test_addr,
              (unsigned)W25QXX_ReadSR(hflash), (unsigned)hflash->flash_id);

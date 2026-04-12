@@ -1,6 +1,5 @@
-/**
- * @file boot_state.h
- * @brief Bootloader high-level state (telemetry / future rollback & monitoring hooks).
+/*
+ * boot_state.h — Bootloader 高层状态（遥测 / 扩展钩子）。
  */
 #ifndef BOOT_STATE_H
 #define BOOT_STATE_H
@@ -13,23 +12,16 @@ typedef enum {
     BOOT_STATE_UART_OTA_RECV,
     BOOT_STATE_FLASH_PROGRAM,
     BOOT_STATE_JUMP_APPLICATION,
-    /** Goal 4: valid app but max boot attempts — staying for UART OTA */
-    BOOT_STATE_GOAL4_BLOCKED,
+    BOOT_STATE_GOAL4_BLOCKED, // 合法向量但达最大启动次数，停留 UART
     BOOT_STATE_ERROR,
-    /*
-     * Future extension (insert new phases before JUMP or ERROR as needed):
-     *   image CRC/signature verify, dual-bank copy, rollback counter,
-     *   BOOT_STATE_MONITOR_APP, BOOT_STATE_ROLLBACK_PENDING, ...
-     */
 } boot_state_t;
 
 void boot_state_set(boot_state_t s);
 boot_state_t boot_state_get(void);
 
-/** Short ASCII name for UART / telemetry (goal 7). */
 const char *boot_state_str(boot_state_t s);
 
-/** Run full cold-boot flow. @a work_buf must be at least @ref BOOT_OTA_PAGE_SIZE (paged UART). */
+/* work_buf 至少 BOOT_OTA_PAGE_SIZE（service_receive_ota_auto / 分页路径） */
 void boot_state_run(uint8_t *work_buf);
 
 #endif /* BOOT_STATE_H */

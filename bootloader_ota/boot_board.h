@@ -1,6 +1,5 @@
-/**
- * @file boot_board.h
- * @brief Board hooks for bootloader (status LED, etc.). Adjust per hardware.
+/*
+ * boot_board.h — 板级引脚（状态 LED 等），按硬件修改。
  */
 #ifndef BOOT_BOARD_H
 #define BOOT_BOARD_H

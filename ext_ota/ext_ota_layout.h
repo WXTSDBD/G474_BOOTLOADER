@@ -1,11 +1,6 @@
-/**
- * @file ext_ota_layout.h
- * @brief External SPI-NOR layout for OTA slots (W25Qxx).
- *
- * Which slot receives the next paged UART download is @c boot_meta_t.ext_ota_staging_cursor
- * (round-robin 0..N-1 after each successful END). Host paged header @c slot byte is ignored.
- *
- * Defaults: three slots, 1 MiB each (adjust EXT_OTA_SLOT_SIZE if needed).
+/*
+ * ext_ota_layout.h — 外部 SPI NOR（W25Q）上 OTA 槽与持久化区地址布局。
+ * 下一包分页 UART 写入目标槽由 boot_meta_t.ext_ota_staging_cursor 轮转决定，线路上 paged 头的 slot 字节忽略。
  */
 #ifndef EXT_OTA_LAYOUT_H
 #define EXT_OTA_LAYOUT_H
@@ -20,11 +15,11 @@
 
 #define EXT_OTA_SLOT_SIZE    (0x00100000U)
 
-/* Persist KV area (does NOT participate in round-robin OTA slots). */
-#define EXT_OTA_PERSIST_BASE (0x00300000U) /* "slot3" 1 MiB region reserved */
+/* 不参与 round-robin 的 KV 区（boot_service persist 等） */
+#define EXT_OTA_PERSIST_BASE (0x00300000U)
 #define EXT_OTA_PERSIST_SIZE (0x00100000U)
 
-/** @deprecated Fixed slot; paged OTA uses @ref boot_meta_t.ext_ota_staging_cursor. */
+/* 遗留：固定目标槽；分页 OTA 以 meta.ext_ota_staging_cursor 为准 */
 #ifndef EXT_OTA_PAGED_DEST_SLOT
 #define EXT_OTA_PAGED_DEST_SLOT (0U)
 #endif

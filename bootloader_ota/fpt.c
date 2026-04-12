@@ -1,3 +1,6 @@
+/*
+ * fpt.c ¡ª Æ¬ÄÚ Flash ²Á³ýÓëË«×Ö±à³Ì¡£
+ */
 #include "fpt.h"
 #include "boot_config.h"
 #include "boot_layout.h"
@@ -10,6 +13,7 @@
 #include <string.h>
 #include <stdbool.h>
 
+/* ??????????? [start_addr, start_addr+size) ????? Flash ???? */
 fpt_status_t fpt_erase_range(uint32_t start_addr, uint32_t size)
 {
     FLASH_EraseInitTypeDef erase_init;
@@ -43,6 +47,7 @@ fpt_status_t fpt_erase_range(uint32_t start_addr, uint32_t size)
     return FPT_ERROR;
 }
 
+/* ?????????page_address ???????????????? */
 fpt_status_t fpt_erase_page(uint32_t page_address)
 {
     FLASH_EraseInitTypeDef erase_init;
@@ -69,6 +74,7 @@ fpt_status_t fpt_erase_page(uint32_t page_address)
     return FPT_ERROR;
 }
 
+/* ?????? doubleword??8 ??????address ?? 8 ?????????? BOOT_FLASH_REGION ??? */
 fpt_status_t fpt_program_word(uint32_t address, uint64_t data)
 {
     if (address < BOOT_FLASH_REGION_START || address >= BOOT_FLASH_REGION_END) {
@@ -105,6 +111,7 @@ fpt_status_t fpt_program_word(uint32_t address, uint64_t data)
     return FPT_OK;
 }
 
+/* ?? buf ?? 8 ?????????? dst_start???????????????? */
 fpt_status_t fpt_program_region(const uint8_t *buf, uint32_t dst_start, uint32_t length)
 {
     if (buf == NULL || length == 0U) {

@@ -1,8 +1,12 @@
+/*
+ * boot_telemetry.c — 单行遥测日志。
+ */
 #include "boot_telemetry.h"
 #include "boot_meta.h"
 #include "boot_state.h"
 #include "boot_log.h"
 
+/* 打一行 [tel]：当前 boot_state、meta 是否来自 Flash、升级状态与槽/计数/更新标志。 */
 void boot_telemetry_log_line(void)
 {
     boot_meta_t m;

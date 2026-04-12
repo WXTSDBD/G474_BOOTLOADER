@@ -1,3 +1,6 @@
+/*
+ * boot_meta.c — 元数据页加载/默认/提交与调试打印。
+ */
 #include "boot_meta.h"
 #include "boot_config.h"
 #include "boot_log.h"
@@ -18,6 +21,7 @@ typedef char boot_meta_size_chk[(sizeof(boot_meta_t) == 256U) ? 1 : -1];
 typedef char boot_meta_off_chk[(offsetof(boot_meta_t, update_flag) == 0xFCU) ? 1 : -1];
 typedef char boot_meta_ext_chk[(offsetof(boot_meta_t, ext_staged_len) == 17U) ? 1 : -1];
 
+/* 将 meta 填为合法默认值：单槽 A、无待切换、外部 OTA 空闲、update_flag 为擦除态。 */
 void boot_meta_default(boot_meta_t *out)
 {
     if (out == NULL) {
@@ -39,6 +43,7 @@ void boot_meta_default(boot_meta_t *out)
     out->update_flag = 0xFFFFFFFFU;
 }
 
+/* 从片内 Flash 元数据页读取 meta；校验 magic/version 并做字段归一化与外部 OTA 一致性检查。 */
 bool boot_meta_load(boot_meta_t *out)
 {
     if (out == NULL) {
@@ -81,14 +86,15 @@ bool boot_meta_load(boot_meta_t *out)
         return true;
     }
 
-    /* Preserve raw update_flag when only APP wrote BOOT_UPDATE_FLAG (rest of page still erased). */
-    uint32_t flash_update_flag = out->update_flag;
+    /* 仅 APP 写过 update_flag 时整页可能仍为擦除态：保留原始 update_flag，其余填默认。 */
+    uint32_t flash_update_flag = out->update_flag; // 从 Flash 读出的原始 0xFC 更新标志
 
     boot_meta_default(out);
     out->update_flag = flash_update_flag;
     return false;
 }
 
+/* 打印 meta 快照（含外部 OTA 分段槽、游标、历史长度等），供启动与调试。 */
 void boot_meta_dump(const boot_meta_t *m, bool valid_from_flash)
 {
     if (m == NULL) {
@@ -110,6 +116,7 @@ void boot_meta_dump(const boot_meta_t *m, bool valid_from_flash)
     boot_log("  update_flag 0x%08lX @ meta+0xFC\r\n", (unsigned long)m->update_flag);
 }
 
+/* 擦除元数据页并按 doubleword 写入整份 meta（掉电安全依赖单页原子擦写策略）。 */
 bool boot_meta_commit(const boot_meta_t *in)
 {
     if (in == NULL) {
@@ -125,7 +132,7 @@ bool boot_meta_commit(const boot_meta_t *in)
     __HAL_FLASH_CLEAR_FLAG(FLASH_FLAG_BSY | FLASH_FLAG_PROGERR | FLASH_SR_WRPERR | FLASH_FLAG_EOP);
 
     for (uint32_t off = 0U; off < (uint32_t)sizeof(boot_meta_t); off += 8U) {
-        uint64_t w = 0U;
+        uint64_t w = 0U; // 本 doubleword 要写入的 8 字节（不足 8 字节时高位为 0）
         uint8_t copy_len = (off + 8U > sizeof(boot_meta_t)) ? (sizeof(boot_meta_t) - off) : 8U;
         memcpy(&w, (const uint8_t *)in + off, copy_len);
         uint32_t addr = BOOT_METADATA_PAGE_START + off;

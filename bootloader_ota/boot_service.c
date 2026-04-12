@@ -1,3 +1,6 @@
+/*
+ * boot_service.c — 启动决策、UART/外部 SPI OTA、片内编程与 Goal4。
+ */
 #include "boot_service.h"
 #include "board_led.h"
 #include "boot_config.h"
@@ -29,7 +32,7 @@ static void service_ext_ota_log_slot_inventory(const boot_meta_t *meta);
 static void service_ext_ota_integrity_scan_and_rebuild_meta(boot_meta_t *meta, bool meta_ok);
 static bool service_goal4_try_rollback_from_spi_history(const boot_meta_t *meta);
 
-/** Stream SPI -> internal flash in @ref BOOT_OTA_PAGE_SIZE chunks (no full-image RAM). */
+/* SPI 流式安装时按片读入的缓冲（大小为 BOOT_OTA_PAGE_SIZE，避免整包镜像进 RAM）。 */
 static uint8_t s_install_chunk[BOOT_OTA_PAGE_SIZE];
 
 /* ---- External persist KV (slot3) ---- */
@@ -59,15 +62,16 @@ typedef char ext_persist_sz_chk[(sizeof(ext_persist_rec_t) == EXT_PERSIST_REC_SI
 #define BOOT_ERR(cls, reason, fmt, ...) \
     boot_log("[err] code=0x%02X%02X " fmt, (unsigned)(cls), (unsigned)(reason), ##__VA_ARGS__)
 
+/* 对任意长度缓冲区计算硬件 CRC32（非对齐时拷贝到临时缓冲再喂给 CRC）。 */
 static uint32_t crc32_hw_buf(const uint8_t *p, uint32_t len)
 {
     if (p == NULL || len == 0U) {
         return 0U;
     }
     __HAL_CRC_DR_RESET(&hcrc);
-    uintptr_t a = (uintptr_t)(const void *)p;
+    uintptr_t a = (uintptr_t)(const void *)p; // 缓冲区地址，用于判断是否 4 字节对齐
     if ((a & 3U) != 0U || (len & 3U) != 0U) {
-        uint32_t tmp[(EXT_PERSIST_REC_SIZE + 3U) / 4U];
+        uint32_t tmp[(EXT_PERSIST_REC_SIZE + 3U) / 4U]; // 对齐用的临时字缓冲
         memset(tmp, 0, sizeof(tmp));
         memcpy(tmp, p, len);
         (void)HAL_CRC_Accumulate(&hcrc, tmp, len);
@@ -77,6 +81,7 @@ static uint32_t crc32_hw_buf(const uint8_t *p, uint32_t len)
     return hcrc.Instance->DR;
 }
 
+/* 从外部 Flash 绝对地址读一条 persist 记录并校验 magic/version/自校验 CRC。 */
 static bool ext_persist_read_one(uint32_t abs_addr, ext_persist_rec_t *out)
 {
     if (out == NULL) {
@@ -92,6 +97,7 @@ static bool ext_persist_read_one(uint32_t abs_addr, ext_persist_rec_t *out)
     return (c == out->self_crc32);
 }
 
+/* 双副本 A/B 中取序号更大的一条作为当前有效 persist（用于记录上次安装成功的外部槽）。 */
 static bool ext_persist_load(ext_persist_rec_t *best_out)
 {
     if (best_out == NULL) {
@@ -115,12 +121,13 @@ static bool ext_persist_load(ext_persist_rec_t *best_out)
     return true;
 }
 
+/* 写入下一轮扇区（A/B 交替），记录 last_good 槽与镜像长度、payload CRC。 */
 static bool ext_persist_store(uint8_t last_good_slot, uint32_t total_len, uint32_t payload_crc32)
 {
     ext_persist_rec_t cur;
     (void)ext_persist_load(&cur);
 
-    uint32_t next_addr = ((cur.seq & 1U) == 0U) ? EXT_PERSIST_B_ADDR : EXT_PERSIST_A_ADDR;
+    uint32_t next_addr = ((cur.seq & 1U) == 0U) ? EXT_PERSIST_B_ADDR : EXT_PERSIST_A_ADDR; // 双副本轮转目标扇区
     ext_persist_rec_t w;
     memset(&w, 0, sizeof(w));
     w.magic = EXT_PERSIST_MAGIC;
@@ -138,10 +145,11 @@ static bool ext_persist_store(uint8_t last_good_slot, uint32_t total_len, uint32
     return true;
 }
 
+/* 从外部 SPI 槽位按偏移流式读入并累加 CRC32，供安装前与 OTA 头中 payload_crc 比对。 */
 static uint32_t ext_ota_crc32_hw_stream(uint8_t spi_slot, uint32_t spi_off, uint32_t len)
 {
     __HAL_CRC_DR_RESET(&hcrc);
-    uint32_t pos = 0U;
+    uint32_t pos = 0U; // 已在流中处理的字节数
     while (pos < len) {
         uint32_t n = len - pos;
         if (n > BOOT_OTA_PAGE_SIZE) {
@@ -161,19 +169,16 @@ static uint32_t ext_ota_crc32_hw_stream(uint8_t spi_slot, uint32_t spi_off, uint
         }
         pos += n;
     }
-    /* With current CRC peripheral config (no output inversion), CRC result is direct. */
+    /* 当前 CRC 外设未做输出反转，DR 即为标准 CRC32 结果。 */
     return hcrc.Instance->DR;
 }
 
-/**
- * SPI must contain a full .ota file: 32-byte @ref OTA_IMAGE_MAGIC header + payload (scheme A).
- * No CRC verification on stream path (same as previous note in header).
- * @return false if layout invalid or not OTA-wrapped
- */
+/* 校验 SPI 上 staged 数据是否为完整 .ota（32B OTA 头 + payload）；头字段合法则输出 payload 偏移与长度。
+ * 此处不做 payload CRC 计算，CRC 在 service_ext_ota_try_install_from_spi 中按 flags 执行。 */
 static bool ext_ota_spi_probe_layout(uint8_t spi_slot, uint32_t staged_total, uint32_t *spi_payload_off_out,
                                      uint32_t *payload_len_out)
 {
-    uint8_t hdr[OTA_IMAGE_HEADER_SIZE];
+    uint8_t hdr[OTA_IMAGE_HEADER_SIZE]; // 从 SPI 偏移 0 读出的 OTA 头
 
     if (staged_total < OTA_IMAGE_HEADER_SIZE || staged_total > EXT_OTA_SLOT_SIZE) {
         boot_log("[ext_ota] stream: staged len %lu invalid (need %u..%lu for full .ota)\r\n",
@@ -209,7 +214,7 @@ static bool ext_ota_spi_probe_layout(uint8_t spi_slot, uint32_t staged_total, ui
                  (unsigned long)BOOT_SLOT_A_SIZE);
         return false;
     }
-    /* CRC is verified in service_ext_ota_try_install_from_spi when flag is set. */
+    /* payload CRC 在安装函数中根据 OTA flags bit0 决定是否校验。 */
 
     *spi_payload_off_out = OTA_IMAGE_HEADER_SIZE;
     *payload_len_out = h->payload_size;
@@ -218,9 +223,7 @@ static bool ext_ota_spi_probe_layout(uint8_t spi_slot, uint32_t staged_total, ui
     return true;
 }
 
-/**
- * SPI NOR staged full .ota -> internal slot A by pages. Clears ext pending meta on success.
- */
+/* 将外部 SPI 上已 staging 的完整 .ota 按页流式写入片内槽 A，成功后清除 meta 中的外部 pending 并更新 persist。 */
 static bool service_ext_ota_try_install_from_spi(const boot_meta_t *pending)
 {
     if (pending->ext_staged_len == 0U || pending->ext_staged_len > EXT_OTA_SLOT_SIZE) {
@@ -231,8 +234,8 @@ static bool service_ext_ota_try_install_from_spi(const boot_meta_t *pending)
         return false;
     }
 
-    uint32_t spi_off = 0U;
-    uint32_t payload_len = 0U;
+    uint32_t spi_off = 0U; // SPI 上 payload 相对槽基的字节偏移（probe 成功后为 OTA_IMAGE_HEADER_SIZE）
+    uint32_t payload_len = 0U; // .ota 内固件 payload 长度（不含 32B 头）
 
     if (!ext_ota_spi_probe_layout(pending->ext_staged_slot, pending->ext_staged_len, &spi_off, &payload_len)) {
         boot_log("[ext_ota] install: layout probe FAILED\r\n");
@@ -341,7 +344,7 @@ static bool service_ext_ota_try_install_from_spi(const boot_meta_t *pending)
     return true;
 }
 
-/** Single internal app @ref BOOT_SLOT_A_START; vector-check. Sets *jump_base_out to 0 if none. */
+/* 单槽 APP：仅检查 BOOT_SLOT_A_START 向量合法则给出跳转基址，否则 *jump_base_out=0。 */
 static void service_pick_boot_base(const boot_meta_t *meta, uint32_t *jump_base_out)
 {
     (void)meta;
@@ -360,11 +363,13 @@ static void service_pick_boot_base(const boot_meta_t *meta, uint32_t *jump_base_
     }
 }
 
+/* 本工程仅片内槽 A 有效，其余槽 ID 视为非法。 */
 bool service_slot_id_valid(uint8_t slot_id)
 {
     return (slot_id == BOOT_META_SLOT_A) ? true : false;
 }
 
+/* 返回片内槽起始地址；仅 A 有效，其它返回 0。 */
 uint32_t service_slot_base(uint8_t slot_id)
 {
     if (slot_id == BOOT_META_SLOT_A) {
@@ -373,6 +378,7 @@ uint32_t service_slot_base(uint8_t slot_id)
     return 0U;
 }
 
+/* 返回片内槽容量；仅 A 有效，其它返回 0。 */
 uint32_t service_slot_size(uint8_t slot_id)
 {
     if (slot_id == BOOT_META_SLOT_A) {
@@ -381,6 +387,7 @@ uint32_t service_slot_size(uint8_t slot_id)
     return 0U;
 }
 
+/* 上电打印产品/版本与布局，加载 meta、外部槽完整性扫描、persist 与 SPI 槽清单。 */
 void service_log_boot_banner(void)
 {
     boot_log("%s\r\n", PRODUCT_BL_BEE_LINE0);
@@ -410,6 +417,7 @@ void service_log_boot_banner(void)
     service_ext_ota_log_slot_inventory(&meta);
 }
 
+/* 扫描各外部 SPI 槽：要求合法 OTA 头且 flags 要求 CRC 时 payload CRC 必须匹配，并刷新 meta 中各槽“已知全长”。 */
 static void service_ext_ota_integrity_scan_and_rebuild_meta(boot_meta_t *meta, bool meta_ok)
 {
     if (meta == NULL) {
@@ -419,7 +427,7 @@ static void service_ext_ota_integrity_scan_and_rebuild_meta(boot_meta_t *meta, b
     boot_log("[ext_ota] integrity: scan %u slots (hdr + CRC required)\r\n", (unsigned)EXT_OTA_SLOT_COUNT);
 
     boot_meta_t rebuilt = *meta;
-    bool changed = (!meta_ok);
+    bool changed = (!meta_ok); // Flash 中 meta 无效时强制重建
 
     for (uint8_t s = 0U; s < (uint8_t)EXT_OTA_SLOT_COUNT && s < 3U; s++) {
         uint8_t hdr_buf[OTA_IMAGE_HEADER_SIZE];
@@ -454,8 +462,8 @@ static void service_ext_ota_integrity_scan_and_rebuild_meta(boot_meta_t *meta, b
 
         uint32_t total_len = OTA_IMAGE_HEADER_SIZE + h->payload_size;
         if ((h->flags & 1U) == 0U) {
-            boot_log("[ext_ota] integrity: slot%u OTA len=%lu CRC REQUIRED (flag off) -> INVALID\r\n", (unsigned)s,
-                     (unsigned long)total_len);
+            boot_log("[ext_ota] integrity: slot%u OTA len=%lu CRC flag off -> INVALID (policy requires CRC)\r\n",
+                     (unsigned)s, (unsigned long)total_len);
             if (rebuilt.ext_slot_image_len[s] != 0U) {
                 rebuilt.ext_slot_image_len[s] = 0U;
                 changed = true;
@@ -509,6 +517,7 @@ static void service_ext_ota_integrity_scan_and_rebuild_meta(boot_meta_t *meta, b
     }
 }
 
+/* 打印各外部槽绝对基址、OTA 头摘要及 meta 中记录的历史长度。 */
 static void service_ext_ota_log_slot_inventory(const boot_meta_t *meta)
 {
     boot_log("[ext_ota] SPI inventory: %u slots x %lu B; paged writes round-robin\r\n",
@@ -544,15 +553,9 @@ static void service_ext_ota_log_slot_inventory(const boot_meta_t *meta)
     }
 }
 
-/**
- * Goal4 rollback: try to restore internal app from SPI history slots.
- *
- * Order is "previous -> older -> newest" based on round-robin cursor:
- *   cursor = next paged destination slot
- *   newest = cursor-1, prev = cursor-2, older = cursor
- *
- * On success, internal slot A is reprogrammed and meta is committed by the install routine.
- */
+/* Goal4：内部向量无效且达最大启动次数时，按历史顺序尝试从外部 SPI 槽恢复（写入片内 A）。
+ * cursor=ext_ota_staging_cursor 表示“下一次 paged 下载要写”的槽；则上一槽 (cursor+COUNT-1)%COUNT 为最近一次写完的槽。
+ * 尝试顺序：s_prev=(cursor+1)%N，s_older=cursor，s_newest=(cursor+N-1)%N（与三槽轮转语义一致）。 */
 static bool service_goal4_try_rollback_from_spi_history(const boot_meta_t *meta)
 {
     if (meta == NULL) {
@@ -567,7 +570,7 @@ static bool service_goal4_try_rollback_from_spi_history(const boot_meta_t *meta)
         cursor = 0U;
     }
 
-    /* With 3 slots: prev=(cursor+1)%3, older=cursor, newest=(cursor+2)%3 */
+    /* 三槽时：s_prev=(cursor+1)%3，s_older=cursor，s_newest=(cursor+2)%3，等价于 (cursor-1) mod 3。 */
     uint8_t s_prev = (uint8_t)(((uint32_t)cursor + 1U) % (uint32_t)EXT_OTA_SLOT_COUNT);
     uint8_t s_older = cursor;
     uint8_t s_newest = (uint8_t)(((uint32_t)cursor + (uint32_t)EXT_OTA_SLOT_COUNT - 1U) % (uint32_t)EXT_OTA_SLOT_COUNT);
@@ -598,6 +601,7 @@ static bool service_goal4_try_rollback_from_spi_history(const boot_meta_t *meta)
     return false;
 }
 
+/* 冷启动决策：外部 pending 安装、UART 更新标志、跳转 APP、Goal4 回滚、last_good 自动恢复。 */
 void service_handle_reset_boot_decision(void)
 {
     boot_meta_t meta;
@@ -725,7 +729,7 @@ void service_handle_reset_boot_decision(void)
     }
 }
 
-/** After successful internal program (paged path resets before jump). */
+/* 片内编程成功后提交 meta：固定 active=A、清 pending/目标槽；Goal4 时清零 boot_attempts 等。 */
 static bool service_ota_commit_after_install(void)
 {
     boot_meta_t meta;
@@ -744,6 +748,7 @@ static bool service_ota_commit_after_install(void)
     return boot_meta_commit(&meta);
 }
 
+/* 传统整包 UART OTA（已禁用）：提示使用 paged 流程。 */
 download_result_t service_receive_ota_image(uint8_t *work_buf, uint32_t *size_out)
 {
     (void)work_buf;
@@ -752,6 +757,7 @@ download_result_t service_receive_ota_image(uint8_t *work_buf, uint32_t *size_ou
     return DOWNLOAD_ERR_SIZE_INVALID;
 }
 
+/* 仅收 paged 头并整段写入外部 SPI（单步 API，供需要分步调用的场景）。 */
 download_result_t service_receive_ota_paged_step1(uint8_t *work_buf)
 {
     uint8_t slot = 0U;
@@ -764,6 +770,7 @@ download_result_t service_receive_ota_paged_step1(uint8_t *work_buf)
     return DOWNLOAD_OK;
 }
 
+/* 先收 4 字节探测：paged 魔数则走外部 SPI staging；否则拒绝并提示使用 --paged。 */
 download_result_t service_receive_ota_auto(uint8_t *work_buf)
 {
     if (work_buf == NULL) {
@@ -779,7 +786,7 @@ download_result_t service_receive_ota_auto(uint8_t *work_buf)
         return DOWNLOAD_ERR_SIZE_TIMEOUT;
     }
 
-    uint32_t w = (uint32_t)pe[0] | ((uint32_t)pe[1] << 8U) | ((uint32_t)pe[2] << 16U) | ((uint32_t)pe[3] << 24U);
+    uint32_t w = (uint32_t)pe[0] | ((uint32_t)pe[1] << 8U) | ((uint32_t)pe[2] << 16U) | ((uint32_t)pe[3] << 24U); // 探测字：魔数或 LE 总长
 
     if (w == OTA_PAGED_HDR_MAGIC) {
         /* Do not boot_log here: host sends 16 B in one burst; blocking TX before the remaining 12 B
@@ -798,6 +805,7 @@ download_result_t service_receive_ota_auto(uint8_t *work_buf)
     return DOWNLOAD_ERR_SIZE_INVALID;
 }
 
+/* 解析 RAM 中 .ota（或裸 bin，但本工程拒绝裸 bin），擦写片内槽 A 并提交 meta。 */
 bool service_erase_and_program_app(const uint8_t *buf, uint32_t image_size)
 {
     bool wrapped;
@@ -855,6 +863,7 @@ bool service_erase_and_program_app(const uint8_t *buf, uint32_t image_size)
     return true;
 }
 
+/* OTA 完成后 NVIC 冷复位。 */
 void service_system_reset_after_ota(void)
 {
     boot_log("[boot] NVIC_SystemReset -> cold boot\r\n");
@@ -870,6 +879,7 @@ void service_system_reset_after_ota(void)
     }
 }
 
+/* 调试/备用：直接跳转到固定 APP 入口（与正常冷启动决策路径不同）。 */
 void service_jump_to_application(void)
 {
     boot_log("jumping to application...\r\n");
@@ -877,6 +887,7 @@ void service_jump_to_application(void)
     cpu_boot_jump_to_app(BOOT_APP_START_ADDRESS);
 }
 
+/* 将 download_result_t 映射为简短英文说明串（日志/人机）。 */
 const char *service_download_err_cstr(download_result_t dr)
 {
     switch (dr) {

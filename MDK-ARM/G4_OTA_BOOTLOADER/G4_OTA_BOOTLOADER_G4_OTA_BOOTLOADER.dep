@@ -41,14 +41,14 @@ I (../Core/Inc/crc.h)(0x69D37F9A)
 I (../Core/Inc/spi.h)(0x69D22264)
 I (../Core/Inc/usart.h)(0x69D22265)
 I (../Core/Inc/gpio.h)(0x69D22264)
-I (../bootloader_ota/boot_config.h)(0x69DB45ED)
-I (../bootloader_ota/boot_layout.h)(0x69D92007)
-I (../bootloader_ota/boot_state.h)(0x69D92007)
+I (../bootloader_ota/boot_config.h)(0x69DB9074)
+I (../bootloader_ota/boot_layout.h)(0x69DB9077)
+I (../bootloader_ota/boot_state.h)(0x69DB9079)
 I (../board_led/board_led.h)(0x69D92007)
-I (../ext_ota/ext_ota_storage.h)(0x69D92007)
-I (../flash/w25qxx.h)(0x69BEB477)
+I (../ext_ota/ext_ota_storage.h)(0x69DB911D)
+I (../flash/w25qxx.h)(0x69DB9129)
 I (D:\keil5\ARM\ARMCC\include\stdbool.h)(0x588B8344)
-I (../flash/flash_selftest.h)(0x69BEB477)
+I (../flash/flash_selftest.h)(0x69DB9143)
 F (../Core/Src/gpio.c)(0x69D22264)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota -I ..\product_config-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\gpio.o --omf_browse g4_ota_bootloader\gpio.crf --depend g4_ota_bootloader\gpio.d)
 I (../Core/Inc/gpio.h)(0x69D22264)
 I (../Core/Inc/main.h)(0x69D22265)
@@ -1104,8 +1104,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
-F (..\bootloader_ota\boot_log.c)(0x69D92007)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota -I ..\product_config-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\boot_log.o --omf_browse g4_ota_bootloader\boot_log.crf --depend g4_ota_bootloader\boot_log.d)
-I (..\bootloader_ota\boot_log.h)(0x69D92007)
+F (..\bootloader_ota\boot_log.c)(0x69DB90B3)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota -I ..\product_config-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\boot_log.o --omf_browse g4_ota_bootloader\boot_log.crf --depend g4_ota_bootloader\boot_log.d)
+I (..\bootloader_ota\boot_log.h)(0x69DB9081)
 I (../Core/Inc/usart.h)(0x69D22265)
 I (../Core/Inc/main.h)(0x69D22265)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
@@ -1145,15 +1145,15 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
 I (D:\keil5\ARM\ARMCC\include\stdarg.h)(0x588B8344)
 I (D:\keil5\ARM\ARMCC\include\stdio.h)(0x588B8344)
-F (..\bootloader_ota\boot_meta.c)(0x69DB7D4E)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota -I ..\product_config-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\boot_meta.o --omf_browse g4_ota_bootloader\boot_meta.crf --depend g4_ota_bootloader\boot_meta.d)
-I (..\bootloader_ota\boot_meta.h)(0x69DB7C55)
+F (..\bootloader_ota\boot_meta.c)(0x69DB90AD)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota -I ..\product_config-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\boot_meta.o --omf_browse g4_ota_bootloader\boot_meta.crf --depend g4_ota_bootloader\boot_meta.d)
+I (..\bootloader_ota\boot_meta.h)(0x69DB906F)
 I (D:\keil5\ARM\ARMCC\include\stdint.h)(0x588B8344)
 I (D:\keil5\ARM\ARMCC\include\stdbool.h)(0x588B8344)
-I (..\bootloader_ota\boot_layout.h)(0x69D92007)
-I (..\bootloader_ota\boot_config.h)(0x69DB45ED)
-I (..\bootloader_ota\boot_log.h)(0x69D92007)
-I (../ext_ota/ext_ota_layout.h)(0x69D92007)
-I (..\bootloader_ota\fpt.h)(0x69DB7D39)
+I (..\bootloader_ota\boot_layout.h)(0x69DB9077)
+I (..\bootloader_ota\boot_config.h)(0x69DB9074)
+I (..\bootloader_ota\boot_log.h)(0x69DB9081)
+I (../ext_ota/ext_ota_layout.h)(0x69DB9117)
+I (..\bootloader_ota\fpt.h)(0x69DB907F)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
 I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
@@ -1189,13 +1189,13 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
 I (D:\keil5\ARM\ARMCC\include\string.h)(0x588B8344)
-F (..\bootloader_ota\boot_service.c)(0x69DB7D4E)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota -I ..\product_config-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\boot_service.o --omf_browse g4_ota_bootloader\boot_service.crf --depend g4_ota_bootloader\boot_service.d)
-I (..\bootloader_ota\boot_service.h)(0x69DB45ED)
+F (..\bootloader_ota\boot_service.c)(0x69DB90AE)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota -I ..\product_config-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\boot_service.o --omf_browse g4_ota_bootloader\boot_service.crf --depend g4_ota_bootloader\boot_service.d)
+I (..\bootloader_ota\boot_service.h)(0x69DB9061)
 I (D:\keil5\ARM\ARMCC\include\stdbool.h)(0x588B8344)
 I (D:\keil5\ARM\ARMCC\include\stdint.h)(0x588B8344)
-I (..\bootloader_ota\boot_meta.h)(0x69DB7C55)
-I (..\bootloader_ota\boot_layout.h)(0x69D92007)
-I (..\bootloader_ota\download.h)(0x69DB45ED)
+I (..\bootloader_ota\boot_meta.h)(0x69DB906F)
+I (..\bootloader_ota\boot_layout.h)(0x69DB9077)
+I (..\bootloader_ota\download.h)(0x69DB9063)
 I (../board_led/board_led.h)(0x69D92007)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
 I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
@@ -1231,34 +1231,34 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
-I (..\bootloader_ota\boot_config.h)(0x69DB45ED)
-I (..\bootloader_ota\boot_log.h)(0x69D92007)
+I (..\bootloader_ota\boot_config.h)(0x69DB9074)
+I (..\bootloader_ota\boot_log.h)(0x69DB9081)
 I (..\product_config\product_config.h)(0x69DB48B9)
-I (..\bootloader_ota\boot_state.h)(0x69D92007)
-I (..\bootloader_ota\cpu_boot.h)(0x69D92007)
-I (../ext_ota/ext_ota_layout.h)(0x69D92007)
-I (../ext_ota/ext_ota_storage.h)(0x69D92007)
-I (../flash/w25qxx.h)(0x69BEB477)
+I (..\bootloader_ota\boot_state.h)(0x69DB9079)
+I (..\bootloader_ota\cpu_boot.h)(0x69DB907A)
+I (../ext_ota/ext_ota_layout.h)(0x69DB9117)
+I (../ext_ota/ext_ota_storage.h)(0x69DB911D)
+I (../flash/w25qxx.h)(0x69DB9129)
 I (../Core/Inc/spi.h)(0x69D22264)
 I (../Core/Inc/main.h)(0x69D22265)
 I (../Core/Inc/crc.h)(0x69D37F9A)
-I (..\bootloader_ota\fpt.h)(0x69DB7D39)
-I (..\bootloader_ota\ota_image.h)(0x69DB45ED)
-I (..\bootloader_ota\paged_download.h)(0x69DB45ED)
+I (..\bootloader_ota\fpt.h)(0x69DB907F)
+I (..\bootloader_ota\ota_image.h)(0x69DB9071)
+I (..\bootloader_ota\paged_download.h)(0x69DB906B)
 I (../Core/Inc/usart.h)(0x69D22265)
 I (D:\keil5\ARM\ARMCC\include\string.h)(0x588B8344)
 I (D:\keil5\ARM\ARMCC\include\stdarg.h)(0x588B8344)
-F (..\bootloader_ota\boot_state.c)(0x69DB45ED)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota -I ..\product_config-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\boot_state.o --omf_browse g4_ota_bootloader\boot_state.crf --depend g4_ota_bootloader\boot_state.d)
-I (..\bootloader_ota\boot_state.h)(0x69D92007)
+F (..\bootloader_ota\boot_state.c)(0x69DB90B1)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota -I ..\product_config-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\boot_state.o --omf_browse g4_ota_bootloader\boot_state.crf --depend g4_ota_bootloader\boot_state.d)
+I (..\bootloader_ota\boot_state.h)(0x69DB9079)
 I (D:\keil5\ARM\ARMCC\include\stdint.h)(0x588B8344)
-I (..\bootloader_ota\boot_config.h)(0x69DB45ED)
-I (..\bootloader_ota\boot_layout.h)(0x69D92007)
-I (..\bootloader_ota\boot_log.h)(0x69D92007)
-I (..\bootloader_ota\boot_service.h)(0x69DB45ED)
+I (..\bootloader_ota\boot_config.h)(0x69DB9074)
+I (..\bootloader_ota\boot_layout.h)(0x69DB9077)
+I (..\bootloader_ota\boot_log.h)(0x69DB9081)
+I (..\bootloader_ota\boot_service.h)(0x69DB9061)
 I (D:\keil5\ARM\ARMCC\include\stdbool.h)(0x588B8344)
-I (..\bootloader_ota\boot_meta.h)(0x69DB7C55)
-I (..\bootloader_ota\download.h)(0x69DB45ED)
-I (..\bootloader_ota\boot_telemetry.h)(0x69D92007)
+I (..\bootloader_ota\boot_meta.h)(0x69DB906F)
+I (..\bootloader_ota\download.h)(0x69DB9063)
+I (..\bootloader_ota\boot_telemetry.h)(0x69DB9081)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
 I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
@@ -1293,18 +1293,18 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
-F (..\bootloader_ota\boot_telemetry.c)(0x69D92007)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota -I ..\product_config-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\boot_telemetry.o --omf_browse g4_ota_bootloader\boot_telemetry.crf --depend g4_ota_bootloader\boot_telemetry.d)
-I (..\bootloader_ota\boot_telemetry.h)(0x69D92007)
-I (..\bootloader_ota\boot_meta.h)(0x69DB7C55)
+F (..\bootloader_ota\boot_telemetry.c)(0x69DB90B2)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota -I ..\product_config-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\boot_telemetry.o --omf_browse g4_ota_bootloader\boot_telemetry.crf --depend g4_ota_bootloader\boot_telemetry.d)
+I (..\bootloader_ota\boot_telemetry.h)(0x69DB9081)
+I (..\bootloader_ota\boot_meta.h)(0x69DB906F)
 I (D:\keil5\ARM\ARMCC\include\stdint.h)(0x588B8344)
 I (D:\keil5\ARM\ARMCC\include\stdbool.h)(0x588B8344)
-I (..\bootloader_ota\boot_layout.h)(0x69D92007)
-I (..\bootloader_ota\boot_state.h)(0x69D92007)
-I (..\bootloader_ota\boot_log.h)(0x69D92007)
-F (..\bootloader_ota\cpu_boot.c)(0x69D92007)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota -I ..\product_config-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\cpu_boot.o --omf_browse g4_ota_bootloader\cpu_boot.crf --depend g4_ota_bootloader\cpu_boot.d)
-I (..\bootloader_ota\cpu_boot.h)(0x69D92007)
+I (..\bootloader_ota\boot_layout.h)(0x69DB9077)
+I (..\bootloader_ota\boot_state.h)(0x69DB9079)
+I (..\bootloader_ota\boot_log.h)(0x69DB9081)
+F (..\bootloader_ota\cpu_boot.c)(0x69DB90B1)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota -I ..\product_config-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\cpu_boot.o --omf_browse g4_ota_bootloader\cpu_boot.crf --depend g4_ota_bootloader\cpu_boot.d)
+I (..\bootloader_ota\cpu_boot.h)(0x69DB907A)
 I (D:\keil5\ARM\ARMCC\include\stdint.h)(0x588B8344)
-I (..\bootloader_ota\boot_log.h)(0x69D92007)
+I (..\bootloader_ota\boot_log.h)(0x69DB9081)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
 I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
@@ -1341,12 +1341,12 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
 I (../Core/Inc/usart.h)(0x69D22265)
 I (../Core/Inc/main.h)(0x69D22265)
-F (..\bootloader_ota\download.c)(0x69DB45ED)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota -I ..\product_config-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\download.o --omf_browse g4_ota_bootloader\download.crf --depend g4_ota_bootloader\download.d)
-I (..\bootloader_ota\download.h)(0x69DB45ED)
+F (..\bootloader_ota\download.c)(0x69DB90AF)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota -I ..\product_config-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\download.o --omf_browse g4_ota_bootloader\download.crf --depend g4_ota_bootloader\download.d)
+I (..\bootloader_ota\download.h)(0x69DB9063)
 I (D:\keil5\ARM\ARMCC\include\stdint.h)(0x588B8344)
-I (..\bootloader_ota\boot_config.h)(0x69DB45ED)
-I (..\bootloader_ota\boot_layout.h)(0x69D92007)
-I (..\bootloader_ota\boot_log.h)(0x69D92007)
+I (..\bootloader_ota\boot_config.h)(0x69DB9074)
+I (..\bootloader_ota\boot_layout.h)(0x69DB9077)
+I (..\bootloader_ota\boot_log.h)(0x69DB9081)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32G4xx_hal.h)(0x699C600A)
 I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
@@ -1383,12 +1383,12 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
 I (../Core/Inc/usart.h)(0x69D22265)
 I (../Core/Inc/main.h)(0x69D22265)
-F (..\bootloader_ota\fpt.c)(0x69DB7D4C)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota -I ..\product_config-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\fpt.o --omf_browse g4_ota_bootloader\fpt.crf --depend g4_ota_bootloader\fpt.d)
-I (..\bootloader_ota\fpt.h)(0x69DB7D39)
+F (..\bootloader_ota\fpt.c)(0x69DB90B2)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota -I ..\product_config-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\fpt.o --omf_browse g4_ota_bootloader\fpt.crf --depend g4_ota_bootloader\fpt.d)
+I (..\bootloader_ota\fpt.h)(0x69DB907F)
 I (D:\keil5\ARM\ARMCC\include\stdint.h)(0x588B8344)
-I (..\bootloader_ota\boot_config.h)(0x69DB45ED)
-I (..\bootloader_ota\boot_layout.h)(0x69D92007)
-I (..\bootloader_ota\boot_log.h)(0x69D92007)
+I (..\bootloader_ota\boot_config.h)(0x69DB9074)
+I (..\bootloader_ota\boot_layout.h)(0x69DB9077)
+I (..\bootloader_ota\boot_log.h)(0x69DB9081)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
 I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
@@ -1425,22 +1425,22 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
 I (D:\keil5\ARM\ARMCC\include\string.h)(0x588B8344)
 I (D:\keil5\ARM\ARMCC\include\stdbool.h)(0x588B8344)
-F (..\bootloader_ota\ota_image.c)(0x69D92042)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota -I ..\product_config-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\ota_image.o --omf_browse g4_ota_bootloader\ota_image.crf --depend g4_ota_bootloader\ota_image.d)
-I (..\bootloader_ota\ota_image.h)(0x69DB45ED)
+F (..\bootloader_ota\ota_image.c)(0x69DB90B0)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota -I ..\product_config-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\ota_image.o --omf_browse g4_ota_bootloader\ota_image.crf --depend g4_ota_bootloader\ota_image.d)
+I (..\bootloader_ota\ota_image.h)(0x69DB9071)
 I (D:\keil5\ARM\ARMCC\include\stdbool.h)(0x588B8344)
 I (D:\keil5\ARM\ARMCC\include\stdint.h)(0x588B8344)
-I (..\bootloader_ota\boot_meta.h)(0x69DB7C55)
-I (..\bootloader_ota\boot_layout.h)(0x69D92007)
-I (..\bootloader_ota\boot_log.h)(0x69D92007)
+I (..\bootloader_ota\boot_meta.h)(0x69DB906F)
+I (..\bootloader_ota\boot_layout.h)(0x69DB9077)
+I (..\bootloader_ota\boot_log.h)(0x69DB9081)
 I (D:\keil5\ARM\ARMCC\include\stdio.h)(0x588B8344)
-F (..\bootloader_ota\paged_download.c)(0x69DB7C8A)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota -I ..\product_config-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\paged_download.o --omf_browse g4_ota_bootloader\paged_download.crf --depend g4_ota_bootloader\paged_download.d)
-I (..\bootloader_ota\paged_download.h)(0x69DB45ED)
+F (..\bootloader_ota\paged_download.c)(0x69DB90AF)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota -I ..\product_config-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\paged_download.o --omf_browse g4_ota_bootloader\paged_download.crf --depend g4_ota_bootloader\paged_download.d)
+I (..\bootloader_ota\paged_download.h)(0x69DB906B)
 I (D:\keil5\ARM\ARMCC\include\stdint.h)(0x588B8344)
-I (..\bootloader_ota\download.h)(0x69DB45ED)
-I (..\bootloader_ota\boot_config.h)(0x69DB45ED)
-I (..\bootloader_ota\boot_layout.h)(0x69D92007)
-I (..\bootloader_ota\boot_log.h)(0x69D92007)
-I (..\bootloader_ota\boot_meta.h)(0x69DB7C55)
+I (..\bootloader_ota\download.h)(0x69DB9063)
+I (..\bootloader_ota\boot_config.h)(0x69DB9074)
+I (..\bootloader_ota\boot_layout.h)(0x69DB9077)
+I (..\bootloader_ota\boot_log.h)(0x69DB9081)
+I (..\bootloader_ota\boot_meta.h)(0x69DB906F)
 I (D:\keil5\ARM\ARMCC\include\stdbool.h)(0x588B8344)
 I (../Core/Inc/crc.h)(0x69D37F9A)
 I (../Core/Inc/main.h)(0x69D22265)
@@ -1478,17 +1478,17 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim_ex.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h)(0x699C600A)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
-I (../ext_ota/ext_ota_layout.h)(0x69D92007)
-I (../ext_ota/ext_ota_storage.h)(0x69D92007)
-I (../flash/w25qxx.h)(0x69BEB477)
+I (../ext_ota/ext_ota_layout.h)(0x69DB9117)
+I (../ext_ota/ext_ota_storage.h)(0x69DB911D)
+I (../flash/w25qxx.h)(0x69DB9129)
 I (../Core/Inc/spi.h)(0x69D22264)
-I (..\bootloader_ota\ota_image.h)(0x69DB45ED)
+I (..\bootloader_ota\ota_image.h)(0x69DB9071)
 I (../Core/Inc/usart.h)(0x69D22265)
 I (D:\keil5\ARM\ARMCC\include\stdio.h)(0x588B8344)
 I (D:\keil5\ARM\ARMCC\include\string.h)(0x588B8344)
-F (..\flash\flash_selftest.c)(0x69D280A5)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota -I ..\product_config-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\flash_selftest.o --omf_browse g4_ota_bootloader\flash_selftest.crf --depend g4_ota_bootloader\flash_selftest.d)
-I (..\flash\flash_selftest.h)(0x69BEB477)
-I (..\flash\w25qxx.h)(0x69BEB477)
+F (..\flash\flash_selftest.c)(0x69DB9149)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota -I ..\product_config-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\flash_selftest.o --omf_browse g4_ota_bootloader\flash_selftest.crf --depend g4_ota_bootloader\flash_selftest.d)
+I (..\flash\flash_selftest.h)(0x69DB9143)
+I (..\flash\w25qxx.h)(0x69DB9129)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
 I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
@@ -1528,10 +1528,10 @@ I (D:\keil5\ARM\ARMCC\include\stdbool.h)(0x588B8344)
 I (../Core/Inc/spi.h)(0x69D22264)
 I (../Core/Inc/main.h)(0x69D22265)
 I (../board_led/board_led.h)(0x69D92007)
-I (../bootloader_ota/boot_log.h)(0x69D92007)
+I (../bootloader_ota/boot_log.h)(0x69DB9081)
 I (D:\keil5\ARM\ARMCC\include\string.h)(0x588B8344)
-F (..\flash\w25qxx.c)(0x69BEB477)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota -I ..\product_config-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\w25qxx.o --omf_browse g4_ota_bootloader\w25qxx.crf --depend g4_ota_bootloader\w25qxx.d)
-I (..\flash\w25qxx.h)(0x69BEB477)
+F (..\flash\w25qxx.c)(0x69DB913A)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota -I ..\product_config-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\w25qxx.o --omf_browse g4_ota_bootloader\w25qxx.crf --depend g4_ota_bootloader\w25qxx.d)
+I (..\flash\w25qxx.h)(0x69DB9129)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
 I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
@@ -1571,9 +1571,9 @@ I (D:\keil5\ARM\ARMCC\include\stdbool.h)(0x588B8344)
 I (../Core/Inc/spi.h)(0x69D22264)
 I (../Core/Inc/main.h)(0x69D22265)
 I (D:\keil5\ARM\ARMCC\include\string.h)(0x588B8344)
-F (..\ext_ota\ext_ota_storage.c)(0x69D92007)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota -I ..\product_config-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\ext_ota_storage.o --omf_browse g4_ota_bootloader\ext_ota_storage.crf --depend g4_ota_bootloader\ext_ota_storage.d)
-I (..\ext_ota\ext_ota_storage.h)(0x69D92007)
-I (../flash/w25qxx.h)(0x69BEB477)
+F (..\ext_ota\ext_ota_storage.c)(0x69DB911F)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota -I ..\product_config-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\ext_ota_storage.o --omf_browse g4_ota_bootloader\ext_ota_storage.crf --depend g4_ota_bootloader\ext_ota_storage.d)
+I (..\ext_ota\ext_ota_storage.h)(0x69DB911D)
+I (../flash/w25qxx.h)(0x69DB9129)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x699C600A)
 I (../Core/Inc/stm32g4xx_hal_conf.h)(0x69D37F9B)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h)(0x699C600A)
@@ -1612,8 +1612,8 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h)(0x699C600A)
 I (D:\keil5\ARM\ARMCC\include\stdbool.h)(0x588B8344)
 I (../Core/Inc/spi.h)(0x69D22264)
 I (../Core/Inc/main.h)(0x69D22265)
-I (..\ext_ota\ext_ota_layout.h)(0x69D92007)
-I (../bootloader_ota/boot_log.h)(0x69D92007)
+I (..\ext_ota\ext_ota_layout.h)(0x69DB9117)
+I (../bootloader_ota/boot_log.h)(0x69DB9081)
 I (D:\keil5\ARM\ARMCC\include\string.h)(0x588B8344)
 F (..\board_led\board_led.c)(0x69D92007)(--c99 -c --cpu Cortex-M4.fp -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../bootloader_ota -I ../flash -I ../board_led -I ../ext_ota -I ..\product_config-I.\RTE\_G4_OTA_BOOTLOADER-ID:\keil5\ARM\PACK\ARM\CMSIS\5.7.0\CMSIS\Core\Include-ID:\keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.5.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="524" -D_RTE_ -DSTM32G474xx -DUSE_HAL_DRIVER -DSTM32G474xx-o g4_ota_bootloader\board_led.o --omf_browse g4_ota_bootloader\board_led.crf --depend g4_ota_bootloader\board_led.d)
 I (..\board_led\board_led.h)(0x69D92007)

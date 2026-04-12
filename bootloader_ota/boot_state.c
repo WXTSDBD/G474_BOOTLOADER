@@ -1,3 +1,6 @@
+/*
+ * boot_state.c — 状态机与主循环（横幅、复位决策、UART OTA）。
+ */
 #include "boot_state.h"
 #include "boot_config.h"
 #include "boot_log.h"
@@ -7,8 +10,9 @@
 
 #include "stm32g4xx_hal.h"
 
-static volatile boot_state_t s_boot_state = BOOT_STATE_INIT;
+static volatile boot_state_t s_boot_state = BOOT_STATE_INIT; // 当前引导状态（主循环与遥测可读）
 
+/* 记录当前状态枚举（无临界区，单线程 main 调用）。 */
 void boot_state_set(boot_state_t s)
 {
     s_boot_state = s;
@@ -19,6 +23,7 @@ boot_state_t boot_state_get(void)
     return s_boot_state;
 }
 
+/* 返回短 ASCII 标签，供日志与遥测一行输出。 */
 const char *boot_state_str(boot_state_t s)
 {
     switch (s) {
@@ -49,6 +54,7 @@ static void boot_state_fatal_blink_forever(void)
 //    }
 }
 
+/* 冷启动主流程：横幅与复位决策一次，然后阻塞等待 UART OTA 探测与成功后的复位。 */
 void boot_state_run(uint8_t *work_buf)
 {
     boot_state_set(BOOT_STATE_INIT);

@@ -1,6 +1,5 @@
-/**
- * @file boot_telemetry.h
- * @brief Goal 7: one-line UART summary — boot_state_get() + boot_meta snapshot.
+/*
+ * boot_telemetry.h — 单行 UART 摘要：当前 boot_state + meta 快照。
  */
 #ifndef BOOT_TELEMETRY_H
 #define BOOT_TELEMETRY_H

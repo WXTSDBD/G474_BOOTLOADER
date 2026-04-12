@@ -1,3 +1,6 @@
+/*
+ * paged_download.c — 分页 UART 写入外部 SPI 并提交 meta。
+ */
 #include "paged_download.h"
 #include "boot_config.h"
 #include "boot_layout.h"
@@ -19,16 +22,19 @@
 #define BOOT_ERR(cls, reason, fmt, ...) \
     boot_log("[err] code=0x%02X%02X " fmt, (unsigned)(cls), (unsigned)(reason), ##__VA_ARGS__)
 
+/* 向主机回单字节 ACK/NACK（流控与协议应答）。 */
 static void paged_tx_u8(uint8_t b)
 {
     (void)HAL_UART_Transmit(&huart3, &b, 1U, 1000U);
 }
 
+/* 4 字节小端转 uint32_t。 */
 static uint32_t paged_le32(const uint8_t b[4])
 {
     return (uint32_t)b[0] | ((uint32_t)b[1] << 8U) | ((uint32_t)b[2] << 16U) | ((uint32_t)b[3] << 24U);
 }
 
+/* 对一页 512B 数据用硬件 CRC 计算 CRC32（与 MX_CRC_Init 配置一致）。 */
 static uint32_t paged_crc32_hw_512(const uint8_t *page512)
 {
     if (page512 == NULL) {
@@ -49,6 +55,7 @@ static uint32_t paged_crc32_hw_512(const uint8_t *page512)
     return HAL_CRC_Accumulate(&hcrc, (uint32_t *)(const void *)page512, BOOT_OTA_PAGE_SIZE);
 }
 
+/* 从外部 SPI 槽位按偏移流式读入并累加 CRC（用于整包下载完成后的 payload 校验）。 */
 static uint32_t paged_crc32_hw_stream_spi(uint8_t spi_slot, uint32_t spi_off, uint32_t len, uint8_t *scratch_512)
 {
     if (len == 0U || scratch_512 == NULL) {
@@ -57,7 +64,7 @@ static uint32_t paged_crc32_hw_stream_spi(uint8_t spi_slot, uint32_t spi_off, ui
 
     __HAL_CRC_DR_RESET(&hcrc);
 
-    uint32_t pos = 0U;
+    uint32_t pos = 0U; // 已处理字节数
     while (pos < len) {
         uint32_t n = len - pos;
         if (n > (uint32_t)BOOT_OTA_PAGE_SIZE) {
@@ -83,6 +90,7 @@ static uint32_t paged_crc32_hw_stream_spi(uint8_t spi_slot, uint32_t spi_off, ui
     return hcrc.Instance->DR;
 }
 
+/* 校验 UART 侧 paged 头魔数、版本与 bin_len 范围；主机填的 slot 字段被忽略，目标槽由 meta 游标决定。 */
 static bool paged_hdr_valid(const ota_paged_hdr_t *h)
 {
     if (h->magic != OTA_PAGED_HDR_MAGIC) {
@@ -104,6 +112,7 @@ static bool paged_hdr_valid(const ota_paged_hdr_t *h)
     return true;
 }
 
+/* 打印外部槽内镜像头尾若干字节，便于确认已写入完整 .ota。 */
 static void paged_log_ext_verify(uint8_t ext_slot, uint32_t bin_len)
 {
     uint8_t head[8];
@@ -151,7 +160,7 @@ static void paged_log_ext_verify(uint8_t ext_slot, uint32_t bin_len)
     }
 }
 
-/** After full valid header: erase ext slot, ACK, pages, END. */
+/* 在完整 paged 头已合法后：擦除目标 SPI 槽、ACK、逐页收 UART+CRC、写外部 Flash、END、可选整包 CRC，并提交 meta。 */
 static download_result_t paged_run_programming_session(const ota_paged_hdr_t *hdr, uint8_t *page_buf,
                                                        uint8_t *slot_out)
 {
@@ -160,7 +169,7 @@ static download_result_t paged_run_programming_session(const ota_paged_hdr_t *hd
 
     /* Scheme A: next paged UART write targets ext_ota_staging_cursor only (round-robin).
      * Cursor advances on successful session (see meta commit below). */
-    uint8_t ext_slot = bm_pick.ext_ota_staging_cursor;
+    uint8_t ext_slot = bm_pick.ext_ota_staging_cursor; // 本轮写入的外部 SPI 槽（由 meta 游标决定）
     if (ext_slot >= EXT_OTA_SLOT_COUNT) {
         ext_slot = 0U;
     }
@@ -174,16 +183,16 @@ static download_result_t paged_run_programming_session(const ota_paged_hdr_t *hd
         return DOWNLOAD_ERR_PAGED_HEADER;
     }
 
-    uint32_t crc_ok = 0U;
-    uint32_t crc_bad = 0U;
-    uint32_t crc_retx = 0U;
-    uint32_t first_bad_page = 0U;
+    uint32_t crc_ok = 0U; // 页级 CRC 匹配次数
+    uint32_t crc_bad = 0U; // 页级 CRC 不匹配次数
+    uint32_t crc_retx = 0U; // 因 CRC 失败触发的重传次数
+    uint32_t first_bad_page = 0U; // 首次失败页号（1 基），0 表示无
     uint32_t first_bad_wire = 0U;
     uint32_t first_bad_calc = 0U;
 
     ota_image_header_t ota_hdr;
     memset(&ota_hdr, 0, sizeof(ota_hdr));
-    bool ota_hdr_ok = false;
+    bool ota_hdr_ok = false; // 是否已从首页解析出合法 OTA 头
 
     uint32_t n_pages = (hdr->bin_len + (uint32_t)BOOT_OTA_PAGE_SIZE - 1U) / (uint32_t)BOOT_OTA_PAGE_SIZE;
 
@@ -374,6 +383,7 @@ static download_result_t paged_run_programming_session(const ota_paged_hdr_t *hd
     return DOWNLOAD_OK;
 }
 
+/* 主机已先发 4 字节 paged 魔数前缀：再收齐剩余头字段，进入编程会话。 */
 download_result_t download_paged_receive_after_magic_prefix(const uint8_t magic_le4[4], uint8_t *page_buf,
                                                             uint8_t *slot_out)
 {
@@ -385,8 +395,8 @@ download_result_t download_paged_receive_after_magic_prefix(const uint8_t magic_
     memset(&hdr, 0, sizeof(hdr));
     memcpy(&hdr.magic, magic_le4, 4U);
 
-    /* Host should send magic (4 B) then the rest after a short delay so this Receive(12) is active
-     * before bytes arrive; one 16-byte burst can overrun RX on F1 (single DR) if this call starts late. */
+    /* 主机在魔数后应稍延时再发剩余 12B，使本函数先进入 Receive；若 16B 突发过早且本端尚未 Receive，
+     * G4 UART 接收 FIFO/DR 可能溢出（尤其单字节深度或高波特率时）。 */
     if (HAL_UART_Receive(&huart3, (uint8_t *)&hdr + 4U, (uint16_t)(sizeof(hdr) - 4U),
                          (uint32_t)BOOT_PAGED_CHUNK_TIMEOUT_MS)
         != HAL_OK) {
@@ -405,6 +415,7 @@ download_result_t download_paged_receive_after_magic_prefix(const uint8_t magic_
     return paged_run_programming_session(&hdr, page_buf, slot_out);
 }
 
+/* 从 UART 收完整 16B paged 头后擦写外部 SPI 并完成 staging meta。 */
 download_result_t download_paged_receive_and_program(uint8_t *page_buf, uint8_t *slot_out)
 {
     if (page_buf == NULL || slot_out == NULL) {

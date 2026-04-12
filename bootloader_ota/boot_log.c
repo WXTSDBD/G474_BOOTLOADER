@@ -1,3 +1,6 @@
+/*
+ * boot_log.c — UART 格式化输出。
+ */
 #include "boot_log.h"
 #include "usart.h"
 #include "stm32G4xx_hal.h"
@@ -5,6 +8,7 @@
 #include <stdarg.h>
 #include <stdio.h>
 
+/* 格式化输出到 huart3，固定 128B 栈缓冲（避免 bootloader 堆分配）。 */
 void boot_log(const char *fmt, ...)
 {
     char buffer[128];

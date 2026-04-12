@@ -1,8 +1,12 @@
+/*
+ * ota_image.c — 解析 .ota 封装与可选软件 CRC 校验。
+ */
 #include "ota_image.h"
 #include "boot_meta.h"
 #include "boot_log.h"
 #include <stdio.h>
-/** CRC32 (non-reflect) to match MCU HW CRC config (poly 0x04C11DB7, init 0xFFFFFFFF, xorout 0). */
+
+/* 软件 CRC32（与片上 CRC 外设配置一致：poly 0x04C11DB7，初值 0xFFFFFFFF，无反转），用于解析阶段校验。 */
 static uint32_t ota_crc32_payload(const uint8_t *payload, uint32_t len)
 {
     uint32_t poly = 0x04C11DB7U;
@@ -20,6 +24,7 @@ static uint32_t ota_crc32_payload(const uint8_t *payload, uint32_t len)
     return crc;
 }
 
+/* 解析缓冲区是裸 bin 还是 pack_ota.py 生成的 32B OTA 头+payload；可选按 flags bit0 校验 payload CRC。 */
 bool ota_image_resolve(const uint8_t *buf, uint32_t total_len, bool *wrapped_out, uint8_t *target_slot_out,
                        const uint8_t **payload_out, uint32_t *payload_len_out)
 {

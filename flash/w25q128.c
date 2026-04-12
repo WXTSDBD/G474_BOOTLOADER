@@ -1,3 +1,6 @@
+/*
+ * w25q128.c — 遗留：F1 标准库 + SPI2 旧实现，未编入当前 G4 工程；请参考 w25qxx.c。
+ */
 #include "w25qxx.h" 
 #include "spi.h"
 #include "delay.h"
