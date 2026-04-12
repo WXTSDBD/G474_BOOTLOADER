@@ -24,7 +24,7 @@
 #include <stdarg.h>
 
 bool service_slot_id_valid(uint8_t slot_id);
-static void service_ota_commit_after_install(void);
+static bool service_ota_commit_after_install(void);
 static void service_ext_ota_log_slot_inventory(const boot_meta_t *meta);
 static void service_ext_ota_integrity_scan_and_rebuild_meta(boot_meta_t *meta, bool meta_ok);
 static bool service_goal4_try_rollback_from_spi_history(const boot_meta_t *meta);
@@ -279,7 +279,10 @@ static bool service_ext_ota_try_install_from_spi(const boot_meta_t *pending)
     boot_log("[ext_ota] stream: erase+prog dst=0x%08lX len=%lu chunk=%u\r\n", (unsigned long)dst,
              (unsigned long)payload_len, (unsigned)BOOT_OTA_PAGE_SIZE);
     BoardLed_SetMode(BOARD_LED_MODE_OTA_FLASHING);
-    fpt_erase_range(dst, payload_len);
+    if (fpt_erase_range(dst, payload_len) != FPT_OK) {
+        boot_log("[ext_ota] stream: erase range FAIL\r\n");
+        return false;
+    }
 
     for (uint32_t pos = 0U; pos < payload_len; ) {
         uint32_t n = payload_len - pos;
@@ -290,7 +293,10 @@ static bool service_ext_ota_try_install_from_spi(const boot_meta_t *pending)
             boot_log("[ext_ota] stream: SPI read @%lu FAIL\r\n", (unsigned long)pos);
             return false;
         }
-        fpt_program_region(s_install_chunk, dst + pos, n);
+        if (fpt_program_region(s_install_chunk, dst + pos, n) != FPT_OK) {
+            boot_log("[ext_ota] stream: internal program FAIL @ offset %lu\r\n", (unsigned long)pos);
+            return false;
+        }
         pos += n;
         if ((pos % (BOOT_OTA_PAGE_SIZE * 8U)) == 0U || pos == payload_len) {
             boot_log("[ext_ota] stream: prog %lu / %lu B\r\n", (unsigned long)pos, (unsigned long)payload_len);
@@ -298,7 +304,10 @@ static bool service_ext_ota_try_install_from_spi(const boot_meta_t *pending)
     }
 
     boot_log("[ext_ota] stream: internal flash program done\r\n");
-    service_ota_commit_after_install();
+    if (!service_ota_commit_after_install()) {
+        boot_log("[ext_ota] meta: commit after install FAIL\r\n");
+        return false;
+    }
 
     /* last_good := last successfully installed external slot (integrity already verified). */
     {
@@ -324,7 +333,10 @@ static bool service_ext_ota_try_install_from_spi(const boot_meta_t *pending)
     m.ext_staged_len = 0U;
     m.ext_staged_slot = 0U;
     m.last_install_slot = pending->ext_staged_slot;
-    boot_meta_commit(&m);
+    if (!boot_meta_commit(&m)) {
+        boot_log("[ext_ota] install: final meta commit FAIL\r\n");
+        return false;
+    }
     boot_log("[ext_ota] install: SUCCESS (stream), SPI pending cleared\r\n");
     return true;
 }
@@ -409,11 +421,6 @@ static void service_ext_ota_integrity_scan_and_rebuild_meta(boot_meta_t *meta, b
     boot_meta_t rebuilt = *meta;
     bool changed = (!meta_ok);
 
-    uint8_t first_empty = 0xFFU;
-    bool any_valid = false;
-    uint32_t slot_total_len[3] = {0U, 0U, 0U};
-    uint32_t slot_payload_crc[3] = {0U, 0U, 0U};
-
     for (uint8_t s = 0U; s < (uint8_t)EXT_OTA_SLOT_COUNT && s < 3U; s++) {
         uint8_t hdr_buf[OTA_IMAGE_HEADER_SIZE];
         if (!ExtOtaStorage_Read(&hflash, s, 0U, hdr_buf, OTA_IMAGE_HEADER_SIZE)) {
@@ -421,9 +428,6 @@ static void service_ext_ota_integrity_scan_and_rebuild_meta(boot_meta_t *meta, b
             if (rebuilt.ext_slot_image_len[s] != 0U) {
                 rebuilt.ext_slot_image_len[s] = 0U;
                 changed = true;
-            }
-            if (first_empty == 0xFFU) {
-                first_empty = s;
             }
             continue;
         }
@@ -435,9 +439,6 @@ static void service_ext_ota_integrity_scan_and_rebuild_meta(boot_meta_t *meta, b
                 rebuilt.ext_slot_image_len[s] = 0U;
                 changed = true;
             }
-            if (first_empty == 0xFFU) {
-                first_empty = s;
-            }
             continue;
         }
 
@@ -447,9 +448,6 @@ static void service_ext_ota_integrity_scan_and_rebuild_meta(boot_meta_t *meta, b
             if (rebuilt.ext_slot_image_len[s] != 0U) {
                 rebuilt.ext_slot_image_len[s] = 0U;
                 changed = true;
-            }
-            if (first_empty == 0xFFU) {
-                first_empty = s;
             }
             continue;
         }
@@ -461,9 +459,6 @@ static void service_ext_ota_integrity_scan_and_rebuild_meta(boot_meta_t *meta, b
             if (rebuilt.ext_slot_image_len[s] != 0U) {
                 rebuilt.ext_slot_image_len[s] = 0U;
                 changed = true;
-            }
-            if (first_empty == 0xFFU) {
-                first_empty = s;
             }
             continue;
         }
@@ -485,44 +480,30 @@ static void service_ext_ota_integrity_scan_and_rebuild_meta(boot_meta_t *meta, b
                 rebuilt.ext_slot_image_len[s] = 0U;
                 changed = true;
             }
-            if (first_empty == 0xFFU) {
-                first_empty = s;
-            }
             continue;
         }
 
-        any_valid = true;
-        slot_total_len[s] = total_len;
-        slot_payload_crc[s] = h->payload_crc32;
         if (rebuilt.ext_slot_image_len[s] != total_len) {
             rebuilt.ext_slot_image_len[s] = total_len;
             changed = true;
         }
     }
 
-    /* Choose next paged destination: empty/invalid first, else keep cursor if meta was valid. */
-    if (first_empty != 0xFFU) {
-        if (rebuilt.ext_ota_staging_cursor != first_empty) {
-            rebuilt.ext_ota_staging_cursor = first_empty;
-            changed = true;
-        }
-    } else {
-        if (rebuilt.ext_ota_staging_cursor >= (uint8_t)EXT_OTA_SLOT_COUNT) {
-            rebuilt.ext_ota_staging_cursor = 0U;
-            changed = true;
-        }
-        if (!meta_ok && any_valid) {
-            /* Meta was wiped; fall back to slot0 as deterministic "oldest" pointer. */
-            rebuilt.ext_ota_staging_cursor = 0U;
-            changed = true;
-        }
+    /* Paged UART destination is ext_ota_staging_cursor only (advanced on successful download).
+     * Only clamp invalid values here — do not redirect cursor to "first empty" slot. */
+    if (rebuilt.ext_ota_staging_cursor >= (uint8_t)EXT_OTA_SLOT_COUNT) {
+        rebuilt.ext_ota_staging_cursor = 0U;
+        changed = true;
     }
 
     if (changed) {
         boot_log("[ext_ota] integrity: meta rebuild/refresh -> commit (next_paged_slot=%u)\r\n",
                  (unsigned)rebuilt.ext_ota_staging_cursor);
-        boot_meta_commit(&rebuilt);
-        *meta = rebuilt;
+        if (!boot_meta_commit(&rebuilt)) {
+            boot_log("[ext_ota] integrity: meta commit FAIL\r\n");
+        } else {
+            *meta = rebuilt;
+        }
     } else {
         boot_log("[ext_ota] integrity: meta OK (next_paged_slot=%u)\r\n", (unsigned)meta->ext_ota_staging_cursor);
     }
@@ -632,7 +613,9 @@ void service_handle_reset_boot_decision(void)
         /* Mark INSTALLING before touching internal flash so a reset won't jump into half-written app. */
         if (meta.upgrade_state != BOOT_EXT_UPGRADE_INSTALLING) {
             meta.upgrade_state = BOOT_EXT_UPGRADE_INSTALLING;
-            boot_meta_commit(&meta);
+            if (!boot_meta_commit(&meta)) {
+                boot_log("[ext_ota] meta: INSTALLING state commit FAIL\r\n");
+            }
         }
 
         if (service_ext_ota_try_install_from_spi(&meta)) {
@@ -646,7 +629,9 @@ void service_handle_reset_boot_decision(void)
         meta.upgrade_state = BOOT_EXT_UPGRADE_IDLE;
         meta.ext_staged_len = 0U;
         meta.ext_staged_slot = 0U;
-        boot_meta_commit(&meta);
+        if (!boot_meta_commit(&meta)) {
+            boot_log("[ext_ota] meta: clear pending after install FAIL commit\r\n");
+        }
     }
 
     (void)boot_meta_load(&meta);
@@ -656,7 +641,9 @@ void service_handle_reset_boot_decision(void)
     if (meta.update_flag == BOOT_UPDATE_FLAG) {
         boot_log("update flag set, UART download mode; clearing via meta commit\r\n");
         meta.update_flag = 0xFFFFFFFFU;
-        boot_meta_commit(&meta);
+        if (!boot_meta_commit(&meta)) {
+            boot_log("[ext_ota] meta: update_flag clear commit FAIL\r\n");
+        }
         boot_log("update flag after clear: 0x%lX\r\n",
                  (unsigned long)(*(__IO uint32_t *)BOOT_UPDATE_FLAG_ADDR));
     } else {
@@ -684,7 +671,9 @@ void service_handle_reset_boot_decision(void)
                 boot_log("[goal4] rollback unavailable/failed: staying for UART OTA\r\n");
                 meta.boot_attempts = 0U;
                 meta.health_ok = 0U;
-                boot_meta_commit(&meta);
+                if (!boot_meta_commit(&meta)) {
+                    boot_log("[goal4] meta: commit after rollback exhaustion FAIL\r\n");
+                }
                 boot_state_set(BOOT_STATE_GOAL4_BLOCKED);
             } else {
                 uint8_t prev = meta.boot_attempts;
@@ -696,7 +685,9 @@ void service_handle_reset_boot_decision(void)
                          "meta commit\r\n",
                          (unsigned)prev, (unsigned)meta.boot_attempts,
                          (unsigned)BOOT_MAX_BOOT_ATTEMPTS);
-                boot_meta_commit(&meta);
+                if (!boot_meta_commit(&meta)) {
+                    boot_log("[goal4] meta: boot_attempts commit FAIL\r\n");
+                }
                 boot_log("valid app vector, jumping to 0x%08lX\r\n", (unsigned long)jump_base);
                 cpu_boot_jump_to_app(jump_base);
                 while (1) {
@@ -735,7 +726,7 @@ void service_handle_reset_boot_decision(void)
 }
 
 /** After successful internal program (paged path resets before jump). */
-static void service_ota_commit_after_install(void)
+static bool service_ota_commit_after_install(void)
 {
     boot_meta_t meta;
     (void)boot_meta_load(&meta);
@@ -750,7 +741,7 @@ static void service_ota_commit_after_install(void)
 #else
     boot_log("[boot] OTA done: active_slot=A, meta commit\r\n");
 #endif
-    boot_meta_commit(&meta);
+    return boot_meta_commit(&meta);
 }
 
 download_result_t service_receive_ota_image(uint8_t *work_buf, uint32_t *size_out)
@@ -844,13 +835,22 @@ bool service_erase_and_program_app(const uint8_t *buf, uint32_t image_size)
 
     boot_log("erasing app region...\r\n");
     BoardLed_SetMode(BOARD_LED_MODE_OTA_FLASHING);
-    fpt_erase_range(dst, payload_len);
+    if (fpt_erase_range(dst, payload_len) != FPT_OK) {
+        boot_log("[ota] erase range FAIL\r\n");
+        return false;
+    }
 
     boot_log("programming flash...\r\n");
-    fpt_program_region(payload, dst, payload_len);
+    if (fpt_program_region(payload, dst, payload_len) != FPT_OK) {
+        boot_log("[ota] program region FAIL\r\n");
+        return false;
+    }
     boot_log("flash program done\r\n");
 
-    service_ota_commit_after_install();
+    if (!service_ota_commit_after_install()) {
+        boot_log("[ota] meta commit after install FAIL\r\n");
+        return false;
+    }
 
     return true;
 }

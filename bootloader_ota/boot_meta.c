@@ -110,20 +110,23 @@ void boot_meta_dump(const boot_meta_t *m, bool valid_from_flash)
     boot_log("  update_flag 0x%08lX @ meta+0xFC\r\n", (unsigned long)m->update_flag);
 }
 
-void boot_meta_commit(const boot_meta_t *in)
+bool boot_meta_commit(const boot_meta_t *in)
 {
     if (in == NULL) {
-        return;
+        return false;
     }
 
-    fpt_erase_page(BOOT_METADATA_PAGE_START);
+    if (fpt_erase_page(BOOT_METADATA_PAGE_START) != FPT_OK) {
+        boot_log("meta commit: erase page FAIL\r\n");
+        return false;
+    }
 
     HAL_FLASH_Unlock();
     __HAL_FLASH_CLEAR_FLAG(FLASH_FLAG_BSY | FLASH_FLAG_PROGERR | FLASH_SR_WRPERR | FLASH_FLAG_EOP);
 
     for (uint32_t off = 0U; off < (uint32_t)sizeof(boot_meta_t); off += 8U) {
         uint64_t w = 0U;
-	    uint8_t copy_len = (off + 8U > sizeof(boot_meta_t)) ? (sizeof(boot_meta_t) - off) : 8U;
+        uint8_t copy_len = (off + 8U > sizeof(boot_meta_t)) ? (sizeof(boot_meta_t) - off) : 8U;
         memcpy(&w, (const uint8_t *)in + off, copy_len);
         uint32_t addr = BOOT_METADATA_PAGE_START + off;
         __disable_irq();
@@ -131,17 +134,18 @@ void boot_meta_commit(const boot_meta_t *in)
             __enable_irq();
             boot_log("meta commit: program failed @0x%lX\r\n", (unsigned long)addr);
             HAL_FLASH_Lock();
-            return;
+            return false;
         }
         if (FLASH_WaitForLastOperation(500U) != HAL_OK) {
             __enable_irq();
             boot_log("meta commit: wait fail @0x%lX\r\n", (unsigned long)addr);
             HAL_FLASH_Lock();
-            return;
+            return false;
         }
         __enable_irq();
     }
 
     HAL_FLASH_Lock();
     boot_log("meta commit ok (%u B)\r\n", (unsigned)sizeof(boot_meta_t));
+    return true;
 }

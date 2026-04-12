@@ -8,8 +8,9 @@
 #include "stm32g4xx_hal_flash_ex.h"
 
 #include <string.h>
+#include <stdbool.h>
 
-void fpt_erase_range(uint32_t start_addr, uint32_t size)
+fpt_status_t fpt_erase_range(uint32_t start_addr, uint32_t size)
 {
     FLASH_EraseInitTypeDef erase_init;
     uint32_t page_error = 0xFFFFFFFFU;
@@ -21,24 +22,28 @@ void fpt_erase_range(uint32_t start_addr, uint32_t size)
 
     erase_init.TypeErase = FLASH_TYPEERASE_PAGES;
     erase_init.Banks = FLASH_BANK_1;
-    erase_init.Page = start_page;          // 改为页号
+    erase_init.Page = start_page;
     erase_init.NbPages = page_count;
 
     HAL_FLASH_Unlock();
     __disable_irq();
 
-    if (HAL_FLASHEx_Erase(&erase_init, &page_error) == HAL_OK && page_error == 0xFFFFFFFFU) {
-        boot_log("erase range ok, pages %lu\r\n", (unsigned long)page_count);
-    } else {
-        boot_log("erase range fail, page err 0x%lX\r\n", (unsigned long)page_error);
-        while (1) { }
-    }
+    HAL_StatusTypeDef st = HAL_FLASHEx_Erase(&erase_init, &page_error);
+    bool erase_ok = (st == HAL_OK && page_error == 0xFFFFFFFFU);
 
     __enable_irq();
     HAL_FLASH_Lock();
+
+    if (erase_ok) {
+        boot_log("erase range ok, pages %lu\r\n", (unsigned long)page_count);
+        return FPT_OK;
+    }
+
+    boot_log("erase range fail, st=%d page err 0x%lX\r\n", (int)st, (unsigned long)page_error);
+    return FPT_ERROR;
 }
 
-void fpt_erase_page(uint32_t page_address)
+fpt_status_t fpt_erase_page(uint32_t page_address)
 {
     FLASH_EraseInitTypeDef erase_init;
     uint32_t page_error = 0xFFFFFFFFU;
@@ -49,27 +54,30 @@ void fpt_erase_page(uint32_t page_address)
 
     erase_init.TypeErase = FLASH_TYPEERASE_PAGES;
     erase_init.Banks = FLASH_BANK_1;
-    erase_init.Page = page_index;          // 改为页号
+    erase_init.Page = page_index;
     erase_init.NbPages = 1U;
 
-    if (HAL_FLASHEx_Erase(&erase_init, &page_error) != HAL_OK) {
-        boot_log("Flash erase fail, page err 0x%lX\r\n", (unsigned long)page_error);
-    } else {
+    HAL_StatusTypeDef st = HAL_FLASHEx_Erase(&erase_init, &page_error);
+    HAL_FLASH_Lock();
+
+    if (st == HAL_OK && page_error == 0xFFFFFFFFU) {
         boot_log("Flash erase ok\r\n");
+        return FPT_OK;
     }
 
-    HAL_FLASH_Lock();
+    boot_log("Flash erase fail, st=%d page err 0x%lX\r\n", (int)st, (unsigned long)page_error);
+    return FPT_ERROR;
 }
 
-void fpt_program_word(uint32_t address, uint64_t data)
+fpt_status_t fpt_program_word(uint32_t address, uint64_t data)
 {
     if (address < BOOT_FLASH_REGION_START || address >= BOOT_FLASH_REGION_END) {
         boot_log("addr out of range: 0x%lX\r\n", (unsigned long)address);
-        return;
+        return FPT_ERROR;
     }
     if ((address % 4U) != 0U) {
         boot_log("addr not aligned: 0x%lX\r\n", (unsigned long)address);
-        return;
+        return FPT_ERROR;
     }
 
     HAL_FLASH_Unlock();
@@ -78,32 +86,37 @@ void fpt_program_word(uint32_t address, uint64_t data)
     if (__HAL_FLASH_GET_FLAG(FLASH_FLAG_BSY) != RESET) {
         boot_log("Flash busy\r\n");
         HAL_FLASH_Lock();
-        return;
+        return FPT_ERROR;
     }
 
     __disable_irq();
-    if (HAL_FLASH_Program(FLASH_TYPEPROGRAM_DOUBLEWORD, address, data) == HAL_OK) {
-        if (FLASH_WaitForLastOperation(500U) != HAL_OK) {
-            boot_log("program wait fail: 0x%lX\r\n", (unsigned long)address);
-        }
-    } else {
-        boot_log("program fail: 0x%lX\r\n", (unsigned long)address);
+    HAL_StatusTypeDef pr = HAL_FLASH_Program(FLASH_TYPEPROGRAM_DOUBLEWORD, address, data);
+    if (pr == HAL_OK) {
+        pr = FLASH_WaitForLastOperation(500U);
     }
     __enable_irq();
 
     HAL_FLASH_Lock();
+
+    if (pr != HAL_OK) {
+        boot_log("program fail/wait: 0x%lX\r\n", (unsigned long)address);
+        return FPT_ERROR;
+    }
+    return FPT_OK;
 }
 
-void fpt_program_region(const uint8_t *buf, uint32_t dst_start, uint32_t length)
+fpt_status_t fpt_program_region(const uint8_t *buf, uint32_t dst_start, uint32_t length)
 {
-    if (buf == NULL || length == 0U) return;
+    if (buf == NULL || length == 0U) {
+        return FPT_ERROR;
+    }
     if (dst_start < BOOT_FLASH_REGION_START || (dst_start + length) > BOOT_FLASH_REGION_END) {
         boot_log("fpt_program_region: range out of bounds\r\n");
-        return;
+        return FPT_ERROR;
     }
-    if ((dst_start % 8U) != 0U) {   // 改为 8 字节对齐
+    if ((dst_start % 8U) != 0U) {
         boot_log("fpt_program_region: dst not aligned to 8\r\n");
-        return;
+        return FPT_ERROR;
     }
 
     HAL_FLASH_Unlock();
@@ -116,7 +129,7 @@ void fpt_program_region(const uint8_t *buf, uint32_t dst_start, uint32_t length)
 
     for (uint32_t i = 0U; i < length; i += 8U) {
         uint32_t addr = dst_start + i;
-        uint64_t w = 0U;   // 改为 64 位
+        uint64_t w = 0U;
         uint8_t copy_len = (uint8_t)((i + 8U > length) ? (length - i) : 8U);
         memcpy(&w, buf + i, copy_len);
 
@@ -125,21 +138,20 @@ void fpt_program_region(const uint8_t *buf, uint32_t dst_start, uint32_t length)
             __enable_irq();
             boot_log("program fail: 0x%lX\r\n", (unsigned long)addr);
             HAL_FLASH_Lock();
-            return;
+            return FPT_ERROR;
         }
         if (FLASH_WaitForLastOperation(500U) != HAL_OK) {
             __enable_irq();
             boot_log("program wait fail: 0x%lX\r\n", (unsigned long)addr);
             HAL_FLASH_Lock();
-            return;
+            return FPT_ERROR;
         }
         __enable_irq();
 
-        // 页日志判断修正
         {
             uint32_t page_base = addr & ~(BOOT_FLASH_PAGE_SIZE - 1U);
-            uint32_t page_done = ((addr + 8U) - page_base) == BOOT_FLASH_PAGE_SIZE; // 改为 +8U
-            uint32_t end_buf = (i + 8U) >= length;                                   // 改为 +8U
+            uint32_t page_done = ((addr + 8U) - page_base) == BOOT_FLASH_PAGE_SIZE;
+            uint32_t end_buf = (i + 8U) >= length;
             if (page_done != 0U || end_buf != 0U) {
                 uint32_t cur_page = (page_base - page0) / BOOT_FLASH_PAGE_SIZE + 1U;
                 boot_log("prog [%lu/%lu] 0x%08lX\r\n", (unsigned long)cur_page, (unsigned long)total_pages,
@@ -149,4 +161,5 @@ void fpt_program_region(const uint8_t *buf, uint32_t dst_start, uint32_t length)
     }
 
     HAL_FLASH_Lock();
+    return FPT_OK;
 }

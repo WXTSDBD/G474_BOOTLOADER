@@ -3,9 +3,9 @@
 <title>Static Call Graph - [G4_OTA_BOOTLOADER\G4_OTA_BOOTLOADER.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image G4_OTA_BOOTLOADER\G4_OTA_BOOTLOADER.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060528: Last Updated: Fri Apr 10 22:45:58 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060528: Last Updated: Sun Apr 12 19:21:25 2026
 <BR><P>
-<H3>Maximum Stack Usage =       2080 bytes + Unknown(Functions without stacksize, Cycles, Untraceable Function Pointers)</H3><H3>
+<H3>Maximum Stack Usage =       2064 bytes + Unknown(Functions without stacksize, Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
 __rt_entry_main &rArr; main &rArr; boot_state_run &rArr; service_handle_reset_boot_decision &rArr; service_goal4_try_rollback_from_spi_history &rArr; service_ext_ota_try_install_from_spi &rArr; ext_ota_crc32_hw_stream &rArr; ExtOtaStorage_Read &rArr; W25QXX_Read &rArr; SPI_ReadWriteByte &rArr; HAL_SPI_TransmitReceive &rArr; SPI_EndRxTxTransaction &rArr; SPI_WaitFifoStateUntilTimeout
 <P>
@@ -427,7 +427,7 @@ Global Symbols
 <P><STRONG><a name="[195]"></a>__rt_entry_postsh_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, __rtentry2.o(.ARM.Collect$$rtentry$$00000009))
 
 <P><STRONG><a name="[aa]"></a>__rt_entry_main</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, __rtentry2.o(.ARM.Collect$$rtentry$$0000000D))
-<BR><BR>[Stack]<UL><LI>Max Depth = 2080 + Unknown Stack Size
+<BR><BR>[Stack]<UL><LI>Max Depth = 2064 + Unknown Stack Size
 <LI>Call Chain = __rt_entry_main &rArr; main &rArr; boot_state_run &rArr; service_handle_reset_boot_decision &rArr; service_goal4_try_rollback_from_spi_history &rArr; service_ext_ota_try_install_from_spi &rArr; ext_ota_crc32_hw_stream &rArr; ExtOtaStorage_Read &rArr; W25QXX_Read &rArr; SPI_ReadWriteByte &rArr; HAL_SPI_TransmitReceive &rArr; SPI_EndRxTxTransaction &rArr; SPI_WaitFifoStateUntilTimeout
 </UL>
 <BR>[Calls]<UL><LI><a href="#[ab]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
@@ -2113,7 +2113,7 @@ Global Symbols
 <LI><a href="#[149]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;boot_meta_commit
 </UL>
 
-<P><STRONG><a name="[149]"></a>boot_meta_commit</STRONG> (Thumb, 146 bytes, Stack size 32 bytes, boot_meta.o(i.boot_meta_commit))
+<P><STRONG><a name="[149]"></a>boot_meta_commit</STRONG> (Thumb, 158 bytes, Stack size 32 bytes, boot_meta.o(i.boot_meta_commit))
 <BR><BR>[Stack]<UL><LI>Max Depth = 344 + Unknown Stack Size
 <LI>Call Chain = boot_meta_commit &rArr; fpt_erase_page &rArr; boot_log &rArr; vsnprintf &rArr; _printf_char_common &rArr; __printf
 </UL>
@@ -2170,7 +2170,7 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[151]"></a>boot_state_run</STRONG> (Thumb, 102 bytes, Stack size 0 bytes, boot_state.o(i.boot_state_run))
-<BR><BR>[Stack]<UL><LI>Max Depth = 2080 + Unknown Stack Size
+<BR><BR>[Stack]<UL><LI>Max Depth = 2064 + Unknown Stack Size
 <LI>Call Chain = boot_state_run &rArr; service_handle_reset_boot_decision &rArr; service_goal4_try_rollback_from_spi_history &rArr; service_ext_ota_try_install_from_spi &rArr; ext_ota_crc32_hw_stream &rArr; ExtOtaStorage_Read &rArr; W25QXX_Read &rArr; SPI_ReadWriteByte &rArr; HAL_SPI_TransmitReceive &rArr; SPI_EndRxTxTransaction &rArr; SPI_WaitFifoStateUntilTimeout
 </UL>
 <BR>[Calls]<UL><LI><a href="#[153]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;boot_telemetry_log_line
@@ -2231,7 +2231,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[155]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;service_receive_ota_auto
 </UL>
 
-<P><STRONG><a name="[14a]"></a>fpt_erase_page</STRONG> (Thumb, 68 bytes, Stack size 32 bytes, fpt.o(i.fpt_erase_page))
+<P><STRONG><a name="[14a]"></a>fpt_erase_page</STRONG> (Thumb, 82 bytes, Stack size 32 bytes, fpt.o(i.fpt_erase_page))
 <BR><BR>[Stack]<UL><LI>Max Depth = 312 + Unknown Stack Size
 <LI>Call Chain = fpt_erase_page &rArr; boot_log &rArr; vsnprintf &rArr; _printf_char_common &rArr; __printf
 </UL>
@@ -2243,7 +2243,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[149]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;boot_meta_commit
 </UL>
 
-<P><STRONG><a name="[165]"></a>fpt_erase_range</STRONG> (Thumb, 92 bytes, Stack size 32 bytes, fpt.o(i.fpt_erase_range))
+<P><STRONG><a name="[165]"></a>fpt_erase_range</STRONG> (Thumb, 106 bytes, Stack size 32 bytes, fpt.o(i.fpt_erase_range))
 <BR><BR>[Stack]<UL><LI>Max Depth = 312 + Unknown Stack Size
 <LI>Call Chain = fpt_erase_range &rArr; boot_log &rArr; vsnprintf &rArr; _printf_char_common &rArr; __printf
 </UL>
@@ -2255,7 +2255,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[16c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;service_ext_ota_try_install_from_spi
 </UL>
 
-<P><STRONG><a name="[166]"></a>fpt_program_region</STRONG> (Thumb, 238 bytes, Stack size 48 bytes, fpt.o(i.fpt_program_region))
+<P><STRONG><a name="[166]"></a>fpt_program_region</STRONG> (Thumb, 240 bytes, Stack size 48 bytes, fpt.o(i.fpt_program_region))
 <BR><BR>[Stack]<UL><LI>Max Depth = 328 + Unknown Stack Size
 <LI>Call Chain = fpt_program_region &rArr; boot_log &rArr; vsnprintf &rArr; _printf_char_common &rArr; __printf
 </UL>
@@ -2270,7 +2270,7 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[ab]"></a>main</STRONG> (Thumb, 42 bytes, Stack size 0 bytes, main.o(i.main))
-<BR><BR>[Stack]<UL><LI>Max Depth = 2080 + Unknown Stack Size
+<BR><BR>[Stack]<UL><LI>Max Depth = 2064 + Unknown Stack Size
 <LI>Call Chain = main &rArr; boot_state_run &rArr; service_handle_reset_boot_decision &rArr; service_goal4_try_rollback_from_spi_history &rArr; service_ext_ota_try_install_from_spi &rArr; ext_ota_crc32_hw_stream &rArr; ExtOtaStorage_Read &rArr; W25QXX_Read &rArr; SPI_ReadWriteByte &rArr; HAL_SPI_TransmitReceive &rArr; SPI_EndRxTxTransaction &rArr; SPI_WaitFifoStateUntilTimeout
 </UL>
 <BR>[Calls]<UL><LI><a href="#[151]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;boot_state_run
@@ -2290,8 +2290,8 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[151]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;boot_state_run
 </UL>
 
-<P><STRONG><a name="[154]"></a>service_handle_reset_boot_decision</STRONG> (Thumb, 466 bytes, Stack size 600 bytes, boot_service.o(i.service_handle_reset_boot_decision))
-<BR><BR>[Stack]<UL><LI>Max Depth = 2080 + Unknown Stack Size
+<P><STRONG><a name="[154]"></a>service_handle_reset_boot_decision</STRONG> (Thumb, 1434 bytes, Stack size 600 bytes, boot_service.o(i.service_handle_reset_boot_decision))
+<BR><BR>[Stack]<UL><LI>Max Depth = 2064 + Unknown Stack Size
 <LI>Call Chain = service_handle_reset_boot_decision &rArr; service_goal4_try_rollback_from_spi_history &rArr; service_ext_ota_try_install_from_spi &rArr; ext_ota_crc32_hw_stream &rArr; ExtOtaStorage_Read &rArr; W25QXX_Read &rArr; SPI_ReadWriteByte &rArr; HAL_SPI_TransmitReceive &rArr; SPI_EndRxTxTransaction &rArr; SPI_WaitFifoStateUntilTimeout
 </UL>
 <BR>[Calls]<UL><LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_NVIC_SystemReset
@@ -2310,7 +2310,7 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[152]"></a>service_log_boot_banner</STRONG> (Thumb, 160 bytes, Stack size 336 bytes, boot_service.o(i.service_log_boot_banner))
-<BR><BR>[Stack]<UL><LI>Max Depth = 1488 + Unknown Stack Size
+<BR><BR>[Stack]<UL><LI>Max Depth = 1456 + Unknown Stack Size
 <LI>Call Chain = service_log_boot_banner &rArr; service_ext_ota_integrity_scan_and_rebuild_meta &rArr; ext_ota_crc32_hw_stream &rArr; ExtOtaStorage_Read &rArr; W25QXX_Read &rArr; SPI_ReadWriteByte &rArr; HAL_SPI_TransmitReceive &rArr; SPI_EndRxTxTransaction &rArr; SPI_WaitFifoStateUntilTimeout
 </UL>
 <BR>[Calls]<UL><LI><a href="#[16b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;service_ext_ota_log_slot_inventory
@@ -2528,8 +2528,8 @@ Local Symbols
 <BR>[Called By]<UL><LI><a href="#[16c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;service_ext_ota_try_install_from_spi
 </UL>
 
-<P><STRONG><a name="[16a]"></a>service_ext_ota_integrity_scan_and_rebuild_meta</STRONG> (Thumb, 400 bytes, Stack size 384 bytes, boot_service.o(i.service_ext_ota_integrity_scan_and_rebuild_meta))
-<BR><BR>[Stack]<UL><LI>Max Depth = 1152 + Unknown Stack Size
+<P><STRONG><a name="[16a]"></a>service_ext_ota_integrity_scan_and_rebuild_meta</STRONG> (Thumb, 338 bytes, Stack size 352 bytes, boot_service.o(i.service_ext_ota_integrity_scan_and_rebuild_meta))
+<BR><BR>[Stack]<UL><LI>Max Depth = 1120 + Unknown Stack Size
 <LI>Call Chain = service_ext_ota_integrity_scan_and_rebuild_meta &rArr; ext_ota_crc32_hw_stream &rArr; ExtOtaStorage_Read &rArr; W25QXX_Read &rArr; SPI_ReadWriteByte &rArr; HAL_SPI_TransmitReceive &rArr; SPI_EndRxTxTransaction &rArr; SPI_WaitFifoStateUntilTimeout
 </UL>
 <BR>[Calls]<UL><LI><a href="#[e7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ExtOtaStorage_Read
@@ -2551,8 +2551,8 @@ Local Symbols
 <BR>[Called By]<UL><LI><a href="#[152]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;service_log_boot_banner
 </UL>
 
-<P><STRONG><a name="[16c]"></a>service_ext_ota_try_install_from_spi</STRONG> (Thumb, 412 bytes, Stack size 408 bytes, boot_service.o(i.service_ext_ota_try_install_from_spi))
-<BR><BR>[Stack]<UL><LI>Max Depth = 1176 + Unknown Stack Size
+<P><STRONG><a name="[16c]"></a>service_ext_ota_try_install_from_spi</STRONG> (Thumb, 436 bytes, Stack size 392 bytes, boot_service.o(i.service_ext_ota_try_install_from_spi))
+<BR><BR>[Stack]<UL><LI>Max Depth = 1160 + Unknown Stack Size
 <LI>Call Chain = service_ext_ota_try_install_from_spi &rArr; ext_ota_crc32_hw_stream &rArr; ExtOtaStorage_Read &rArr; W25QXX_Read &rArr; SPI_ReadWriteByte &rArr; HAL_SPI_TransmitReceive &rArr; SPI_EndRxTxTransaction &rArr; SPI_WaitFifoStateUntilTimeout
 </UL>
 <BR>[Calls]<UL><LI><a href="#[166]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;fpt_program_region
@@ -2573,7 +2573,7 @@ Local Symbols
 </UL>
 
 <P><STRONG><a name="[16e]"></a>service_goal4_try_rollback_from_spi_history</STRONG> (Thumb, 180 bytes, Stack size 304 bytes, boot_service.o(i.service_goal4_try_rollback_from_spi_history))
-<BR><BR>[Stack]<UL><LI>Max Depth = 1480 + Unknown Stack Size
+<BR><BR>[Stack]<UL><LI>Max Depth = 1464 + Unknown Stack Size
 <LI>Call Chain = service_goal4_try_rollback_from_spi_history &rArr; service_ext_ota_try_install_from_spi &rArr; ext_ota_crc32_hw_stream &rArr; ExtOtaStorage_Read &rArr; W25QXX_Read &rArr; SPI_ReadWriteByte &rArr; HAL_SPI_TransmitReceive &rArr; SPI_EndRxTxTransaction &rArr; SPI_WaitFifoStateUntilTimeout
 </UL>
 <BR>[Calls]<UL><LI><a href="#[16c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;service_ext_ota_try_install_from_spi
@@ -2620,7 +2620,7 @@ Local Symbols
 <BR>[Called By]<UL><LI><a href="#[15e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;paged_run_programming_session
 </UL>
 
-<P><STRONG><a name="[15e]"></a>paged_run_programming_session</STRONG> (Thumb, 1986 bytes, Stack size 912 bytes, paged_download.o(i.paged_run_programming_session))
+<P><STRONG><a name="[15e]"></a>paged_run_programming_session</STRONG> (Thumb, 2018 bytes, Stack size 912 bytes, paged_download.o(i.paged_run_programming_session))
 <BR><BR>[Stack]<UL><LI>Max Depth = 1688 + Unknown Stack Size
 <LI>Call Chain = paged_run_programming_session &rArr; paged_crc32_hw_stream_spi &rArr; ExtOtaStorage_Read &rArr; W25QXX_Read &rArr; SPI_ReadWriteByte &rArr; HAL_SPI_TransmitReceive &rArr; SPI_EndRxTxTransaction &rArr; SPI_WaitFifoStateUntilTimeout
 </UL>

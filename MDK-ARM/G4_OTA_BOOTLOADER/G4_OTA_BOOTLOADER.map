@@ -633,11 +633,11 @@ Section Cross References
     boot_log.o(i.boot_log) refers to stm32g4xx_hal_uart.o(i.HAL_UART_Transmit) for HAL_UART_Transmit
     boot_log.o(i.boot_log) refers to usart.o(.bss) for huart3
     boot_meta.o(i.boot_meta_commit) refers to fpt.o(i.fpt_erase_page) for fpt_erase_page
+    boot_meta.o(i.boot_meta_commit) refers to boot_log.o(i.boot_log) for boot_log
     boot_meta.o(i.boot_meta_commit) refers to stm32g4xx_hal_flash.o(i.HAL_FLASH_Unlock) for HAL_FLASH_Unlock
     boot_meta.o(i.boot_meta_commit) refers to rt_memcpy_v6.o(.text) for __aeabi_memcpy
     boot_meta.o(i.boot_meta_commit) refers to stm32g4xx_hal_flash.o(i.HAL_FLASH_Program) for HAL_FLASH_Program
     boot_meta.o(i.boot_meta_commit) refers to stm32g4xx_hal_flash.o(i.FLASH_WaitForLastOperation) for FLASH_WaitForLastOperation
-    boot_meta.o(i.boot_meta_commit) refers to boot_log.o(i.boot_log) for boot_log
     boot_meta.o(i.boot_meta_commit) refers to stm32g4xx_hal_flash.o(i.HAL_FLASH_Lock) for HAL_FLASH_Lock
     boot_meta.o(i.boot_meta_default) refers to rt_memclr.o(.text) for __aeabi_memclr
     boot_meta.o(i.boot_meta_dump) refers to boot_log.o(i.boot_log) for boot_log
@@ -774,12 +774,12 @@ Section Cross References
     download.o(i.download_uart_recv_payload) refers to usart.o(.bss) for huart3
     fpt.o(i.fpt_erase_page) refers to stm32g4xx_hal_flash.o(i.HAL_FLASH_Unlock) for HAL_FLASH_Unlock
     fpt.o(i.fpt_erase_page) refers to stm32g4xx_hal_flash_ex.o(i.HAL_FLASHEx_Erase) for HAL_FLASHEx_Erase
-    fpt.o(i.fpt_erase_page) refers to boot_log.o(i.boot_log) for boot_log
     fpt.o(i.fpt_erase_page) refers to stm32g4xx_hal_flash.o(i.HAL_FLASH_Lock) for HAL_FLASH_Lock
+    fpt.o(i.fpt_erase_page) refers to boot_log.o(i.boot_log) for boot_log
     fpt.o(i.fpt_erase_range) refers to stm32g4xx_hal_flash.o(i.HAL_FLASH_Unlock) for HAL_FLASH_Unlock
     fpt.o(i.fpt_erase_range) refers to stm32g4xx_hal_flash_ex.o(i.HAL_FLASHEx_Erase) for HAL_FLASHEx_Erase
-    fpt.o(i.fpt_erase_range) refers to boot_log.o(i.boot_log) for boot_log
     fpt.o(i.fpt_erase_range) refers to stm32g4xx_hal_flash.o(i.HAL_FLASH_Lock) for HAL_FLASH_Lock
+    fpt.o(i.fpt_erase_range) refers to boot_log.o(i.boot_log) for boot_log
     fpt.o(i.fpt_program_region) refers to boot_log.o(i.boot_log) for boot_log
     fpt.o(i.fpt_program_region) refers to stm32g4xx_hal_flash.o(i.HAL_FLASH_Unlock) for HAL_FLASH_Unlock
     fpt.o(i.fpt_program_region) refers to rt_memcpy_v6.o(.text) for __aeabi_memcpy
@@ -788,9 +788,9 @@ Section Cross References
     fpt.o(i.fpt_program_region) refers to stm32g4xx_hal_flash.o(i.HAL_FLASH_Lock) for HAL_FLASH_Lock
     fpt.o(i.fpt_program_word) refers to boot_log.o(i.boot_log) for boot_log
     fpt.o(i.fpt_program_word) refers to stm32g4xx_hal_flash.o(i.HAL_FLASH_Unlock) for HAL_FLASH_Unlock
+    fpt.o(i.fpt_program_word) refers to stm32g4xx_hal_flash.o(i.HAL_FLASH_Lock) for HAL_FLASH_Lock
     fpt.o(i.fpt_program_word) refers to stm32g4xx_hal_flash.o(i.HAL_FLASH_Program) for HAL_FLASH_Program
     fpt.o(i.fpt_program_word) refers to stm32g4xx_hal_flash.o(i.FLASH_WaitForLastOperation) for FLASH_WaitForLastOperation
-    fpt.o(i.fpt_program_word) refers to stm32g4xx_hal_flash.o(i.HAL_FLASH_Lock) for HAL_FLASH_Lock
     ota_image.o(i.ota_image_resolve) refers to boot_log.o(i.boot_log) for boot_log
     ota_image.o(i.ota_image_resolve) refers to ota_image.o(.conststring) for .conststring
     paged_download.o(i.download_paged_receive_after_magic_prefix) refers to stm32g4xx_hal_uart.o(i.HAL_UART_Receive) for HAL_UART_Receive
@@ -1855,7 +1855,7 @@ Removing Unused input sections from the image.
     Removing boot_service.o(.rev16_text), (4 bytes).
     Removing boot_service.o(.revsh_text), (4 bytes).
     Removing boot_service.o(.rrx_text), (6 bytes).
-    Removing boot_service.o(i.service_erase_and_program_app), (468 bytes).
+    Removing boot_service.o(i.service_erase_and_program_app), (580 bytes).
     Removing boot_service.o(i.service_jump_to_application), (92 bytes).
     Removing boot_service.o(i.service_receive_ota_image), (16 bytes).
     Removing boot_service.o(i.service_receive_ota_paged_step1), (36 bytes).
@@ -1877,7 +1877,7 @@ Removing Unused input sections from the image.
     Removing fpt.o(.rev16_text), (4 bytes).
     Removing fpt.o(.revsh_text), (4 bytes).
     Removing fpt.o(.rrx_text), (6 bytes).
-    Removing fpt.o(i.fpt_program_word), (248 bytes).
+    Removing fpt.o(i.fpt_program_word), (224 bytes).
     Removing ota_image.o(i.ota_image_resolve), (640 bytes).
     Removing ota_image.o(.conststring), (238 bytes).
     Removing paged_download.o(.rev16_text), (4 bytes).
@@ -1915,7 +1915,7 @@ Removing Unused input sections from the image.
     Removing board_led.o(i.BoardLed_Toggle), (12 bytes).
     Removing board_led.o(.constdata), (6 bytes).
 
-648 unused section(s) (total 50452 bytes) removed from the image.
+648 unused section(s) (total 50540 bytes) removed from the image.
 
 ==============================================================================
 
@@ -2417,104 +2417,104 @@ Image Symbol Table
     addr_range_ok                            0x08004f41   Thumb Code    26  ext_ota_storage.o(i.addr_range_ok)
     i.boot_log                               0x08004f5c   Section        0  boot_log.o(i.boot_log)
     i.boot_meta_commit                       0x08004f8c   Section        0  boot_meta.o(i.boot_meta_commit)
-    i.boot_meta_default                      0x0800508c   Section        0  boot_meta.o(i.boot_meta_default)
-    i.boot_meta_dump                         0x080050d4   Section        0  boot_meta.o(i.boot_meta_dump)
-    i.boot_meta_load                         0x080052a0   Section        0  boot_meta.o(i.boot_meta_load)
-    i.boot_state_get                         0x080053bc   Section        0  boot_state.o(i.boot_state_get)
-    i.boot_state_run                         0x080053c8   Section        0  boot_state.o(i.boot_state_run)
-    i.boot_state_set                         0x080054a0   Section        0  boot_state.o(i.boot_state_set)
-    i.boot_state_str                         0x080054ac   Section        0  boot_state.o(i.boot_state_str)
-    i.boot_telemetry_log_line                0x08005518   Section        0  boot_telemetry.o(i.boot_telemetry_log_line)
-    i.cpu_boot_is_app_vector_valid           0x08005578   Section        0  cpu_boot.o(i.cpu_boot_is_app_vector_valid)
-    i.cpu_boot_jump_to_app                   0x08005590   Section        0  cpu_boot.o(i.cpu_boot_jump_to_app)
-    i.crc32_hw_buf                           0x08005614   Section        0  boot_service.o(i.crc32_hw_buf)
-    crc32_hw_buf                             0x08005615   Thumb Code    78  boot_service.o(i.crc32_hw_buf)
-    i.download_paged_receive_after_magic_prefix 0x08005668   Section        0  paged_download.o(i.download_paged_receive_after_magic_prefix)
-    i.ext_ota_crc32_hw_stream                0x08005730   Section        0  boot_service.o(i.ext_ota_crc32_hw_stream)
-    ext_ota_crc32_hw_stream                  0x08005731   Thumb Code   120  boot_service.o(i.ext_ota_crc32_hw_stream)
-    i.ext_ota_slot_base                      0x080057b4   Section        0  ext_ota_storage.o(i.ext_ota_slot_base)
-    ext_ota_slot_base                        0x080057b5   Thumb Code    30  ext_ota_storage.o(i.ext_ota_slot_base)
-    i.ext_ota_spi_probe_layout               0x080057d4   Section        0  boot_service.o(i.ext_ota_spi_probe_layout)
-    ext_ota_spi_probe_layout                 0x080057d5   Thumb Code   158  boot_service.o(i.ext_ota_spi_probe_layout)
-    i.ext_persist_load                       0x080059b8   Section        0  boot_service.o(i.ext_persist_load)
-    ext_persist_load                         0x080059b9   Thumb Code    94  boot_service.o(i.ext_persist_load)
-    i.ext_persist_read_one                   0x08005a20   Section        0  boot_service.o(i.ext_persist_read_one)
-    ext_persist_read_one                     0x08005a21   Thumb Code    58  boot_service.o(i.ext_persist_read_one)
-    i.ext_persist_store                      0x08005a64   Section        0  boot_service.o(i.ext_persist_store)
-    ext_persist_store                        0x08005a65   Thumb Code   102  boot_service.o(i.ext_persist_store)
-    i.fpt_erase_page                         0x08005ad8   Section        0  fpt.o(i.fpt_erase_page)
-    i.fpt_erase_range                        0x08005b54   Section        0  fpt.o(i.fpt_erase_range)
-    i.fpt_program_region                     0x08005bf0   Section        0  fpt.o(i.fpt_program_region)
-    i.main                                   0x08005d94   Section        0  main.o(i.main)
-    i.paged_crc32_hw_stream_spi              0x08005dc4   Section        0  paged_download.o(i.paged_crc32_hw_stream_spi)
-    paged_crc32_hw_stream_spi                0x08005dc5   Thumb Code   136  paged_download.o(i.paged_crc32_hw_stream_spi)
-    i.paged_hdr_valid                        0x08005e54   Section        0  paged_download.o(i.paged_hdr_valid)
-    paged_hdr_valid                          0x08005e55   Thumb Code    38  paged_download.o(i.paged_hdr_valid)
-    i.paged_log_ext_verify                   0x08005e80   Section        0  paged_download.o(i.paged_log_ext_verify)
-    paged_log_ext_verify                     0x08005e81   Thumb Code   242  paged_download.o(i.paged_log_ext_verify)
-    i.paged_run_programming_session          0x08006030   Section        0  paged_download.o(i.paged_run_programming_session)
-    paged_run_programming_session            0x08006031   Thumb Code  1986  paged_download.o(i.paged_run_programming_session)
-    i.paged_tx_u8                            0x080069e4   Section        0  paged_download.o(i.paged_tx_u8)
-    paged_tx_u8                              0x080069e5   Thumb Code    18  paged_download.o(i.paged_tx_u8)
-    i.service_download_err_cstr              0x080069fc   Section        0  boot_service.o(i.service_download_err_cstr)
-    i.service_ext_ota_integrity_scan_and_rebuild_meta 0x08006af8   Section        0  boot_service.o(i.service_ext_ota_integrity_scan_and_rebuild_meta)
-    service_ext_ota_integrity_scan_and_rebuild_meta 0x08006af9   Thumb Code   400  boot_service.o(i.service_ext_ota_integrity_scan_and_rebuild_meta)
-    i.service_ext_ota_log_slot_inventory     0x08006d98   Section        0  boot_service.o(i.service_ext_ota_log_slot_inventory)
-    service_ext_ota_log_slot_inventory       0x08006d99   Thumb Code   196  boot_service.o(i.service_ext_ota_log_slot_inventory)
-    i.service_ext_ota_try_install_from_spi   0x08006f20   Section        0  boot_service.o(i.service_ext_ota_try_install_from_spi)
-    service_ext_ota_try_install_from_spi     0x08006f21   Thumb Code   412  boot_service.o(i.service_ext_ota_try_install_from_spi)
-    i.service_goal4_try_rollback_from_spi_history 0x080073c8   Section        0  boot_service.o(i.service_goal4_try_rollback_from_spi_history)
-    service_goal4_try_rollback_from_spi_history 0x080073c9   Thumb Code   180  boot_service.o(i.service_goal4_try_rollback_from_spi_history)
-    i.service_handle_reset_boot_decision     0x08007528   Section        0  boot_service.o(i.service_handle_reset_boot_decision)
-    i.service_log_boot_banner                0x08007a20   Section        0  boot_service.o(i.service_log_boot_banner)
-    i.service_ota_commit_after_install       0x08007be8   Section        0  boot_service.o(i.service_ota_commit_after_install)
-    service_ota_commit_after_install         0x08007be9   Thumb Code    54  boot_service.o(i.service_ota_commit_after_install)
-    i.service_receive_ota_auto               0x08007c24   Section        0  boot_service.o(i.service_receive_ota_auto)
-    i.service_system_reset_after_ota         0x08007cc0   Section        0  boot_service.o(i.service_system_reset_after_ota)
-    locale$$code                             0x08007cf4   Section       44  lc_numeric_c.o(locale$$code)
-    locale$$code                             0x08007d20   Section       44  lc_ctype_c.o(locale$$code)
-    x$fpl$fpinit                             0x08007d4c   Section       10  fpinit.o(x$fpl$fpinit)
-    $v0                                      0x08007d4c   Number         0  fpinit.o(x$fpl$fpinit)
-    x$fpl$printf1                            0x08007d56   Section        4  printf1.o(x$fpl$printf1)
-    $v0                                      0x08007d56   Number         0  printf1.o(x$fpl$printf1)
-    x$fpl$printf2                            0x08007d5a   Section        4  printf2.o(x$fpl$printf2)
-    $v0                                      0x08007d5a   Number         0  printf2.o(x$fpl$printf2)
-    .constdata                               0x08007d5e   Section       24  stm32g4xx_hal_uart.o(.constdata)
-    x$fpl$usenofp                            0x08007d5e   Section        0  usenofp.o(x$fpl$usenofp)
-    .constdata                               0x08007d76   Section       16  stm32g4xx_hal_uart_ex.o(.constdata)
-    numerator                                0x08007d76   Data           8  stm32g4xx_hal_uart_ex.o(.constdata)
-    denominator                              0x08007d7e   Data           8  stm32g4xx_hal_uart_ex.o(.constdata)
-    .constdata                               0x08007d86   Section       16  system_stm32g4xx.o(.constdata)
-    .constdata                               0x08007d96   Section        8  system_stm32g4xx.o(.constdata)
-    .constdata                               0x08007da0   Section       12  boot_service.o(.constdata)
-    .constdata                               0x08007dac   Section       40  _printf_hex_int_ll_ptr.o(.constdata)
-    uc_hextab                                0x08007dac   Data          20  _printf_hex_int_ll_ptr.o(.constdata)
-    lc_hextab                                0x08007dc0   Data          20  _printf_hex_int_ll_ptr.o(.constdata)
-    .constdata                               0x08007dd4   Section       17  __printf_flags_ss_wp.o(.constdata)
-    maptable                                 0x08007dd4   Data          17  __printf_flags_ss_wp.o(.constdata)
-    .constdata                               0x08007de8   Section        8  _printf_wctomb.o(.constdata)
-    initial_mbstate                          0x08007de8   Data           8  _printf_wctomb.o(.constdata)
-    .constdata                               0x08007df0   Section       38  _printf_fp_hex.o(.constdata)
-    lc_hextab                                0x08007df0   Data          19  _printf_fp_hex.o(.constdata)
-    uc_hextab                                0x08007e03   Data          19  _printf_fp_hex.o(.constdata)
-    .constdata                               0x08007e18   Section      148  bigflt0.o(.constdata)
-    tenpwrs_x                                0x08007e18   Data          60  bigflt0.o(.constdata)
-    tenpwrs_i                                0x08007e54   Data          64  bigflt0.o(.constdata)
-    .conststring                             0x08007eac   Section       77  boot_meta.o(.conststring)
-    .conststring                             0x08007efc   Section     1389  boot_service.o(.conststring)
-    .conststring                             0x0800846c   Section       94  boot_telemetry.o(.conststring)
-    .conststring                             0x080084cc   Section      732  paged_download.o(.conststring)
-    locale$$data                             0x080087c8   Section       28  lc_numeric_c.o(locale$$data)
-    __lcnum_c_name                           0x080087cc   Data           2  lc_numeric_c.o(locale$$data)
-    __lcnum_c_start                          0x080087d4   Data           0  lc_numeric_c.o(locale$$data)
-    __lcnum_c_point                          0x080087e0   Data           0  lc_numeric_c.o(locale$$data)
-    __lcnum_c_thousands                      0x080087e2   Data           0  lc_numeric_c.o(locale$$data)
-    __lcnum_c_grouping                       0x080087e3   Data           0  lc_numeric_c.o(locale$$data)
-    locale$$data                             0x080087e4   Section      272  lc_ctype_c.o(locale$$data)
-    __lcnum_c_end                            0x080087e4   Data           0  lc_numeric_c.o(locale$$data)
-    __lcctype_c_name                         0x080087e8   Data           2  lc_ctype_c.o(locale$$data)
-    __lcctype_c_start                        0x080087f0   Data           0  lc_ctype_c.o(locale$$data)
-    __lcctype_c_end                          0x080088f4   Data           0  lc_ctype_c.o(locale$$data)
+    i.boot_meta_default                      0x080050b8   Section        0  boot_meta.o(i.boot_meta_default)
+    i.boot_meta_dump                         0x08005100   Section        0  boot_meta.o(i.boot_meta_dump)
+    i.boot_meta_load                         0x080052cc   Section        0  boot_meta.o(i.boot_meta_load)
+    i.boot_state_get                         0x080053e8   Section        0  boot_state.o(i.boot_state_get)
+    i.boot_state_run                         0x080053f4   Section        0  boot_state.o(i.boot_state_run)
+    i.boot_state_set                         0x080054cc   Section        0  boot_state.o(i.boot_state_set)
+    i.boot_state_str                         0x080054d8   Section        0  boot_state.o(i.boot_state_str)
+    i.boot_telemetry_log_line                0x08005544   Section        0  boot_telemetry.o(i.boot_telemetry_log_line)
+    i.cpu_boot_is_app_vector_valid           0x080055a4   Section        0  cpu_boot.o(i.cpu_boot_is_app_vector_valid)
+    i.cpu_boot_jump_to_app                   0x080055bc   Section        0  cpu_boot.o(i.cpu_boot_jump_to_app)
+    i.crc32_hw_buf                           0x08005640   Section        0  boot_service.o(i.crc32_hw_buf)
+    crc32_hw_buf                             0x08005641   Thumb Code    78  boot_service.o(i.crc32_hw_buf)
+    i.download_paged_receive_after_magic_prefix 0x08005694   Section        0  paged_download.o(i.download_paged_receive_after_magic_prefix)
+    i.ext_ota_crc32_hw_stream                0x0800575c   Section        0  boot_service.o(i.ext_ota_crc32_hw_stream)
+    ext_ota_crc32_hw_stream                  0x0800575d   Thumb Code   120  boot_service.o(i.ext_ota_crc32_hw_stream)
+    i.ext_ota_slot_base                      0x080057e0   Section        0  ext_ota_storage.o(i.ext_ota_slot_base)
+    ext_ota_slot_base                        0x080057e1   Thumb Code    30  ext_ota_storage.o(i.ext_ota_slot_base)
+    i.ext_ota_spi_probe_layout               0x08005800   Section        0  boot_service.o(i.ext_ota_spi_probe_layout)
+    ext_ota_spi_probe_layout                 0x08005801   Thumb Code   158  boot_service.o(i.ext_ota_spi_probe_layout)
+    i.ext_persist_load                       0x080059e4   Section        0  boot_service.o(i.ext_persist_load)
+    ext_persist_load                         0x080059e5   Thumb Code    94  boot_service.o(i.ext_persist_load)
+    i.ext_persist_read_one                   0x08005a4c   Section        0  boot_service.o(i.ext_persist_read_one)
+    ext_persist_read_one                     0x08005a4d   Thumb Code    58  boot_service.o(i.ext_persist_read_one)
+    i.ext_persist_store                      0x08005a90   Section        0  boot_service.o(i.ext_persist_store)
+    ext_persist_store                        0x08005a91   Thumb Code   102  boot_service.o(i.ext_persist_store)
+    i.fpt_erase_page                         0x08005b04   Section        0  fpt.o(i.fpt_erase_page)
+    i.fpt_erase_range                        0x08005b98   Section        0  fpt.o(i.fpt_erase_range)
+    i.fpt_program_region                     0x08005c4c   Section        0  fpt.o(i.fpt_program_region)
+    i.main                                   0x08005df0   Section        0  main.o(i.main)
+    i.paged_crc32_hw_stream_spi              0x08005e20   Section        0  paged_download.o(i.paged_crc32_hw_stream_spi)
+    paged_crc32_hw_stream_spi                0x08005e21   Thumb Code   136  paged_download.o(i.paged_crc32_hw_stream_spi)
+    i.paged_hdr_valid                        0x08005eb0   Section        0  paged_download.o(i.paged_hdr_valid)
+    paged_hdr_valid                          0x08005eb1   Thumb Code    38  paged_download.o(i.paged_hdr_valid)
+    i.paged_log_ext_verify                   0x08005edc   Section        0  paged_download.o(i.paged_log_ext_verify)
+    paged_log_ext_verify                     0x08005edd   Thumb Code   242  paged_download.o(i.paged_log_ext_verify)
+    i.paged_run_programming_session          0x0800608c   Section        0  paged_download.o(i.paged_run_programming_session)
+    paged_run_programming_session            0x0800608d   Thumb Code  2018  paged_download.o(i.paged_run_programming_session)
+    i.paged_tx_u8                            0x08006a5c   Section        0  paged_download.o(i.paged_tx_u8)
+    paged_tx_u8                              0x08006a5d   Thumb Code    18  paged_download.o(i.paged_tx_u8)
+    i.service_download_err_cstr              0x08006a74   Section        0  boot_service.o(i.service_download_err_cstr)
+    i.service_ext_ota_integrity_scan_and_rebuild_meta 0x08006b70   Section        0  boot_service.o(i.service_ext_ota_integrity_scan_and_rebuild_meta)
+    service_ext_ota_integrity_scan_and_rebuild_meta 0x08006b71   Thumb Code   338  boot_service.o(i.service_ext_ota_integrity_scan_and_rebuild_meta)
+    i.service_ext_ota_log_slot_inventory     0x08006dfc   Section        0  boot_service.o(i.service_ext_ota_log_slot_inventory)
+    service_ext_ota_log_slot_inventory       0x08006dfd   Thumb Code   196  boot_service.o(i.service_ext_ota_log_slot_inventory)
+    i.service_ext_ota_try_install_from_spi   0x08006f84   Section        0  boot_service.o(i.service_ext_ota_try_install_from_spi)
+    service_ext_ota_try_install_from_spi     0x08006f85   Thumb Code   436  boot_service.o(i.service_ext_ota_try_install_from_spi)
+    i.service_goal4_try_rollback_from_spi_history 0x080074fc   Section        0  boot_service.o(i.service_goal4_try_rollback_from_spi_history)
+    service_goal4_try_rollback_from_spi_history 0x080074fd   Thumb Code   180  boot_service.o(i.service_goal4_try_rollback_from_spi_history)
+    i.service_handle_reset_boot_decision     0x0800765c   Section        0  boot_service.o(i.service_handle_reset_boot_decision)
+    i.service_log_boot_banner                0x08007c84   Section        0  boot_service.o(i.service_log_boot_banner)
+    i.service_ota_commit_after_install       0x08007e4c   Section        0  boot_service.o(i.service_ota_commit_after_install)
+    service_ota_commit_after_install         0x08007e4d   Thumb Code    54  boot_service.o(i.service_ota_commit_after_install)
+    i.service_receive_ota_auto               0x08007e88   Section        0  boot_service.o(i.service_receive_ota_auto)
+    i.service_system_reset_after_ota         0x08007f24   Section        0  boot_service.o(i.service_system_reset_after_ota)
+    locale$$code                             0x08007f58   Section       44  lc_numeric_c.o(locale$$code)
+    locale$$code                             0x08007f84   Section       44  lc_ctype_c.o(locale$$code)
+    x$fpl$fpinit                             0x08007fb0   Section       10  fpinit.o(x$fpl$fpinit)
+    $v0                                      0x08007fb0   Number         0  fpinit.o(x$fpl$fpinit)
+    x$fpl$printf1                            0x08007fba   Section        4  printf1.o(x$fpl$printf1)
+    $v0                                      0x08007fba   Number         0  printf1.o(x$fpl$printf1)
+    x$fpl$printf2                            0x08007fbe   Section        4  printf2.o(x$fpl$printf2)
+    $v0                                      0x08007fbe   Number         0  printf2.o(x$fpl$printf2)
+    .constdata                               0x08007fc2   Section       24  stm32g4xx_hal_uart.o(.constdata)
+    x$fpl$usenofp                            0x08007fc2   Section        0  usenofp.o(x$fpl$usenofp)
+    .constdata                               0x08007fda   Section       16  stm32g4xx_hal_uart_ex.o(.constdata)
+    numerator                                0x08007fda   Data           8  stm32g4xx_hal_uart_ex.o(.constdata)
+    denominator                              0x08007fe2   Data           8  stm32g4xx_hal_uart_ex.o(.constdata)
+    .constdata                               0x08007fea   Section       16  system_stm32g4xx.o(.constdata)
+    .constdata                               0x08007ffa   Section        8  system_stm32g4xx.o(.constdata)
+    .constdata                               0x08008004   Section       12  boot_service.o(.constdata)
+    .constdata                               0x08008010   Section       40  _printf_hex_int_ll_ptr.o(.constdata)
+    uc_hextab                                0x08008010   Data          20  _printf_hex_int_ll_ptr.o(.constdata)
+    lc_hextab                                0x08008024   Data          20  _printf_hex_int_ll_ptr.o(.constdata)
+    .constdata                               0x08008038   Section       17  __printf_flags_ss_wp.o(.constdata)
+    maptable                                 0x08008038   Data          17  __printf_flags_ss_wp.o(.constdata)
+    .constdata                               0x0800804c   Section        8  _printf_wctomb.o(.constdata)
+    initial_mbstate                          0x0800804c   Data           8  _printf_wctomb.o(.constdata)
+    .constdata                               0x08008054   Section       38  _printf_fp_hex.o(.constdata)
+    lc_hextab                                0x08008054   Data          19  _printf_fp_hex.o(.constdata)
+    uc_hextab                                0x08008067   Data          19  _printf_fp_hex.o(.constdata)
+    .constdata                               0x0800807c   Section      148  bigflt0.o(.constdata)
+    tenpwrs_x                                0x0800807c   Data          60  bigflt0.o(.constdata)
+    tenpwrs_i                                0x080080b8   Data          64  bigflt0.o(.constdata)
+    .conststring                             0x08008110   Section       77  boot_meta.o(.conststring)
+    .conststring                             0x08008160   Section     1389  boot_service.o(.conststring)
+    .conststring                             0x080086d0   Section       94  boot_telemetry.o(.conststring)
+    .conststring                             0x08008730   Section      732  paged_download.o(.conststring)
+    locale$$data                             0x08008a2c   Section       28  lc_numeric_c.o(locale$$data)
+    __lcnum_c_name                           0x08008a30   Data           2  lc_numeric_c.o(locale$$data)
+    __lcnum_c_start                          0x08008a38   Data           0  lc_numeric_c.o(locale$$data)
+    __lcnum_c_point                          0x08008a44   Data           0  lc_numeric_c.o(locale$$data)
+    __lcnum_c_thousands                      0x08008a46   Data           0  lc_numeric_c.o(locale$$data)
+    __lcnum_c_grouping                       0x08008a47   Data           0  lc_numeric_c.o(locale$$data)
+    locale$$data                             0x08008a48   Section      272  lc_ctype_c.o(locale$$data)
+    __lcnum_c_end                            0x08008a48   Data           0  lc_numeric_c.o(locale$$data)
+    __lcctype_c_name                         0x08008a4c   Data           2  lc_ctype_c.o(locale$$data)
+    __lcctype_c_start                        0x08008a54   Data           0  lc_ctype_c.o(locale$$data)
+    __lcctype_c_end                          0x08008b58   Data           0  lc_ctype_c.o(locale$$data)
     .data                                    0x20000000   Section       12  stm32g4xx_hal.o(.data)
     .data                                    0x2000000c   Section       32  stm32g4xx_hal_flash.o(.data)
     .data                                    0x2000002c   Section        4  system_stm32g4xx.o(.data)
@@ -2941,41 +2941,41 @@ Image Symbol Table
     __ARM_fpclassify                         0x08004ee3   Thumb Code    48  fpclassify.o(i.__ARM_fpclassify)
     _is_digit                                0x08004f33   Thumb Code    14  __printf_wp.o(i._is_digit)
     boot_log                                 0x08004f5d   Thumb Code    42  boot_log.o(i.boot_log)
-    boot_meta_commit                         0x08004f8d   Thumb Code   146  boot_meta.o(i.boot_meta_commit)
-    boot_meta_default                        0x0800508d   Thumb Code    68  boot_meta.o(i.boot_meta_default)
-    boot_meta_dump                           0x080050d5   Thumb Code   118  boot_meta.o(i.boot_meta_dump)
-    boot_meta_load                           0x080052a1   Thumb Code   158  boot_meta.o(i.boot_meta_load)
-    boot_state_get                           0x080053bd   Thumb Code     6  boot_state.o(i.boot_state_get)
-    boot_state_run                           0x080053c9   Thumb Code   102  boot_state.o(i.boot_state_run)
-    boot_state_set                           0x080054a1   Thumb Code     6  boot_state.o(i.boot_state_set)
-    boot_state_str                           0x080054ad   Thumb Code    48  boot_state.o(i.boot_state_str)
-    boot_telemetry_log_line                  0x08005519   Thumb Code    76  boot_telemetry.o(i.boot_telemetry_log_line)
-    cpu_boot_is_app_vector_valid             0x08005579   Thumb Code    20  cpu_boot.o(i.cpu_boot_is_app_vector_valid)
-    cpu_boot_jump_to_app                     0x08005591   Thumb Code    96  cpu_boot.o(i.cpu_boot_jump_to_app)
-    download_paged_receive_after_magic_prefix 0x08005669   Thumb Code    96  paged_download.o(i.download_paged_receive_after_magic_prefix)
-    fpt_erase_page                           0x08005ad9   Thumb Code    68  fpt.o(i.fpt_erase_page)
-    fpt_erase_range                          0x08005b55   Thumb Code    92  fpt.o(i.fpt_erase_range)
-    fpt_program_region                       0x08005bf1   Thumb Code   238  fpt.o(i.fpt_program_region)
-    main                                     0x08005d95   Thumb Code    42  main.o(i.main)
-    service_download_err_cstr                0x080069fd   Thumb Code    54  boot_service.o(i.service_download_err_cstr)
-    service_handle_reset_boot_decision       0x08007529   Thumb Code   466  boot_service.o(i.service_handle_reset_boot_decision)
-    service_log_boot_banner                  0x08007a21   Thumb Code   160  boot_service.o(i.service_log_boot_banner)
-    service_receive_ota_auto                 0x08007c25   Thumb Code   102  boot_service.o(i.service_receive_ota_auto)
-    service_system_reset_after_ota           0x08007cc1   Thumb Code    12  boot_service.o(i.service_system_reset_after_ota)
-    _get_lc_numeric                          0x08007cf5   Thumb Code    44  lc_numeric_c.o(locale$$code)
-    _get_lc_ctype                            0x08007d21   Thumb Code    44  lc_ctype_c.o(locale$$code)
-    _fp_init                                 0x08007d4d   Thumb Code    10  fpinit.o(x$fpl$fpinit)
-    __fplib_config_fpu_vfp                   0x08007d55   Thumb Code     0  fpinit.o(x$fpl$fpinit)
-    __fplib_config_pureend_doubles           0x08007d55   Thumb Code     0  fpinit.o(x$fpl$fpinit)
-    _printf_fp_dec                           0x08007d57   Thumb Code     4  printf1.o(x$fpl$printf1)
-    _printf_fp_hex                           0x08007d5b   Thumb Code     4  printf2.o(x$fpl$printf2)
-    UARTPrescTable                           0x08007d5e   Data          24  stm32g4xx_hal_uart.o(.constdata)
-    __I$use$fp                               0x08007d5e   Number         0  usenofp.o(x$fpl$usenofp)
-    AHBPrescTable                            0x08007d86   Data          16  system_stm32g4xx.o(.constdata)
-    APBPrescTable                            0x08007d96   Data           8  system_stm32g4xx.o(.constdata)
-    Region$$Table$$Base                      0x080087a8   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x080087c8   Number         0  anon$$obj.o(Region$$Table)
-    __ctype                                  0x080087f1   Data           0  lc_ctype_c.o(locale$$data)
+    boot_meta_commit                         0x08004f8d   Thumb Code   158  boot_meta.o(i.boot_meta_commit)
+    boot_meta_default                        0x080050b9   Thumb Code    68  boot_meta.o(i.boot_meta_default)
+    boot_meta_dump                           0x08005101   Thumb Code   118  boot_meta.o(i.boot_meta_dump)
+    boot_meta_load                           0x080052cd   Thumb Code   158  boot_meta.o(i.boot_meta_load)
+    boot_state_get                           0x080053e9   Thumb Code     6  boot_state.o(i.boot_state_get)
+    boot_state_run                           0x080053f5   Thumb Code   102  boot_state.o(i.boot_state_run)
+    boot_state_set                           0x080054cd   Thumb Code     6  boot_state.o(i.boot_state_set)
+    boot_state_str                           0x080054d9   Thumb Code    48  boot_state.o(i.boot_state_str)
+    boot_telemetry_log_line                  0x08005545   Thumb Code    76  boot_telemetry.o(i.boot_telemetry_log_line)
+    cpu_boot_is_app_vector_valid             0x080055a5   Thumb Code    20  cpu_boot.o(i.cpu_boot_is_app_vector_valid)
+    cpu_boot_jump_to_app                     0x080055bd   Thumb Code    96  cpu_boot.o(i.cpu_boot_jump_to_app)
+    download_paged_receive_after_magic_prefix 0x08005695   Thumb Code    96  paged_download.o(i.download_paged_receive_after_magic_prefix)
+    fpt_erase_page                           0x08005b05   Thumb Code    82  fpt.o(i.fpt_erase_page)
+    fpt_erase_range                          0x08005b99   Thumb Code   106  fpt.o(i.fpt_erase_range)
+    fpt_program_region                       0x08005c4d   Thumb Code   240  fpt.o(i.fpt_program_region)
+    main                                     0x08005df1   Thumb Code    42  main.o(i.main)
+    service_download_err_cstr                0x08006a75   Thumb Code    54  boot_service.o(i.service_download_err_cstr)
+    service_handle_reset_boot_decision       0x0800765d   Thumb Code  1434  boot_service.o(i.service_handle_reset_boot_decision)
+    service_log_boot_banner                  0x08007c85   Thumb Code   160  boot_service.o(i.service_log_boot_banner)
+    service_receive_ota_auto                 0x08007e89   Thumb Code   102  boot_service.o(i.service_receive_ota_auto)
+    service_system_reset_after_ota           0x08007f25   Thumb Code    12  boot_service.o(i.service_system_reset_after_ota)
+    _get_lc_numeric                          0x08007f59   Thumb Code    44  lc_numeric_c.o(locale$$code)
+    _get_lc_ctype                            0x08007f85   Thumb Code    44  lc_ctype_c.o(locale$$code)
+    _fp_init                                 0x08007fb1   Thumb Code    10  fpinit.o(x$fpl$fpinit)
+    __fplib_config_fpu_vfp                   0x08007fb9   Thumb Code     0  fpinit.o(x$fpl$fpinit)
+    __fplib_config_pureend_doubles           0x08007fb9   Thumb Code     0  fpinit.o(x$fpl$fpinit)
+    _printf_fp_dec                           0x08007fbb   Thumb Code     4  printf1.o(x$fpl$printf1)
+    _printf_fp_hex                           0x08007fbf   Thumb Code     4  printf2.o(x$fpl$printf2)
+    UARTPrescTable                           0x08007fc2   Data          24  stm32g4xx_hal_uart.o(.constdata)
+    __I$use$fp                               0x08007fc2   Number         0  usenofp.o(x$fpl$usenofp)
+    AHBPrescTable                            0x08007fea   Data          16  system_stm32g4xx.o(.constdata)
+    APBPrescTable                            0x08007ffa   Data           8  system_stm32g4xx.o(.constdata)
+    Region$$Table$$Base                      0x08008a0c   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x08008a2c   Number         0  anon$$obj.o(Region$$Table)
+    __ctype                                  0x08008a55   Data           0  lc_ctype_c.o(locale$$data)
     uwTickPrio                               0x20000000   Data           4  stm32g4xx_hal.o(.data)
     uwTickFreq                               0x20000004   Data           4  stm32g4xx_hal.o(.data)
     uwTick                                   0x20000008   Data           4  stm32g4xx_hal.o(.data)
@@ -2998,159 +2998,159 @@ Memory Map of the image
 
   Image Entry point : 0x080001d9
 
-  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00008930, Max: 0x00010000, ABSOLUTE)
+  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00008b94, Max: 0x00010000, ABSOLUTE)
 
-    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x000088f4, Max: 0x00010000, ABSOLUTE)
+    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x00008b58, Max: 0x00010000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
     0x08000000   0x08000000   0x000001d8   Data   RO            3    RESET               startup_stm32g474xx.o
-    0x080001d8   0x080001d8   0x00000008   Code   RO         5140  * !!!main             c_w.l(__main.o)
-    0x080001e0   0x080001e0   0x00000034   Code   RO         5425    !!!scatter          c_w.l(__scatter.o)
-    0x08000214   0x08000214   0x0000001a   Code   RO         5427    !!handler_copy      c_w.l(__scatter_copy.o)
+    0x080001d8   0x080001d8   0x00000008   Code   RO         5137  * !!!main             c_w.l(__main.o)
+    0x080001e0   0x080001e0   0x00000034   Code   RO         5422    !!!scatter          c_w.l(__scatter.o)
+    0x08000214   0x08000214   0x0000001a   Code   RO         5424    !!handler_copy      c_w.l(__scatter_copy.o)
     0x0800022e   0x0800022e   0x00000002   PAD
-    0x08000230   0x08000230   0x0000001c   Code   RO         5429    !!handler_zi        c_w.l(__scatter_zi.o)
-    0x0800024c   0x0800024c   0x00000000   Code   RO         5129    .ARM.Collect$$_printf_percent$$00000000  c_w.l(_printf_percent.o)
-    0x0800024c   0x0800024c   0x00000006   Code   RO         5174    .ARM.Collect$$_printf_percent$$00000001  c_w.l(_printf_n.o)
-    0x08000252   0x08000252   0x00000006   Code   RO         5175    .ARM.Collect$$_printf_percent$$00000002  c_w.l(_printf_p.o)
-    0x08000258   0x08000258   0x00000006   Code   RO         5179    .ARM.Collect$$_printf_percent$$00000003  c_w.l(_printf_f.o)
-    0x0800025e   0x0800025e   0x00000006   Code   RO         5180    .ARM.Collect$$_printf_percent$$00000004  c_w.l(_printf_e.o)
-    0x08000264   0x08000264   0x00000006   Code   RO         5181    .ARM.Collect$$_printf_percent$$00000005  c_w.l(_printf_g.o)
-    0x0800026a   0x0800026a   0x00000006   Code   RO         5182    .ARM.Collect$$_printf_percent$$00000006  c_w.l(_printf_a.o)
-    0x08000270   0x08000270   0x0000000a   Code   RO         5187    .ARM.Collect$$_printf_percent$$00000007  c_w.l(_printf_ll.o)
-    0x0800027a   0x0800027a   0x00000006   Code   RO         5177    .ARM.Collect$$_printf_percent$$00000008  c_w.l(_printf_i.o)
-    0x08000280   0x08000280   0x00000006   Code   RO         5178    .ARM.Collect$$_printf_percent$$00000009  c_w.l(_printf_d.o)
-    0x08000286   0x08000286   0x00000006   Code   RO         5128    .ARM.Collect$$_printf_percent$$0000000A  c_w.l(_printf_u.o)
-    0x0800028c   0x0800028c   0x00000006   Code   RO         5176    .ARM.Collect$$_printf_percent$$0000000B  c_w.l(_printf_o.o)
-    0x08000292   0x08000292   0x00000006   Code   RO         5127    .ARM.Collect$$_printf_percent$$0000000C  c_w.l(_printf_x.o)
-    0x08000298   0x08000298   0x00000006   Code   RO         5184    .ARM.Collect$$_printf_percent$$0000000D  c_w.l(_printf_lli.o)
-    0x0800029e   0x0800029e   0x00000006   Code   RO         5185    .ARM.Collect$$_printf_percent$$0000000E  c_w.l(_printf_lld.o)
-    0x080002a4   0x080002a4   0x00000006   Code   RO         5186    .ARM.Collect$$_printf_percent$$0000000F  c_w.l(_printf_llu.o)
-    0x080002aa   0x080002aa   0x00000006   Code   RO         5191    .ARM.Collect$$_printf_percent$$00000010  c_w.l(_printf_llo.o)
-    0x080002b0   0x080002b0   0x00000006   Code   RO         5192    .ARM.Collect$$_printf_percent$$00000011  c_w.l(_printf_llx.o)
-    0x080002b6   0x080002b6   0x0000000a   Code   RO         5188    .ARM.Collect$$_printf_percent$$00000012  c_w.l(_printf_l.o)
-    0x080002c0   0x080002c0   0x00000006   Code   RO         5172    .ARM.Collect$$_printf_percent$$00000013  c_w.l(_printf_c.o)
-    0x080002c6   0x080002c6   0x00000006   Code   RO         5173    .ARM.Collect$$_printf_percent$$00000014  c_w.l(_printf_s.o)
-    0x080002cc   0x080002cc   0x00000006   Code   RO         5189    .ARM.Collect$$_printf_percent$$00000015  c_w.l(_printf_lc.o)
-    0x080002d2   0x080002d2   0x00000006   Code   RO         5190    .ARM.Collect$$_printf_percent$$00000016  c_w.l(_printf_ls.o)
-    0x080002d8   0x080002d8   0x00000004   Code   RO         5183    .ARM.Collect$$_printf_percent$$00000017  c_w.l(_printf_percent_end.o)
-    0x080002dc   0x080002dc   0x00000002   Code   RO         5285    .ARM.Collect$$libinit$$00000000  c_w.l(libinit.o)
-    0x080002de   0x080002de   0x00000004   Code   RO         5307    .ARM.Collect$$libinit$$00000001  c_w.l(libinit2.o)
-    0x080002e2   0x080002e2   0x00000000   Code   RO         5310    .ARM.Collect$$libinit$$00000004  c_w.l(libinit2.o)
-    0x080002e2   0x080002e2   0x00000000   Code   RO         5313    .ARM.Collect$$libinit$$0000000A  c_w.l(libinit2.o)
-    0x080002e2   0x080002e2   0x00000000   Code   RO         5315    .ARM.Collect$$libinit$$0000000C  c_w.l(libinit2.o)
-    0x080002e2   0x080002e2   0x00000000   Code   RO         5317    .ARM.Collect$$libinit$$0000000E  c_w.l(libinit2.o)
-    0x080002e2   0x080002e2   0x00000006   Code   RO         5318    .ARM.Collect$$libinit$$0000000F  c_w.l(libinit2.o)
-    0x080002e8   0x080002e8   0x00000000   Code   RO         5320    .ARM.Collect$$libinit$$00000011  c_w.l(libinit2.o)
-    0x080002e8   0x080002e8   0x0000000c   Code   RO         5321    .ARM.Collect$$libinit$$00000012  c_w.l(libinit2.o)
-    0x080002f4   0x080002f4   0x00000000   Code   RO         5322    .ARM.Collect$$libinit$$00000013  c_w.l(libinit2.o)
-    0x080002f4   0x080002f4   0x00000000   Code   RO         5324    .ARM.Collect$$libinit$$00000015  c_w.l(libinit2.o)
-    0x080002f4   0x080002f4   0x0000000a   Code   RO         5325    .ARM.Collect$$libinit$$00000016  c_w.l(libinit2.o)
-    0x080002fe   0x080002fe   0x00000000   Code   RO         5326    .ARM.Collect$$libinit$$00000017  c_w.l(libinit2.o)
-    0x080002fe   0x080002fe   0x00000000   Code   RO         5328    .ARM.Collect$$libinit$$00000019  c_w.l(libinit2.o)
-    0x080002fe   0x080002fe   0x00000000   Code   RO         5330    .ARM.Collect$$libinit$$0000001B  c_w.l(libinit2.o)
-    0x080002fe   0x080002fe   0x00000000   Code   RO         5332    .ARM.Collect$$libinit$$0000001D  c_w.l(libinit2.o)
-    0x080002fe   0x080002fe   0x00000000   Code   RO         5334    .ARM.Collect$$libinit$$0000001F  c_w.l(libinit2.o)
-    0x080002fe   0x080002fe   0x00000000   Code   RO         5336    .ARM.Collect$$libinit$$00000021  c_w.l(libinit2.o)
-    0x080002fe   0x080002fe   0x00000000   Code   RO         5338    .ARM.Collect$$libinit$$00000023  c_w.l(libinit2.o)
-    0x080002fe   0x080002fe   0x00000000   Code   RO         5340    .ARM.Collect$$libinit$$00000025  c_w.l(libinit2.o)
-    0x080002fe   0x080002fe   0x00000000   Code   RO         5344    .ARM.Collect$$libinit$$0000002C  c_w.l(libinit2.o)
-    0x080002fe   0x080002fe   0x00000000   Code   RO         5346    .ARM.Collect$$libinit$$0000002E  c_w.l(libinit2.o)
-    0x080002fe   0x080002fe   0x00000000   Code   RO         5348    .ARM.Collect$$libinit$$00000030  c_w.l(libinit2.o)
-    0x080002fe   0x080002fe   0x00000000   Code   RO         5350    .ARM.Collect$$libinit$$00000032  c_w.l(libinit2.o)
-    0x080002fe   0x080002fe   0x00000002   Code   RO         5351    .ARM.Collect$$libinit$$00000033  c_w.l(libinit2.o)
-    0x08000300   0x08000300   0x00000002   Code   RO         5382    .ARM.Collect$$libshutdown$$00000000  c_w.l(libshutdown.o)
-    0x08000302   0x08000302   0x00000000   Code   RO         5408    .ARM.Collect$$libshutdown$$00000002  c_w.l(libshutdown2.o)
-    0x08000302   0x08000302   0x00000000   Code   RO         5410    .ARM.Collect$$libshutdown$$00000004  c_w.l(libshutdown2.o)
-    0x08000302   0x08000302   0x00000000   Code   RO         5413    .ARM.Collect$$libshutdown$$00000007  c_w.l(libshutdown2.o)
-    0x08000302   0x08000302   0x00000000   Code   RO         5416    .ARM.Collect$$libshutdown$$0000000A  c_w.l(libshutdown2.o)
-    0x08000302   0x08000302   0x00000000   Code   RO         5418    .ARM.Collect$$libshutdown$$0000000C  c_w.l(libshutdown2.o)
-    0x08000302   0x08000302   0x00000000   Code   RO         5421    .ARM.Collect$$libshutdown$$0000000F  c_w.l(libshutdown2.o)
-    0x08000302   0x08000302   0x00000002   Code   RO         5422    .ARM.Collect$$libshutdown$$00000010  c_w.l(libshutdown2.o)
-    0x08000304   0x08000304   0x00000000   Code   RO         5142    .ARM.Collect$$rtentry$$00000000  c_w.l(__rtentry.o)
-    0x08000304   0x08000304   0x00000000   Code   RO         5204    .ARM.Collect$$rtentry$$00000002  c_w.l(__rtentry2.o)
-    0x08000304   0x08000304   0x00000006   Code   RO         5216    .ARM.Collect$$rtentry$$00000004  c_w.l(__rtentry4.o)
-    0x0800030a   0x0800030a   0x00000000   Code   RO         5206    .ARM.Collect$$rtentry$$00000009  c_w.l(__rtentry2.o)
-    0x0800030a   0x0800030a   0x00000004   Code   RO         5207    .ARM.Collect$$rtentry$$0000000A  c_w.l(__rtentry2.o)
-    0x0800030e   0x0800030e   0x00000000   Code   RO         5209    .ARM.Collect$$rtentry$$0000000C  c_w.l(__rtentry2.o)
-    0x0800030e   0x0800030e   0x00000008   Code   RO         5210    .ARM.Collect$$rtentry$$0000000D  c_w.l(__rtentry2.o)
-    0x08000316   0x08000316   0x00000002   Code   RO         5294    .ARM.Collect$$rtexit$$00000000  c_w.l(rtexit.o)
-    0x08000318   0x08000318   0x00000000   Code   RO         5355    .ARM.Collect$$rtexit$$00000002  c_w.l(rtexit2.o)
-    0x08000318   0x08000318   0x00000004   Code   RO         5356    .ARM.Collect$$rtexit$$00000003  c_w.l(rtexit2.o)
-    0x0800031c   0x0800031c   0x00000006   Code   RO         5357    .ARM.Collect$$rtexit$$00000004  c_w.l(rtexit2.o)
+    0x08000230   0x08000230   0x0000001c   Code   RO         5426    !!handler_zi        c_w.l(__scatter_zi.o)
+    0x0800024c   0x0800024c   0x00000000   Code   RO         5126    .ARM.Collect$$_printf_percent$$00000000  c_w.l(_printf_percent.o)
+    0x0800024c   0x0800024c   0x00000006   Code   RO         5171    .ARM.Collect$$_printf_percent$$00000001  c_w.l(_printf_n.o)
+    0x08000252   0x08000252   0x00000006   Code   RO         5172    .ARM.Collect$$_printf_percent$$00000002  c_w.l(_printf_p.o)
+    0x08000258   0x08000258   0x00000006   Code   RO         5176    .ARM.Collect$$_printf_percent$$00000003  c_w.l(_printf_f.o)
+    0x0800025e   0x0800025e   0x00000006   Code   RO         5177    .ARM.Collect$$_printf_percent$$00000004  c_w.l(_printf_e.o)
+    0x08000264   0x08000264   0x00000006   Code   RO         5178    .ARM.Collect$$_printf_percent$$00000005  c_w.l(_printf_g.o)
+    0x0800026a   0x0800026a   0x00000006   Code   RO         5179    .ARM.Collect$$_printf_percent$$00000006  c_w.l(_printf_a.o)
+    0x08000270   0x08000270   0x0000000a   Code   RO         5184    .ARM.Collect$$_printf_percent$$00000007  c_w.l(_printf_ll.o)
+    0x0800027a   0x0800027a   0x00000006   Code   RO         5174    .ARM.Collect$$_printf_percent$$00000008  c_w.l(_printf_i.o)
+    0x08000280   0x08000280   0x00000006   Code   RO         5175    .ARM.Collect$$_printf_percent$$00000009  c_w.l(_printf_d.o)
+    0x08000286   0x08000286   0x00000006   Code   RO         5125    .ARM.Collect$$_printf_percent$$0000000A  c_w.l(_printf_u.o)
+    0x0800028c   0x0800028c   0x00000006   Code   RO         5173    .ARM.Collect$$_printf_percent$$0000000B  c_w.l(_printf_o.o)
+    0x08000292   0x08000292   0x00000006   Code   RO         5124    .ARM.Collect$$_printf_percent$$0000000C  c_w.l(_printf_x.o)
+    0x08000298   0x08000298   0x00000006   Code   RO         5181    .ARM.Collect$$_printf_percent$$0000000D  c_w.l(_printf_lli.o)
+    0x0800029e   0x0800029e   0x00000006   Code   RO         5182    .ARM.Collect$$_printf_percent$$0000000E  c_w.l(_printf_lld.o)
+    0x080002a4   0x080002a4   0x00000006   Code   RO         5183    .ARM.Collect$$_printf_percent$$0000000F  c_w.l(_printf_llu.o)
+    0x080002aa   0x080002aa   0x00000006   Code   RO         5188    .ARM.Collect$$_printf_percent$$00000010  c_w.l(_printf_llo.o)
+    0x080002b0   0x080002b0   0x00000006   Code   RO         5189    .ARM.Collect$$_printf_percent$$00000011  c_w.l(_printf_llx.o)
+    0x080002b6   0x080002b6   0x0000000a   Code   RO         5185    .ARM.Collect$$_printf_percent$$00000012  c_w.l(_printf_l.o)
+    0x080002c0   0x080002c0   0x00000006   Code   RO         5169    .ARM.Collect$$_printf_percent$$00000013  c_w.l(_printf_c.o)
+    0x080002c6   0x080002c6   0x00000006   Code   RO         5170    .ARM.Collect$$_printf_percent$$00000014  c_w.l(_printf_s.o)
+    0x080002cc   0x080002cc   0x00000006   Code   RO         5186    .ARM.Collect$$_printf_percent$$00000015  c_w.l(_printf_lc.o)
+    0x080002d2   0x080002d2   0x00000006   Code   RO         5187    .ARM.Collect$$_printf_percent$$00000016  c_w.l(_printf_ls.o)
+    0x080002d8   0x080002d8   0x00000004   Code   RO         5180    .ARM.Collect$$_printf_percent$$00000017  c_w.l(_printf_percent_end.o)
+    0x080002dc   0x080002dc   0x00000002   Code   RO         5282    .ARM.Collect$$libinit$$00000000  c_w.l(libinit.o)
+    0x080002de   0x080002de   0x00000004   Code   RO         5304    .ARM.Collect$$libinit$$00000001  c_w.l(libinit2.o)
+    0x080002e2   0x080002e2   0x00000000   Code   RO         5307    .ARM.Collect$$libinit$$00000004  c_w.l(libinit2.o)
+    0x080002e2   0x080002e2   0x00000000   Code   RO         5310    .ARM.Collect$$libinit$$0000000A  c_w.l(libinit2.o)
+    0x080002e2   0x080002e2   0x00000000   Code   RO         5312    .ARM.Collect$$libinit$$0000000C  c_w.l(libinit2.o)
+    0x080002e2   0x080002e2   0x00000000   Code   RO         5314    .ARM.Collect$$libinit$$0000000E  c_w.l(libinit2.o)
+    0x080002e2   0x080002e2   0x00000006   Code   RO         5315    .ARM.Collect$$libinit$$0000000F  c_w.l(libinit2.o)
+    0x080002e8   0x080002e8   0x00000000   Code   RO         5317    .ARM.Collect$$libinit$$00000011  c_w.l(libinit2.o)
+    0x080002e8   0x080002e8   0x0000000c   Code   RO         5318    .ARM.Collect$$libinit$$00000012  c_w.l(libinit2.o)
+    0x080002f4   0x080002f4   0x00000000   Code   RO         5319    .ARM.Collect$$libinit$$00000013  c_w.l(libinit2.o)
+    0x080002f4   0x080002f4   0x00000000   Code   RO         5321    .ARM.Collect$$libinit$$00000015  c_w.l(libinit2.o)
+    0x080002f4   0x080002f4   0x0000000a   Code   RO         5322    .ARM.Collect$$libinit$$00000016  c_w.l(libinit2.o)
+    0x080002fe   0x080002fe   0x00000000   Code   RO         5323    .ARM.Collect$$libinit$$00000017  c_w.l(libinit2.o)
+    0x080002fe   0x080002fe   0x00000000   Code   RO         5325    .ARM.Collect$$libinit$$00000019  c_w.l(libinit2.o)
+    0x080002fe   0x080002fe   0x00000000   Code   RO         5327    .ARM.Collect$$libinit$$0000001B  c_w.l(libinit2.o)
+    0x080002fe   0x080002fe   0x00000000   Code   RO         5329    .ARM.Collect$$libinit$$0000001D  c_w.l(libinit2.o)
+    0x080002fe   0x080002fe   0x00000000   Code   RO         5331    .ARM.Collect$$libinit$$0000001F  c_w.l(libinit2.o)
+    0x080002fe   0x080002fe   0x00000000   Code   RO         5333    .ARM.Collect$$libinit$$00000021  c_w.l(libinit2.o)
+    0x080002fe   0x080002fe   0x00000000   Code   RO         5335    .ARM.Collect$$libinit$$00000023  c_w.l(libinit2.o)
+    0x080002fe   0x080002fe   0x00000000   Code   RO         5337    .ARM.Collect$$libinit$$00000025  c_w.l(libinit2.o)
+    0x080002fe   0x080002fe   0x00000000   Code   RO         5341    .ARM.Collect$$libinit$$0000002C  c_w.l(libinit2.o)
+    0x080002fe   0x080002fe   0x00000000   Code   RO         5343    .ARM.Collect$$libinit$$0000002E  c_w.l(libinit2.o)
+    0x080002fe   0x080002fe   0x00000000   Code   RO         5345    .ARM.Collect$$libinit$$00000030  c_w.l(libinit2.o)
+    0x080002fe   0x080002fe   0x00000000   Code   RO         5347    .ARM.Collect$$libinit$$00000032  c_w.l(libinit2.o)
+    0x080002fe   0x080002fe   0x00000002   Code   RO         5348    .ARM.Collect$$libinit$$00000033  c_w.l(libinit2.o)
+    0x08000300   0x08000300   0x00000002   Code   RO         5379    .ARM.Collect$$libshutdown$$00000000  c_w.l(libshutdown.o)
+    0x08000302   0x08000302   0x00000000   Code   RO         5405    .ARM.Collect$$libshutdown$$00000002  c_w.l(libshutdown2.o)
+    0x08000302   0x08000302   0x00000000   Code   RO         5407    .ARM.Collect$$libshutdown$$00000004  c_w.l(libshutdown2.o)
+    0x08000302   0x08000302   0x00000000   Code   RO         5410    .ARM.Collect$$libshutdown$$00000007  c_w.l(libshutdown2.o)
+    0x08000302   0x08000302   0x00000000   Code   RO         5413    .ARM.Collect$$libshutdown$$0000000A  c_w.l(libshutdown2.o)
+    0x08000302   0x08000302   0x00000000   Code   RO         5415    .ARM.Collect$$libshutdown$$0000000C  c_w.l(libshutdown2.o)
+    0x08000302   0x08000302   0x00000000   Code   RO         5418    .ARM.Collect$$libshutdown$$0000000F  c_w.l(libshutdown2.o)
+    0x08000302   0x08000302   0x00000002   Code   RO         5419    .ARM.Collect$$libshutdown$$00000010  c_w.l(libshutdown2.o)
+    0x08000304   0x08000304   0x00000000   Code   RO         5139    .ARM.Collect$$rtentry$$00000000  c_w.l(__rtentry.o)
+    0x08000304   0x08000304   0x00000000   Code   RO         5201    .ARM.Collect$$rtentry$$00000002  c_w.l(__rtentry2.o)
+    0x08000304   0x08000304   0x00000006   Code   RO         5213    .ARM.Collect$$rtentry$$00000004  c_w.l(__rtentry4.o)
+    0x0800030a   0x0800030a   0x00000000   Code   RO         5203    .ARM.Collect$$rtentry$$00000009  c_w.l(__rtentry2.o)
+    0x0800030a   0x0800030a   0x00000004   Code   RO         5204    .ARM.Collect$$rtentry$$0000000A  c_w.l(__rtentry2.o)
+    0x0800030e   0x0800030e   0x00000000   Code   RO         5206    .ARM.Collect$$rtentry$$0000000C  c_w.l(__rtentry2.o)
+    0x0800030e   0x0800030e   0x00000008   Code   RO         5207    .ARM.Collect$$rtentry$$0000000D  c_w.l(__rtentry2.o)
+    0x08000316   0x08000316   0x00000002   Code   RO         5291    .ARM.Collect$$rtexit$$00000000  c_w.l(rtexit.o)
+    0x08000318   0x08000318   0x00000000   Code   RO         5352    .ARM.Collect$$rtexit$$00000002  c_w.l(rtexit2.o)
+    0x08000318   0x08000318   0x00000004   Code   RO         5353    .ARM.Collect$$rtexit$$00000003  c_w.l(rtexit2.o)
+    0x0800031c   0x0800031c   0x00000006   Code   RO         5354    .ARM.Collect$$rtexit$$00000004  c_w.l(rtexit2.o)
     0x08000322   0x08000322   0x00000002   PAD
     0x08000324   0x08000324   0x00000040   Code   RO            4    .text               startup_stm32g474xx.o
-    0x08000364   0x08000364   0x000000ee   Code   RO         5072    .text               c_w.l(lludivv7m.o)
+    0x08000364   0x08000364   0x000000ee   Code   RO         5069    .text               c_w.l(lludivv7m.o)
     0x08000452   0x08000452   0x00000002   PAD
-    0x08000454   0x08000454   0x00000034   Code   RO         5074    .text               c_w.l(vsnprintf.o)
-    0x08000488   0x08000488   0x00000038   Code   RO         5076    .text               c_w.l(__2snprintf.o)
-    0x080004c0   0x080004c0   0x0000004e   Code   RO         5082    .text               c_w.l(_printf_pad.o)
+    0x08000454   0x08000454   0x00000034   Code   RO         5071    .text               c_w.l(vsnprintf.o)
+    0x08000488   0x08000488   0x00000038   Code   RO         5073    .text               c_w.l(__2snprintf.o)
+    0x080004c0   0x080004c0   0x0000004e   Code   RO         5079    .text               c_w.l(_printf_pad.o)
     0x0800050e   0x0800050e   0x00000002   PAD
-    0x08000510   0x08000510   0x00000078   Code   RO         5084    .text               c_w.l(_printf_dec.o)
-    0x08000588   0x08000588   0x00000094   Code   RO         5104    .text               c_w.l(_printf_hex_int_ll_ptr.o)
-    0x0800061c   0x0800061c   0x00000188   Code   RO         5124    .text               c_w.l(__printf_flags_ss_wp.o)
-    0x080007a4   0x080007a4   0x0000008a   Code   RO         5132    .text               c_w.l(rt_memcpy_v6.o)
-    0x0800082e   0x0800082e   0x00000044   Code   RO         5134    .text               c_w.l(rt_memclr.o)
-    0x08000872   0x08000872   0x0000004e   Code   RO         5136    .text               c_w.l(rt_memclr_w.o)
-    0x080008c0   0x080008c0   0x00000006   Code   RO         5138    .text               c_w.l(heapauxi.o)
-    0x080008c6   0x080008c6   0x00000024   Code   RO         5147    .text               c_w.l(_printf_truncate.o)
-    0x080008ea   0x080008ea   0x00000052   Code   RO         5149    .text               c_w.l(_printf_str.o)
-    0x0800093c   0x0800093c   0x000000b2   Code   RO         5151    .text               c_w.l(_printf_intcommon.o)
-    0x080009ee   0x080009ee   0x00000028   Code   RO         5153    .text               c_w.l(_printf_charcount.o)
+    0x08000510   0x08000510   0x00000078   Code   RO         5081    .text               c_w.l(_printf_dec.o)
+    0x08000588   0x08000588   0x00000094   Code   RO         5101    .text               c_w.l(_printf_hex_int_ll_ptr.o)
+    0x0800061c   0x0800061c   0x00000188   Code   RO         5121    .text               c_w.l(__printf_flags_ss_wp.o)
+    0x080007a4   0x080007a4   0x0000008a   Code   RO         5129    .text               c_w.l(rt_memcpy_v6.o)
+    0x0800082e   0x0800082e   0x00000044   Code   RO         5131    .text               c_w.l(rt_memclr.o)
+    0x08000872   0x08000872   0x0000004e   Code   RO         5133    .text               c_w.l(rt_memclr_w.o)
+    0x080008c0   0x080008c0   0x00000006   Code   RO         5135    .text               c_w.l(heapauxi.o)
+    0x080008c6   0x080008c6   0x00000024   Code   RO         5144    .text               c_w.l(_printf_truncate.o)
+    0x080008ea   0x080008ea   0x00000052   Code   RO         5146    .text               c_w.l(_printf_str.o)
+    0x0800093c   0x0800093c   0x000000b2   Code   RO         5148    .text               c_w.l(_printf_intcommon.o)
+    0x080009ee   0x080009ee   0x00000028   Code   RO         5150    .text               c_w.l(_printf_charcount.o)
     0x08000a16   0x08000a16   0x00000002   PAD
-    0x08000a18   0x08000a18   0x00000030   Code   RO         5155    .text               c_w.l(_printf_char_common.o)
-    0x08000a48   0x08000a48   0x0000000a   Code   RO         5157    .text               c_w.l(_sputc.o)
-    0x08000a52   0x08000a52   0x00000010   Code   RO         5159    .text               c_w.l(_snputc.o)
+    0x08000a18   0x08000a18   0x00000030   Code   RO         5152    .text               c_w.l(_printf_char_common.o)
+    0x08000a48   0x08000a48   0x0000000a   Code   RO         5154    .text               c_w.l(_sputc.o)
+    0x08000a52   0x08000a52   0x00000010   Code   RO         5156    .text               c_w.l(_snputc.o)
     0x08000a62   0x08000a62   0x00000002   PAD
-    0x08000a64   0x08000a64   0x000000bc   Code   RO         5161    .text               c_w.l(_printf_wctomb.o)
-    0x08000b20   0x08000b20   0x0000007c   Code   RO         5164    .text               c_w.l(_printf_longlong_dec.o)
-    0x08000b9c   0x08000b9c   0x00000070   Code   RO         5170    .text               c_w.l(_printf_oct_int_ll.o)
-    0x08000c0c   0x08000c0c   0x00000064   Code   RO         5193    .text               c_w.l(rt_memcpy_w.o)
-    0x08000c70   0x08000c70   0x0000008a   Code   RO         5220    .text               c_w.l(lludiv10.o)
-    0x08000cfa   0x08000cfa   0x0000041e   Code   RO         5222    .text               c_w.l(_printf_fp_dec.o)
-    0x08001118   0x08001118   0x000002fc   Code   RO         5224    .text               c_w.l(_printf_fp_hex.o)
-    0x08001414   0x08001414   0x0000002c   Code   RO         5229    .text               c_w.l(_printf_char.o)
-    0x08001440   0x08001440   0x0000002c   Code   RO         5231    .text               c_w.l(_printf_wchar.o)
-    0x0800146c   0x0800146c   0x00000040   Code   RO         5233    .text               c_w.l(_wcrtomb.o)
-    0x080014ac   0x080014ac   0x0000004a   Code   RO         5235    .text               c_w.l(sys_stackheap_outer.o)
+    0x08000a64   0x08000a64   0x000000bc   Code   RO         5158    .text               c_w.l(_printf_wctomb.o)
+    0x08000b20   0x08000b20   0x0000007c   Code   RO         5161    .text               c_w.l(_printf_longlong_dec.o)
+    0x08000b9c   0x08000b9c   0x00000070   Code   RO         5167    .text               c_w.l(_printf_oct_int_ll.o)
+    0x08000c0c   0x08000c0c   0x00000064   Code   RO         5190    .text               c_w.l(rt_memcpy_w.o)
+    0x08000c70   0x08000c70   0x0000008a   Code   RO         5217    .text               c_w.l(lludiv10.o)
+    0x08000cfa   0x08000cfa   0x0000041e   Code   RO         5219    .text               c_w.l(_printf_fp_dec.o)
+    0x08001118   0x08001118   0x000002fc   Code   RO         5221    .text               c_w.l(_printf_fp_hex.o)
+    0x08001414   0x08001414   0x0000002c   Code   RO         5226    .text               c_w.l(_printf_char.o)
+    0x08001440   0x08001440   0x0000002c   Code   RO         5228    .text               c_w.l(_printf_wchar.o)
+    0x0800146c   0x0800146c   0x00000040   Code   RO         5230    .text               c_w.l(_wcrtomb.o)
+    0x080014ac   0x080014ac   0x0000004a   Code   RO         5232    .text               c_w.l(sys_stackheap_outer.o)
     0x080014f6   0x080014f6   0x00000002   PAD
-    0x080014f8   0x080014f8   0x00000010   Code   RO         5237    .text               c_w.l(rt_ctype_table.o)
-    0x08001508   0x08001508   0x00000008   Code   RO         5242    .text               c_w.l(rt_locale_intlibspace.o)
-    0x08001510   0x08001510   0x00000080   Code   RO         5244    .text               c_w.l(_printf_fp_infnan.o)
-    0x08001590   0x08001590   0x000000e4   Code   RO         5246    .text               c_w.l(bigflt0.o)
-    0x08001674   0x08001674   0x00000012   Code   RO         5274    .text               c_w.l(exit.o)
+    0x080014f8   0x080014f8   0x00000010   Code   RO         5234    .text               c_w.l(rt_ctype_table.o)
+    0x08001508   0x08001508   0x00000008   Code   RO         5239    .text               c_w.l(rt_locale_intlibspace.o)
+    0x08001510   0x08001510   0x00000080   Code   RO         5241    .text               c_w.l(_printf_fp_infnan.o)
+    0x08001590   0x08001590   0x000000e4   Code   RO         5243    .text               c_w.l(bigflt0.o)
+    0x08001674   0x08001674   0x00000012   Code   RO         5271    .text               c_w.l(exit.o)
     0x08001686   0x08001686   0x00000002   PAD
-    0x08001688   0x08001688   0x00000008   Code   RO         5291    .text               c_w.l(libspace.o)
-    0x08001690   0x08001690   0x00000080   Code   RO         5305    .text               c_w.l(strcmpv7m.o)
-    0x08001710   0x08001710   0x0000000c   Code   RO         5352    .text               c_w.l(sys_exit.o)
-    0x0800171c   0x0800171c   0x00000002   Code   RO         5371    .text               c_w.l(use_no_semi.o)
-    0x0800171e   0x0800171e   0x00000000   Code   RO         5373    .text               c_w.l(indicate_semi.o)
-    0x0800171e   0x0800171e   0x0000003e   Code   RO         5249    CL$$btod_d2e        c_w.l(btod.o)
-    0x0800175c   0x0800175c   0x00000046   Code   RO         5251    CL$$btod_d2e_denorm_low  c_w.l(btod.o)
-    0x080017a2   0x080017a2   0x00000060   Code   RO         5250    CL$$btod_d2e_norm_op1  c_w.l(btod.o)
-    0x08001802   0x08001802   0x00000338   Code   RO         5259    CL$$btod_div_common  c_w.l(btod.o)
-    0x08001b3a   0x08001b3a   0x000000dc   Code   RO         5256    CL$$btod_e2e        c_w.l(btod.o)
-    0x08001c16   0x08001c16   0x0000002a   Code   RO         5253    CL$$btod_ediv       c_w.l(btod.o)
-    0x08001c40   0x08001c40   0x0000002a   Code   RO         5252    CL$$btod_emul       c_w.l(btod.o)
-    0x08001c6a   0x08001c6a   0x00000244   Code   RO         5258    CL$$btod_mult_common  c_w.l(btod.o)
-    0x08001eae   0x08001eae   0x00000032   Code   RO         4984    i.BoardLed_Blink    board_led.o
-    0x08001ee0   0x08001ee0   0x00000010   Code   RO         4985    i.BoardLed_FlashInitFail_Forever  board_led.o
-    0x08001ef0   0x08001ef0   0x00000010   Code   RO         4988    i.BoardLed_Off      board_led.o
-    0x08001f00   0x08001f00   0x00000010   Code   RO         4989    i.BoardLed_On       board_led.o
-    0x08001f10   0x08001f10   0x00000024   Code   RO         4992    i.BoardLed_SetMode  board_led.o
+    0x08001688   0x08001688   0x00000008   Code   RO         5288    .text               c_w.l(libspace.o)
+    0x08001690   0x08001690   0x00000080   Code   RO         5302    .text               c_w.l(strcmpv7m.o)
+    0x08001710   0x08001710   0x0000000c   Code   RO         5349    .text               c_w.l(sys_exit.o)
+    0x0800171c   0x0800171c   0x00000002   Code   RO         5368    .text               c_w.l(use_no_semi.o)
+    0x0800171e   0x0800171e   0x00000000   Code   RO         5370    .text               c_w.l(indicate_semi.o)
+    0x0800171e   0x0800171e   0x0000003e   Code   RO         5246    CL$$btod_d2e        c_w.l(btod.o)
+    0x0800175c   0x0800175c   0x00000046   Code   RO         5248    CL$$btod_d2e_denorm_low  c_w.l(btod.o)
+    0x080017a2   0x080017a2   0x00000060   Code   RO         5247    CL$$btod_d2e_norm_op1  c_w.l(btod.o)
+    0x08001802   0x08001802   0x00000338   Code   RO         5256    CL$$btod_div_common  c_w.l(btod.o)
+    0x08001b3a   0x08001b3a   0x000000dc   Code   RO         5253    CL$$btod_e2e        c_w.l(btod.o)
+    0x08001c16   0x08001c16   0x0000002a   Code   RO         5250    CL$$btod_ediv       c_w.l(btod.o)
+    0x08001c40   0x08001c40   0x0000002a   Code   RO         5249    CL$$btod_emul       c_w.l(btod.o)
+    0x08001c6a   0x08001c6a   0x00000244   Code   RO         5255    CL$$btod_mult_common  c_w.l(btod.o)
+    0x08001eae   0x08001eae   0x00000032   Code   RO         4981    i.BoardLed_Blink    board_led.o
+    0x08001ee0   0x08001ee0   0x00000010   Code   RO         4982    i.BoardLed_FlashInitFail_Forever  board_led.o
+    0x08001ef0   0x08001ef0   0x00000010   Code   RO         4985    i.BoardLed_Off      board_led.o
+    0x08001f00   0x08001f00   0x00000010   Code   RO         4986    i.BoardLed_On       board_led.o
+    0x08001f10   0x08001f10   0x00000024   Code   RO         4989    i.BoardLed_SetMode  board_led.o
     0x08001f34   0x08001f34   0x00000002   Code   RO          362    i.BusFault_Handler  stm32g4xx_it.o
     0x08001f36   0x08001f36   0x00000002   PAD
     0x08001f38   0x08001f38   0x00000030   Code   RO          507    i.CRC_Handle_16     stm32g4xx_hal_crc.o
     0x08001f68   0x08001f68   0x00000068   Code   RO          508    i.CRC_Handle_8      stm32g4xx_hal_crc.o
     0x08001fd0   0x08001fd0   0x00000002   Code   RO          363    i.DebugMon_Handler  stm32g4xx_it.o
     0x08001fd2   0x08001fd2   0x00000004   Code   RO           13    i.Error_Handler     main.o
-    0x08001fd6   0x08001fd6   0x00000010   Code   RO         4895    i.ExtOtaStorage_EraseAbsSector  ext_ota_storage.o
-    0x08001fe6   0x08001fe6   0x00000036   Code   RO         4896    i.ExtOtaStorage_EraseSlot  ext_ota_storage.o
-    0x0800201c   0x0800201c   0x00000060   Code   RO         4897    i.ExtOtaStorage_Read  ext_ota_storage.o
-    0x0800207c   0x0800207c   0x00000046   Code   RO         4898    i.ExtOtaStorage_ReadAbs  ext_ota_storage.o
-    0x080020c2   0x080020c2   0x0000000c   Code   RO         4900    i.ExtOtaStorage_SlotValid  ext_ota_storage.o
-    0x080020ce   0x080020ce   0x00000068   Code   RO         4901    i.ExtOtaStorage_Write  ext_ota_storage.o
-    0x08002136   0x08002136   0x0000004e   Code   RO         4902    i.ExtOtaStorage_WriteAbs  ext_ota_storage.o
+    0x08001fd6   0x08001fd6   0x00000010   Code   RO         4892    i.ExtOtaStorage_EraseAbsSector  ext_ota_storage.o
+    0x08001fe6   0x08001fe6   0x00000036   Code   RO         4893    i.ExtOtaStorage_EraseSlot  ext_ota_storage.o
+    0x0800201c   0x0800201c   0x00000060   Code   RO         4894    i.ExtOtaStorage_Read  ext_ota_storage.o
+    0x0800207c   0x0800207c   0x00000046   Code   RO         4895    i.ExtOtaStorage_ReadAbs  ext_ota_storage.o
+    0x080020c2   0x080020c2   0x0000000c   Code   RO         4897    i.ExtOtaStorage_SlotValid  ext_ota_storage.o
+    0x080020ce   0x080020ce   0x00000068   Code   RO         4898    i.ExtOtaStorage_Write  ext_ota_storage.o
+    0x08002136   0x08002136   0x0000004e   Code   RO         4899    i.ExtOtaStorage_WriteAbs  ext_ota_storage.o
     0x08002184   0x08002184   0x0000005c   Code   RO         1214    i.FLASH_FlushCaches  stm32g4xx_hal_flash_ex.o
     0x080021e0   0x080021e0   0x00000038   Code   RO         1215    i.FLASH_MassErase   stm32g4xx_hal_flash_ex.o
     0x08002218   0x08002218   0x00000040   Code   RO         1219    i.FLASH_PageErase   stm32g4xx_hal_flash_ex.o
@@ -3230,7 +3230,7 @@ Memory Map of the image
     0x0800432e   0x0800432e   0x00000002   Code   RO          366    i.NMI_Handler       stm32g4xx_it.o
     0x08004330   0x08004330   0x00000002   Code   RO          367    i.PendSV_Handler    stm32g4xx_it.o
     0x08004332   0x08004332   0x00000048   Code   RO         2183    i.SPI_EndRxTxTransaction  stm32g4xx_hal_spi.o
-    0x0800437a   0x0800437a   0x00000024   Code   RO         4773    i.SPI_ReadWriteByte  w25qxx.o
+    0x0800437a   0x0800437a   0x00000024   Code   RO         4770    i.SPI_ReadWriteByte  w25qxx.o
     0x0800439e   0x0800439e   0x00000002   PAD
     0x080043a0   0x080043a0   0x000000e0   Code   RO         2188    i.SPI_WaitFifoStateUntilTimeout  stm32g4xx_hal_spi.o
     0x08004480   0x08004480   0x000000bc   Code   RO         2189    i.SPI_WaitFlagStateUntilTimeout  stm32g4xx_hal_spi.o
@@ -3247,112 +3247,112 @@ Memory Map of the image
     0x080048a8   0x080048a8   0x00000298   Code   RO         3691    i.UART_SetConfig    stm32g4xx_hal_uart.o
     0x08004b40   0x08004b40   0x00000094   Code   RO         3698    i.UART_WaitOnFlagUntilTimeout  stm32g4xx_hal_uart.o
     0x08004bd4   0x08004bd4   0x00000002   Code   RO          371    i.UsageFault_Handler  stm32g4xx_it.o
-    0x08004bd6   0x08004bd6   0x00000052   Code   RO         4775    i.W25QXX_Erase_Sector  w25qxx.o
-    0x08004c28   0x08004c28   0x0000002c   Code   RO         4776    i.W25QXX_Init       w25qxx.o
-    0x08004c54   0x08004c54   0x0000001c   Code   RO         4777    i.W25QXX_Init_Device  w25qxx.o
-    0x08004c70   0x08004c70   0x00000062   Code   RO         4779    i.W25QXX_Read       w25qxx.o
-    0x08004cd2   0x08004cd2   0x00000050   Code   RO         4780    i.W25QXX_ReadID     w25qxx.o
-    0x08004d22   0x08004d22   0x0000002e   Code   RO         4781    i.W25QXX_ReadSR     w25qxx.o
-    0x08004d50   0x08004d50   0x00000026   Code   RO         4782    i.W25QXX_Wait_Busy  w25qxx.o
+    0x08004bd6   0x08004bd6   0x00000052   Code   RO         4772    i.W25QXX_Erase_Sector  w25qxx.o
+    0x08004c28   0x08004c28   0x0000002c   Code   RO         4773    i.W25QXX_Init       w25qxx.o
+    0x08004c54   0x08004c54   0x0000001c   Code   RO         4774    i.W25QXX_Init_Device  w25qxx.o
+    0x08004c70   0x08004c70   0x00000062   Code   RO         4776    i.W25QXX_Read       w25qxx.o
+    0x08004cd2   0x08004cd2   0x00000050   Code   RO         4777    i.W25QXX_ReadID     w25qxx.o
+    0x08004d22   0x08004d22   0x0000002e   Code   RO         4778    i.W25QXX_ReadSR     w25qxx.o
+    0x08004d50   0x08004d50   0x00000026   Code   RO         4779    i.W25QXX_Wait_Busy  w25qxx.o
     0x08004d76   0x08004d76   0x00000002   PAD
-    0x08004d78   0x08004d78   0x000000a4   Code   RO         4784    i.W25QXX_Write      w25qxx.o
-    0x08004e1c   0x08004e1c   0x00000024   Code   RO         4786    i.W25QXX_Write_Enable  w25qxx.o
-    0x08004e40   0x08004e40   0x00000042   Code   RO         4787    i.W25QXX_Write_NoCheck  w25qxx.o
-    0x08004e82   0x08004e82   0x00000060   Code   RO         4788    i.W25QXX_Write_Page  w25qxx.o
-    0x08004ee2   0x08004ee2   0x00000030   Code   RO         5289    i.__ARM_fpclassify  m_wm.l(fpclassify.o)
+    0x08004d78   0x08004d78   0x000000a4   Code   RO         4781    i.W25QXX_Write      w25qxx.o
+    0x08004e1c   0x08004e1c   0x00000024   Code   RO         4783    i.W25QXX_Write_Enable  w25qxx.o
+    0x08004e40   0x08004e40   0x00000042   Code   RO         4784    i.W25QXX_Write_NoCheck  w25qxx.o
+    0x08004e82   0x08004e82   0x00000060   Code   RO         4785    i.W25QXX_Write_Page  w25qxx.o
+    0x08004ee2   0x08004ee2   0x00000030   Code   RO         5286    i.__ARM_fpclassify  m_wm.l(fpclassify.o)
     0x08004f12   0x08004f12   0x00000020   Code   RO         2007    i.__NVIC_SetPriority  stm32g4xx_hal_cortex.o
-    0x08004f32   0x08004f32   0x0000000e   Code   RO         5117    i._is_digit         c_w.l(__printf_wp.o)
-    0x08004f40   0x08004f40   0x0000001a   Code   RO         4903    i.addr_range_ok     ext_ota_storage.o
+    0x08004f32   0x08004f32   0x0000000e   Code   RO         5114    i._is_digit         c_w.l(__printf_wp.o)
+    0x08004f40   0x08004f40   0x0000001a   Code   RO         4900    i.addr_range_ok     ext_ota_storage.o
     0x08004f5a   0x08004f5a   0x00000002   PAD
     0x08004f5c   0x08004f5c   0x00000030   Code   RO         4206    i.boot_log          boot_log.o
-    0x08004f8c   0x08004f8c   0x00000100   Code   RO         4240    i.boot_meta_commit  boot_meta.o
-    0x0800508c   0x0800508c   0x00000048   Code   RO         4241    i.boot_meta_default  boot_meta.o
-    0x080050d4   0x080050d4   0x000001cc   Code   RO         4242    i.boot_meta_dump    boot_meta.o
-    0x080052a0   0x080052a0   0x0000011c   Code   RO         4243    i.boot_meta_load    boot_meta.o
-    0x080053bc   0x080053bc   0x0000000c   Code   RO         4477    i.boot_state_get    boot_state.o
-    0x080053c8   0x080053c8   0x000000d8   Code   RO         4478    i.boot_state_run    boot_state.o
-    0x080054a0   0x080054a0   0x0000000c   Code   RO         4479    i.boot_state_set    boot_state.o
-    0x080054ac   0x080054ac   0x0000006c   Code   RO         4480    i.boot_state_str    boot_state.o
-    0x08005518   0x08005518   0x00000060   Code   RO         4521    i.boot_telemetry_log_line  boot_telemetry.o
-    0x08005578   0x08005578   0x00000018   Code   RO         4537    i.cpu_boot_is_app_vector_valid  cpu_boot.o
-    0x08005590   0x08005590   0x00000084   Code   RO         4538    i.cpu_boot_jump_to_app  cpu_boot.o
-    0x08005614   0x08005614   0x00000054   Code   RO         4301    i.crc32_hw_buf      boot_service.o
-    0x08005668   0x08005668   0x000000c8   Code   RO         4672    i.download_paged_receive_after_magic_prefix  paged_download.o
-    0x08005730   0x08005730   0x00000084   Code   RO         4302    i.ext_ota_crc32_hw_stream  boot_service.o
-    0x080057b4   0x080057b4   0x0000001e   Code   RO         4904    i.ext_ota_slot_base  ext_ota_storage.o
-    0x080057d2   0x080057d2   0x00000002   PAD
-    0x080057d4   0x080057d4   0x000001e4   Code   RO         4303    i.ext_ota_spi_probe_layout  boot_service.o
-    0x080059b8   0x080059b8   0x00000068   Code   RO         4304    i.ext_persist_load  boot_service.o
-    0x08005a20   0x08005a20   0x00000044   Code   RO         4305    i.ext_persist_read_one  boot_service.o
-    0x08005a64   0x08005a64   0x00000074   Code   RO         4306    i.ext_persist_store  boot_service.o
-    0x08005ad8   0x08005ad8   0x0000007c   Code   RO         4613    i.fpt_erase_page    fpt.o
-    0x08005b54   0x08005b54   0x0000009c   Code   RO         4614    i.fpt_erase_range   fpt.o
-    0x08005bf0   0x08005bf0   0x000001a4   Code   RO         4615    i.fpt_program_region  fpt.o
-    0x08005d94   0x08005d94   0x00000030   Code   RO           16    i.main              main.o
-    0x08005dc4   0x08005dc4   0x00000090   Code   RO         4674    i.paged_crc32_hw_stream_spi  paged_download.o
-    0x08005e54   0x08005e54   0x0000002c   Code   RO         4675    i.paged_hdr_valid   paged_download.o
-    0x08005e80   0x08005e80   0x000001b0   Code   RO         4676    i.paged_log_ext_verify  paged_download.o
-    0x08006030   0x08006030   0x000009b4   Code   RO         4677    i.paged_run_programming_session  paged_download.o
-    0x080069e4   0x080069e4   0x00000018   Code   RO         4678    i.paged_tx_u8       paged_download.o
-    0x080069fc   0x080069fc   0x000000fc   Code   RO         4307    i.service_download_err_cstr  boot_service.o
-    0x08006af8   0x08006af8   0x000002a0   Code   RO         4309    i.service_ext_ota_integrity_scan_and_rebuild_meta  boot_service.o
-    0x08006d98   0x08006d98   0x00000188   Code   RO         4310    i.service_ext_ota_log_slot_inventory  boot_service.o
-    0x08006f20   0x08006f20   0x000004a8   Code   RO         4311    i.service_ext_ota_try_install_from_spi  boot_service.o
-    0x080073c8   0x080073c8   0x00000160   Code   RO         4312    i.service_goal4_try_rollback_from_spi_history  boot_service.o
-    0x08007528   0x08007528   0x000004f8   Code   RO         4313    i.service_handle_reset_boot_decision  boot_service.o
-    0x08007a20   0x08007a20   0x000001c8   Code   RO         4315    i.service_log_boot_banner  boot_service.o
-    0x08007be8   0x08007be8   0x0000003c   Code   RO         4316    i.service_ota_commit_after_install  boot_service.o
-    0x08007c24   0x08007c24   0x0000009c   Code   RO         4317    i.service_receive_ota_auto  boot_service.o
-    0x08007cc0   0x08007cc0   0x00000034   Code   RO         4323    i.service_system_reset_after_ota  boot_service.o
-    0x08007cf4   0x08007cf4   0x0000002c   Code   RO         5272    locale$$code        c_w.l(lc_numeric_c.o)
-    0x08007d20   0x08007d20   0x0000002c   Code   RO         5299    locale$$code        c_w.l(lc_ctype_c.o)
-    0x08007d4c   0x08007d4c   0x0000000a   Code   RO         5367    x$fpl$fpinit        fz_wm.l(fpinit.o)
-    0x08007d56   0x08007d56   0x00000004   Code   RO         5195    x$fpl$printf1       fz_wm.l(printf1.o)
-    0x08007d5a   0x08007d5a   0x00000004   Code   RO         5197    x$fpl$printf2       fz_wm.l(printf2.o)
-    0x08007d5e   0x08007d5e   0x00000000   Code   RO         5288    x$fpl$usenofp       fz_wm.l(usenofp.o)
-    0x08007d5e   0x08007d5e   0x00000018   Data   RO         3699    .constdata          stm32g4xx_hal_uart.o
-    0x08007d76   0x08007d76   0x00000010   Data   RO         4065    .constdata          stm32g4xx_hal_uart_ex.o
-    0x08007d86   0x08007d86   0x00000010   Data   RO         4170    .constdata          system_stm32g4xx.o
-    0x08007d96   0x08007d96   0x00000008   Data   RO         4171    .constdata          system_stm32g4xx.o
-    0x08007d9e   0x08007d9e   0x00000002   PAD
-    0x08007da0   0x08007da0   0x0000000c   Data   RO         4325    .constdata          boot_service.o
-    0x08007dac   0x08007dac   0x00000028   Data   RO         5105    .constdata          c_w.l(_printf_hex_int_ll_ptr.o)
-    0x08007dd4   0x08007dd4   0x00000011   Data   RO         5125    .constdata          c_w.l(__printf_flags_ss_wp.o)
-    0x08007de5   0x08007de5   0x00000003   PAD
-    0x08007de8   0x08007de8   0x00000008   Data   RO         5162    .constdata          c_w.l(_printf_wctomb.o)
-    0x08007df0   0x08007df0   0x00000026   Data   RO         5225    .constdata          c_w.l(_printf_fp_hex.o)
-    0x08007e16   0x08007e16   0x00000002   PAD
-    0x08007e18   0x08007e18   0x00000094   Data   RO         5247    .constdata          c_w.l(bigflt0.o)
-    0x08007eac   0x08007eac   0x0000004d   Data   RO         4244    .conststring        boot_meta.o
-    0x08007ef9   0x08007ef9   0x00000003   PAD
-    0x08007efc   0x08007efc   0x0000056d   Data   RO         4326    .conststring        boot_service.o
-    0x08008469   0x08008469   0x00000003   PAD
-    0x0800846c   0x0800846c   0x0000005e   Data   RO         4522    .conststring        boot_telemetry.o
-    0x080084ca   0x080084ca   0x00000002   PAD
-    0x080084cc   0x080084cc   0x000002dc   Data   RO         4679    .conststring        paged_download.o
-    0x080087a8   0x080087a8   0x00000020   Data   RO         5423    Region$$Table       anon$$obj.o
-    0x080087c8   0x080087c8   0x0000001c   Data   RO         5271    locale$$data        c_w.l(lc_numeric_c.o)
-    0x080087e4   0x080087e4   0x00000110   Data   RO         5298    locale$$data        c_w.l(lc_ctype_c.o)
+    0x08004f8c   0x08004f8c   0x0000012c   Code   RO         4240    i.boot_meta_commit  boot_meta.o
+    0x080050b8   0x080050b8   0x00000048   Code   RO         4241    i.boot_meta_default  boot_meta.o
+    0x08005100   0x08005100   0x000001cc   Code   RO         4242    i.boot_meta_dump    boot_meta.o
+    0x080052cc   0x080052cc   0x0000011c   Code   RO         4243    i.boot_meta_load    boot_meta.o
+    0x080053e8   0x080053e8   0x0000000c   Code   RO         4477    i.boot_state_get    boot_state.o
+    0x080053f4   0x080053f4   0x000000d8   Code   RO         4478    i.boot_state_run    boot_state.o
+    0x080054cc   0x080054cc   0x0000000c   Code   RO         4479    i.boot_state_set    boot_state.o
+    0x080054d8   0x080054d8   0x0000006c   Code   RO         4480    i.boot_state_str    boot_state.o
+    0x08005544   0x08005544   0x00000060   Code   RO         4521    i.boot_telemetry_log_line  boot_telemetry.o
+    0x080055a4   0x080055a4   0x00000018   Code   RO         4537    i.cpu_boot_is_app_vector_valid  cpu_boot.o
+    0x080055bc   0x080055bc   0x00000084   Code   RO         4538    i.cpu_boot_jump_to_app  cpu_boot.o
+    0x08005640   0x08005640   0x00000054   Code   RO         4301    i.crc32_hw_buf      boot_service.o
+    0x08005694   0x08005694   0x000000c8   Code   RO         4669    i.download_paged_receive_after_magic_prefix  paged_download.o
+    0x0800575c   0x0800575c   0x00000084   Code   RO         4302    i.ext_ota_crc32_hw_stream  boot_service.o
+    0x080057e0   0x080057e0   0x0000001e   Code   RO         4901    i.ext_ota_slot_base  ext_ota_storage.o
+    0x080057fe   0x080057fe   0x00000002   PAD
+    0x08005800   0x08005800   0x000001e4   Code   RO         4303    i.ext_ota_spi_probe_layout  boot_service.o
+    0x080059e4   0x080059e4   0x00000068   Code   RO         4304    i.ext_persist_load  boot_service.o
+    0x08005a4c   0x08005a4c   0x00000044   Code   RO         4305    i.ext_persist_read_one  boot_service.o
+    0x08005a90   0x08005a90   0x00000074   Code   RO         4306    i.ext_persist_store  boot_service.o
+    0x08005b04   0x08005b04   0x00000094   Code   RO         4610    i.fpt_erase_page    fpt.o
+    0x08005b98   0x08005b98   0x000000b4   Code   RO         4611    i.fpt_erase_range   fpt.o
+    0x08005c4c   0x08005c4c   0x000001a4   Code   RO         4612    i.fpt_program_region  fpt.o
+    0x08005df0   0x08005df0   0x00000030   Code   RO           16    i.main              main.o
+    0x08005e20   0x08005e20   0x00000090   Code   RO         4671    i.paged_crc32_hw_stream_spi  paged_download.o
+    0x08005eb0   0x08005eb0   0x0000002c   Code   RO         4672    i.paged_hdr_valid   paged_download.o
+    0x08005edc   0x08005edc   0x000001b0   Code   RO         4673    i.paged_log_ext_verify  paged_download.o
+    0x0800608c   0x0800608c   0x000009d0   Code   RO         4674    i.paged_run_programming_session  paged_download.o
+    0x08006a5c   0x08006a5c   0x00000018   Code   RO         4675    i.paged_tx_u8       paged_download.o
+    0x08006a74   0x08006a74   0x000000fc   Code   RO         4307    i.service_download_err_cstr  boot_service.o
+    0x08006b70   0x08006b70   0x0000028c   Code   RO         4309    i.service_ext_ota_integrity_scan_and_rebuild_meta  boot_service.o
+    0x08006dfc   0x08006dfc   0x00000188   Code   RO         4310    i.service_ext_ota_log_slot_inventory  boot_service.o
+    0x08006f84   0x08006f84   0x00000578   Code   RO         4311    i.service_ext_ota_try_install_from_spi  boot_service.o
+    0x080074fc   0x080074fc   0x00000160   Code   RO         4312    i.service_goal4_try_rollback_from_spi_history  boot_service.o
+    0x0800765c   0x0800765c   0x00000628   Code   RO         4313    i.service_handle_reset_boot_decision  boot_service.o
+    0x08007c84   0x08007c84   0x000001c8   Code   RO         4315    i.service_log_boot_banner  boot_service.o
+    0x08007e4c   0x08007e4c   0x0000003c   Code   RO         4316    i.service_ota_commit_after_install  boot_service.o
+    0x08007e88   0x08007e88   0x0000009c   Code   RO         4317    i.service_receive_ota_auto  boot_service.o
+    0x08007f24   0x08007f24   0x00000034   Code   RO         4323    i.service_system_reset_after_ota  boot_service.o
+    0x08007f58   0x08007f58   0x0000002c   Code   RO         5269    locale$$code        c_w.l(lc_numeric_c.o)
+    0x08007f84   0x08007f84   0x0000002c   Code   RO         5296    locale$$code        c_w.l(lc_ctype_c.o)
+    0x08007fb0   0x08007fb0   0x0000000a   Code   RO         5364    x$fpl$fpinit        fz_wm.l(fpinit.o)
+    0x08007fba   0x08007fba   0x00000004   Code   RO         5192    x$fpl$printf1       fz_wm.l(printf1.o)
+    0x08007fbe   0x08007fbe   0x00000004   Code   RO         5194    x$fpl$printf2       fz_wm.l(printf2.o)
+    0x08007fc2   0x08007fc2   0x00000000   Code   RO         5285    x$fpl$usenofp       fz_wm.l(usenofp.o)
+    0x08007fc2   0x08007fc2   0x00000018   Data   RO         3699    .constdata          stm32g4xx_hal_uart.o
+    0x08007fda   0x08007fda   0x00000010   Data   RO         4065    .constdata          stm32g4xx_hal_uart_ex.o
+    0x08007fea   0x08007fea   0x00000010   Data   RO         4170    .constdata          system_stm32g4xx.o
+    0x08007ffa   0x08007ffa   0x00000008   Data   RO         4171    .constdata          system_stm32g4xx.o
+    0x08008002   0x08008002   0x00000002   PAD
+    0x08008004   0x08008004   0x0000000c   Data   RO         4325    .constdata          boot_service.o
+    0x08008010   0x08008010   0x00000028   Data   RO         5102    .constdata          c_w.l(_printf_hex_int_ll_ptr.o)
+    0x08008038   0x08008038   0x00000011   Data   RO         5122    .constdata          c_w.l(__printf_flags_ss_wp.o)
+    0x08008049   0x08008049   0x00000003   PAD
+    0x0800804c   0x0800804c   0x00000008   Data   RO         5159    .constdata          c_w.l(_printf_wctomb.o)
+    0x08008054   0x08008054   0x00000026   Data   RO         5222    .constdata          c_w.l(_printf_fp_hex.o)
+    0x0800807a   0x0800807a   0x00000002   PAD
+    0x0800807c   0x0800807c   0x00000094   Data   RO         5244    .constdata          c_w.l(bigflt0.o)
+    0x08008110   0x08008110   0x0000004d   Data   RO         4244    .conststring        boot_meta.o
+    0x0800815d   0x0800815d   0x00000003   PAD
+    0x08008160   0x08008160   0x0000056d   Data   RO         4326    .conststring        boot_service.o
+    0x080086cd   0x080086cd   0x00000003   PAD
+    0x080086d0   0x080086d0   0x0000005e   Data   RO         4522    .conststring        boot_telemetry.o
+    0x0800872e   0x0800872e   0x00000002   PAD
+    0x08008730   0x08008730   0x000002dc   Data   RO         4676    .conststring        paged_download.o
+    0x08008a0c   0x08008a0c   0x00000020   Data   RO         5420    Region$$Table       anon$$obj.o
+    0x08008a2c   0x08008a2c   0x0000001c   Data   RO         5268    locale$$data        c_w.l(lc_numeric_c.o)
+    0x08008a48   0x08008a48   0x00000110   Data   RO         5295    locale$$data        c_w.l(lc_ctype_c.o)
 
 
-    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x080088f4, Size: 0x00001c10, Max: 0x00020000, ABSOLUTE)
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08008b58, Size: 0x00001c10, Max: 0x00020000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x20000000   0x080088f4   0x0000000c   Data   RW          651    .data               stm32g4xx_hal.o
-    0x2000000c   0x08008900   0x00000020   Data   RW         1119    .data               stm32g4xx_hal_flash.o
-    0x2000002c   0x08008920   0x00000004   Data   RW         4172    .data               system_stm32g4xx.o
-    0x20000030   0x08008924   0x00000001   Data   RW         4481    .data               boot_state.o
-    0x20000031   0x08008925   0x00000003   PAD
-    0x20000034   0x08008928   0x00000008   Data   RW         4996    .data               board_led.o
+    0x20000000   0x08008b58   0x0000000c   Data   RW          651    .data               stm32g4xx_hal.o
+    0x2000000c   0x08008b64   0x00000020   Data   RW         1119    .data               stm32g4xx_hal_flash.o
+    0x2000002c   0x08008b84   0x00000004   Data   RW         4172    .data               system_stm32g4xx.o
+    0x20000030   0x08008b88   0x00000001   Data   RW         4481    .data               boot_state.o
+    0x20000031   0x08008b89   0x00000003   PAD
+    0x20000034   0x08008b8c   0x00000008   Data   RW         4993    .data               board_led.o
     0x2000003c        -       0x00000200   Zero   RW           17    .bss                main.o
     0x2000023c        -       0x00000024   Zero   RW          239    .bss                crc.o
     0x20000260        -       0x00000064   Zero   RW          281    .bss                spi.o
     0x200002c4        -       0x00000094   Zero   RW          323    .bss                usart.o
     0x20000358        -       0x0000004c   Zero   RW          471    .bss                stm32g4xx_hal_timebase_tim.o
     0x200003a4        -       0x00000200   Zero   RW         4324    .bss                boot_service.o
-    0x200005a4        -       0x0000100c   Zero   RW         4790    .bss                w25qxx.o
-    0x200015b0        -       0x00000060   Zero   RW         5292    .bss                c_w.l(libspace.o)
+    0x200005a4        -       0x0000100c   Zero   RW         4787    .bss                w25qxx.o
+    0x200015b0        -       0x00000060   Zero   RW         5289    .bss                c_w.l(libspace.o)
     0x20001610        -       0x00000200   Zero   RW            2    HEAP                startup_stm32g474xx.o
     0x20001810        -       0x00000400   Zero   RW            1    STACK               startup_stm32g474xx.o
 
@@ -3366,17 +3366,17 @@ Image component sizes
 
        134         18          0          8          0       4208   board_led.o
         48          6          0          0          0       1215   boot_log.o
-      1072        582         77          0          0       4685   boot_meta.o
-      5844       3208       1401          0        512      19955   boot_service.o
+      1116        614         77          0          0       5097   boot_meta.o
+      6336       3692       1401          0        512      19755   boot_service.o
        348        194          0          1          0       3352   boot_state.o
         96         20         94          0          0        614   boot_telemetry.o
        156         40          0          0          0       7310   cpu_boot.o
         92         18          0          0         36       1551   crc.o
        486          0          0          0          0       8667   ext_ota_storage.o
-       700        302          0          0          0       3388   fpt.o
+       748        320          0          0          0       3692   fpt.o
        160          8          0          0          0        983   gpio.o
        172         12          0          0        512     904434   main.o
-      3328       1762        732          0          0       8932   paged_download.o
+      3356       1800        732          0          0       8844   paged_download.o
        176         16          0          0        100       1713   spi.o
         64         26        472          0       1536        848   startup_stm32g474xx.o
         94         14          0         12          0       3662   stm32g4xx_hal.o
@@ -3402,7 +3402,7 @@ Image component sizes
        814         14          0          0       4108      10026   w25qxx.o
 
     ----------------------------------------------------------------------
-     24136       6760       2882         60       7028    1128011   Object Totals
+     24748       7332       2882         60       7028    1128439   Object Totals
          0          0         32          0          0          0   (incl. Generated)
         20          0         10          3          0          0   (incl. Padding)
 
@@ -3518,15 +3518,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-     31622       7032       3438         60       7124    1115087   Grand Totals
-     31622       7032       3438         60       7124    1115087   ELF Image Totals
-     31622       7032       3438         60          0          0   ROM Totals
+     32234       7604       3438         60       7124    1115515   Grand Totals
+     32234       7604       3438         60       7124    1115515   ELF Image Totals
+     32234       7604       3438         60          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)                35060 (  34.24kB)
+    Total RO  Size (Code + RO Data)                35672 (  34.84kB)
     Total RW  Size (RW Data + ZI Data)              7184 (   7.02kB)
-    Total ROM Size (Code + RO Data + RW Data)      35120 (  34.30kB)
+    Total ROM Size (Code + RO Data + RW Data)      35732 (  34.89kB)
 
 ==============================================================================
 

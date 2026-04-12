@@ -157,24 +157,12 @@ static download_result_t paged_run_programming_session(const ota_paged_hdr_t *hd
 {
     boot_meta_t bm_pick;
     (void)boot_meta_load(&bm_pick);
-    uint8_t ext_slot = 0U;
-    bool picked = false;
 
-    /* Prefer empty/invalid slots (len=0) first. */
-    for (uint8_t s = 0U; s < (uint8_t)EXT_OTA_SLOT_COUNT && s < 3U; s++) {
-        if (bm_pick.ext_slot_image_len[s] == 0U) {
-            ext_slot = s;
-            picked = true;
-            break;
-        }
-    }
-
-    /* Otherwise, overwrite "oldest" pointer (round-robin cursor). */
-    if (!picked) {
-        ext_slot = bm_pick.ext_ota_staging_cursor;
-        if (ext_slot >= EXT_OTA_SLOT_COUNT) {
-            ext_slot = 0U;
-        }
+    /* Scheme A: next paged UART write targets ext_ota_staging_cursor only (round-robin).
+     * Cursor advances on successful session (see meta commit below). */
+    uint8_t ext_slot = bm_pick.ext_ota_staging_cursor;
+    if (ext_slot >= EXT_OTA_SLOT_COUNT) {
+        ext_slot = 0U;
     }
 
     uint32_t abs0 = ext_ota_slot_base(ext_slot);
@@ -374,7 +362,10 @@ static download_result_t paged_run_programming_session(const ota_paged_hdr_t *hd
         bm.ext_staged_slot = ext_slot;
         bm.ext_slot_image_len[ext_slot] = hdr->bin_len;
         bm.ext_ota_staging_cursor = (uint8_t)(((uint32_t)ext_slot + 1U) % (uint32_t)EXT_OTA_SLOT_COUNT);
-        boot_meta_commit(&bm);
+        if (!boot_meta_commit(&bm)) {
+            boot_log("[ext_ota] meta: PENDING commit FAIL\r\n");
+            return DOWNLOAD_ERR_OTA_FLASH_FAILED;
+        }
         boot_log("[ext_ota] meta: PENDING install next boot (len=%lu SPI slot %u); next_paged_slot=%u\r\n",
                  (unsigned long)hdr->bin_len, (unsigned)ext_slot, (unsigned)bm.ext_ota_staging_cursor);
     }

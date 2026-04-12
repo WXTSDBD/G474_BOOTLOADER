@@ -73,7 +73,8 @@ void boot_meta_dump(const boot_meta_t *m, bool valid_from_flash);
 
 /**
  * Erase metadata page and program @a in (256 bytes). Uses HAL program (not fpt_program_region).
+ * @return false if erase or program failed.
  */
-void boot_meta_commit(const boot_meta_t *in);
+bool boot_meta_commit(const boot_meta_t *in);
 
 #endif /* BOOT_META_H */
