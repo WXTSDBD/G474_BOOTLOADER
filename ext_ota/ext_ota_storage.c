@@ -3,7 +3,8 @@
  */
 #include "ext_ota_storage.h"
 #include "ext_ota_layout.h"
-#include "boot_log.h"
+#include "uart_log.h"
+#include "w25qxx.h"
 
 #include <string.h>
 
@@ -41,7 +42,9 @@ bool ExtOtaStorage_EraseSlot(W25QXX_Handle *hf, uint8_t slot_idx)
     uint32_t n_sectors = EXT_OTA_SLOT_SIZE / W25_SECTOR_SIZE; // 槽占用的扇区数
     uint32_t sec_first = base / W25_SECTOR_SIZE; // 槽内第一扇区全局扇区号
     for (uint32_t i = 0U; i < n_sectors; i++) {
-        W25QXX_Erase_Sector(hf, sec_first + i);
+        if (W25QXX_Erase_Sector(hf, sec_first + i) != W25QXX_OK) {
+            return false;
+        }
     }
     return true;
 }
@@ -66,7 +69,9 @@ bool ExtOtaStorage_Write(W25QXX_Handle *hf, uint8_t slot_idx, uint32_t offset, c
     while (left > 0U) {
         uint16_t n = (left > WRITE_CHUNK) ? (uint16_t)WRITE_CHUNK : (uint16_t)left;
         memcpy(chunk, data + pos, n);
-        W25QXX_Write(hf, chunk, addr + pos, n);
+        if (W25QXX_Write(hf, chunk, addr + pos, n) != W25QXX_OK) {
+            return false;
+        }
         pos += n;
         left -= n;
     }
@@ -104,8 +109,7 @@ bool ExtOtaStorage_EraseAbsSector(W25QXX_Handle *hf, uint32_t abs_addr)
     }
     uint32_t sec = abs_addr / W25_SECTOR_SIZE;
 
-    W25QXX_Erase_Sector(hf, sec);
-    return true;
+    return (W25QXX_Erase_Sector(hf, sec) == W25QXX_OK);
 }
 
 /* 按绝对地址写入（不经过槽索引，用于 persist 扇区等）。 */
@@ -120,7 +124,9 @@ bool ExtOtaStorage_WriteAbs(W25QXX_Handle *hf, uint32_t abs_addr, const uint8_t 
     while (left > 0U) {
         uint16_t n = (left > WRITE_CHUNK) ? (uint16_t)WRITE_CHUNK : (uint16_t)left;
         memcpy(chunk, data + pos, n);
-        W25QXX_Write(hf, chunk, abs_addr + pos, n);
+        if (W25QXX_Write(hf, chunk, abs_addr + pos, n) != W25QXX_OK) {
+            return false;
+        }
         pos += n;
         left -= n;
     }
@@ -190,7 +196,11 @@ bool ExtOtaStorage_SelfTest(W25QXX_Handle *hf)
             boot_log("[ext_ota] sweep ... sec=%lu abs=0x%08lX\r\n", (unsigned long)si, (unsigned long)abs_addr);
         }
 
-        W25QXX_Erase_Sector(hf, abs_sec);
+        if (W25QXX_Erase_Sector(hf, abs_sec) != W25QXX_OK) {
+            boot_log("[ext_ota] FAIL erase_sector sec=%lu abs=0x%08lX\r\n", (unsigned long)si,
+                     (unsigned long)abs_addr);
+            return false;
+        }
 
         W25QXX_Read(hf, sample, abs_addr, (uint16_t)DIAG_N);
         for (uint32_t j = 0U; j < DIAG_N; j++) {

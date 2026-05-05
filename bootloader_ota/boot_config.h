@@ -42,4 +42,9 @@
 #define BOOT_PAGED_CHUNK_TIMEOUT_MS (30000U)
 #endif
 
+/* 1 = 详细 UART 日志（调试用）；0 = 默认精简（成功路径少打、错误仍全量） */
+#ifndef BOOT_LOG_VERBOSE
+#define BOOT_LOG_VERBOSE (0U)
+#endif
+
 #endif /* BOOT_CONFIG_H */

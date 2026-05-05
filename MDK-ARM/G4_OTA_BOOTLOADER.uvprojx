@@ -311,7 +311,7 @@
           </ArmAdsMisc>
           <Cads>
             <interw>1</interw>
-            <Optim>4</Optim>
+            <Optim>0</Optim>
             <oTime>0</oTime>
             <SplitLS>0</SplitLS>
             <OneElfS>1</OneElfS>
@@ -336,7 +336,7 @@
               <MiscControls></MiscControls>
               <Define>USE_HAL_DRIVER,STM32G474xx</Define>
               <Undefine></Undefine>
-              <IncludePath>../Core/Inc;../Drivers/STM32G4xx_HAL_Driver/Inc;../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32G4xx/Include;../Drivers/CMSIS/Include;../bootloader_ota;../flash;../board_led;../ext_ota;..\product_config</IncludePath>
+              <IncludePath>../Core/Inc;../Drivers/STM32G4xx_HAL_Driver/Inc;../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32G4xx/Include;../Drivers/CMSIS/Include;../bootloader_ota;../flash;../board_led;../ext_ota;..\product_config;..\uart_log</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -756,11 +756,6 @@
           <GroupName>bootloader_ota</GroupName>
           <Files>
             <File>
-              <FileName>boot_log.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\bootloader_ota\boot_log.c</FilePath>
-            </File>
-            <File>
               <FileName>boot_meta.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\bootloader_ota\boot_meta.c</FilePath>
@@ -804,6 +799,16 @@
               <FileName>paged_download.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\bootloader_ota\paged_download.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>uart_log</GroupName>
+          <Files>
+            <File>
+              <FileName>uart_log.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\uart_log\uart_log.c</FilePath>
             </File>
           </Files>
         </Group>

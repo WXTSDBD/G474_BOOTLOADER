@@ -1,5 +1,8 @@
 g4_ota_bootloader\boot_log.o: ..\bootloader_ota\boot_log.c
 g4_ota_bootloader\boot_log.o: ..\bootloader_ota\boot_log.h
+g4_ota_bootloader\boot_log.o: ..\bootloader_ota\boot_config.h
+g4_ota_bootloader\boot_log.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdint.h
+g4_ota_bootloader\boot_log.o: ..\bootloader_ota\boot_layout.h
 g4_ota_bootloader\boot_log.o: ../Core/Inc/usart.h
 g4_ota_bootloader\boot_log.o: ../Core/Inc/main.h
 g4_ota_bootloader\boot_log.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h
@@ -9,7 +12,6 @@ g4_ota_bootloader\boot_log.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_
 g4_ota_bootloader\boot_log.o: ../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g4xx.h
 g4_ota_bootloader\boot_log.o: ../Drivers/CMSIS/Device/ST/STM32G4xx/Include/stm32g474xx.h
 g4_ota_bootloader\boot_log.o: ../Drivers/CMSIS/Include/core_cm4.h
-g4_ota_bootloader\boot_log.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdint.h
 g4_ota_bootloader\boot_log.o: ../Drivers/CMSIS/Include/cmsis_version.h
 g4_ota_bootloader\boot_log.o: ../Drivers/CMSIS/Include/cmsis_compiler.h
 g4_ota_bootloader\boot_log.o: ../Drivers/CMSIS/Include/cmsis_armcc.h

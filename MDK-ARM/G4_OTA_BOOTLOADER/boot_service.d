@@ -42,7 +42,8 @@ g4_ota_bootloader\boot_service.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_
 g4_ota_bootloader\boot_service.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h
 g4_ota_bootloader\boot_service.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h
 g4_ota_bootloader\boot_service.o: ..\bootloader_ota\boot_config.h
-g4_ota_bootloader\boot_service.o: ..\bootloader_ota\boot_log.h
+g4_ota_bootloader\boot_service.o: ..\uart_log\uart_log.h
+g4_ota_bootloader\boot_service.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdarg.h
 g4_ota_bootloader\boot_service.o: ..\product_config\product_config.h
 g4_ota_bootloader\boot_service.o: ..\bootloader_ota\boot_state.h
 g4_ota_bootloader\boot_service.o: ..\bootloader_ota\cpu_boot.h
@@ -57,4 +58,3 @@ g4_ota_bootloader\boot_service.o: ..\bootloader_ota\ota_image.h
 g4_ota_bootloader\boot_service.o: ..\bootloader_ota\paged_download.h
 g4_ota_bootloader\boot_service.o: ../Core/Inc/usart.h
 g4_ota_bootloader\boot_service.o: D:\keil5\ARM\ARMCC\Bin\..\include\string.h
-g4_ota_bootloader\boot_service.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdarg.h

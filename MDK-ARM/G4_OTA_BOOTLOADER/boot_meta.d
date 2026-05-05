@@ -4,9 +4,8 @@ g4_ota_bootloader\boot_meta.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdint.h
 g4_ota_bootloader\boot_meta.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdbool.h
 g4_ota_bootloader\boot_meta.o: ..\bootloader_ota\boot_layout.h
 g4_ota_bootloader\boot_meta.o: ..\bootloader_ota\boot_config.h
-g4_ota_bootloader\boot_meta.o: ..\bootloader_ota\boot_log.h
-g4_ota_bootloader\boot_meta.o: ../ext_ota/ext_ota_layout.h
-g4_ota_bootloader\boot_meta.o: ..\bootloader_ota\fpt.h
+g4_ota_bootloader\boot_meta.o: ..\uart_log\uart_log.h
+g4_ota_bootloader\boot_meta.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdarg.h
 g4_ota_bootloader\boot_meta.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h
 g4_ota_bootloader\boot_meta.o: ../Core/Inc/stm32g4xx_hal_conf.h
 g4_ota_bootloader\boot_meta.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h
@@ -42,4 +41,6 @@ g4_ota_bootloader\boot_meta.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal
 g4_ota_bootloader\boot_meta.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim_ex.h
 g4_ota_bootloader\boot_meta.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h
 g4_ota_bootloader\boot_meta.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h
+g4_ota_bootloader\boot_meta.o: ../ext_ota/ext_ota_layout.h
+g4_ota_bootloader\boot_meta.o: ..\bootloader_ota\fpt.h
 g4_ota_bootloader\boot_meta.o: D:\keil5\ARM\ARMCC\Bin\..\include\string.h

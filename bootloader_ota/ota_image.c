@@ -3,7 +3,7 @@
  */
 #include "ota_image.h"
 #include "boot_meta.h"
-#include "boot_log.h"
+#include "uart_log.h"
 #include <stdio.h>
 
 /* 软件 CRC32（与片上 CRC 外设配置一致：poly 0x04C11DB7，初值 0xFFFFFFFF，无反转），用于解析阶段校验。 */

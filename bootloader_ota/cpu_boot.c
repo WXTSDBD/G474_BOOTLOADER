@@ -2,7 +2,7 @@
  * cpu_boot.c — 向量检查与跳转应用。
  */
 #include "cpu_boot.h"
-#include "boot_log.h"
+#include "uart_log.h"
 
 #include "stm32g4xx_hal.h"
 #include "usart.h"
@@ -30,7 +30,7 @@ void cpu_boot_jump_to_app(uint32_t application_address)
     pFunction jump_to_app;
     uint32_t app_entry = *(__IO uint32_t *)(application_address + 4U); // Reset_Handler 地址
 
-    boot_log("app entry: 0x%lX\r\n", (unsigned long)app_entry);
+    LOGI("app entry: 0x%lX\r\n", (unsigned long)app_entry);
 
     __disable_irq();
     SCB->SHCSR &= ~(SCB_SHCSR_USGFAULTENA_Msk | SCB_SHCSR_BUSFAULTENA_Msk | SCB_SHCSR_MEMFAULTENA_Msk);

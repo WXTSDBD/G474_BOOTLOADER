@@ -41,5 +41,6 @@ g4_ota_bootloader\ext_ota_storage.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdbool.h
 g4_ota_bootloader\ext_ota_storage.o: ../Core/Inc/spi.h
 g4_ota_bootloader\ext_ota_storage.o: ../Core/Inc/main.h
 g4_ota_bootloader\ext_ota_storage.o: ..\ext_ota\ext_ota_layout.h
-g4_ota_bootloader\ext_ota_storage.o: ../bootloader_ota/boot_log.h
+g4_ota_bootloader\ext_ota_storage.o: ..\uart_log\uart_log.h
+g4_ota_bootloader\ext_ota_storage.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdarg.h
 g4_ota_bootloader\ext_ota_storage.o: D:\keil5\ARM\ARMCC\Bin\..\include\string.h

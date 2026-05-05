@@ -30,6 +30,7 @@
 #include "board_led.h"
 #include "ext_ota_storage.h"
 #include "flash_selftest.h"
+#include "uart_log.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -97,6 +98,7 @@ int main(void)
   MX_USART3_UART_Init();
   MX_CRC_Init();
   /* USER CODE BEGIN 2 */
+      uart_log_init(&huart3);
       if (W25QXX_Init_Device() != 0) {
         BoardLed_FlashInitFail_Forever();
     }

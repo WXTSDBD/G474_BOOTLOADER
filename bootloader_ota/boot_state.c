@@ -3,7 +3,7 @@
  */
 #include "boot_state.h"
 #include "boot_config.h"
-#include "boot_log.h"
+#include "uart_log.h"
 #include "boot_service.h"
 #include "boot_telemetry.h"
 
@@ -73,9 +73,9 @@ void boot_state_run(uint8_t *work_buf)
         if (dl != DOWNLOAD_OK) {
             boot_state_set(BOOT_STATE_ERROR);
 //            BoardLed_SetMode(BOARD_LED_MODE_ERROR);
-            boot_log("%s\r\n", service_download_err_cstr(dl));
+            LOGI("%s\r\n", service_download_err_cstr(dl));
             boot_telemetry_log_line();
-            boot_log("[ota] retry: waiting for 4-byte probe again\r\n");
+            LOGI("[ota] retry: waiting for 4-byte probe again\r\n");
             // {
             //     uint32_t e0 = HAL_GetTick();
             //     while ((HAL_GetTick() - e0) < 500U) {
@@ -93,7 +93,7 @@ void boot_state_run(uint8_t *work_buf)
         service_system_reset_after_ota();
 
         boot_state_set(BOOT_STATE_ERROR);
-        boot_log("[ota] reset after OTA did not occur (unexpected)\r\n");
+        LOGI("[ota] reset after OTA did not occur (unexpected)\r\n");
         boot_telemetry_log_line();
 //        boot_state_fatal_blink_forever();
     }

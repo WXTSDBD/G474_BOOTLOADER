@@ -3,7 +3,7 @@
  */
 #include "download.h"
 #include "boot_config.h"
-#include "boot_log.h"
+#include "uart_log.h"
 
 #include "stm32G4xx_hal.h"
 #include "usart.h"

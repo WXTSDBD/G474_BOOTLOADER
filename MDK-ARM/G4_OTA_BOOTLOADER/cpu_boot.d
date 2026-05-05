@@ -1,7 +1,8 @@
 g4_ota_bootloader\cpu_boot.o: ..\bootloader_ota\cpu_boot.c
 g4_ota_bootloader\cpu_boot.o: ..\bootloader_ota\cpu_boot.h
 g4_ota_bootloader\cpu_boot.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdint.h
-g4_ota_bootloader\cpu_boot.o: ..\bootloader_ota\boot_log.h
+g4_ota_bootloader\cpu_boot.o: ..\uart_log\uart_log.h
+g4_ota_bootloader\cpu_boot.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdarg.h
 g4_ota_bootloader\cpu_boot.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h
 g4_ota_bootloader\cpu_boot.o: ../Core/Inc/stm32g4xx_hal_conf.h
 g4_ota_bootloader\cpu_boot.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h

@@ -4,7 +4,7 @@
 #include "paged_download.h"
 #include "boot_config.h"
 #include "boot_layout.h"
-#include "boot_log.h"
+#include "uart_log.h"
 #include "boot_meta.h"
 #include "crc.h"
 #include "ext_ota_layout.h"
@@ -112,9 +112,13 @@ static bool paged_hdr_valid(const ota_paged_hdr_t *h)
     return true;
 }
 
-/* 打印外部槽内镜像头尾若干字节，便于确认已写入完整 .ota。 */
+/* 打印外部槽内镜像头尾若干字节（仅 BOOT_LOG_VERBOSE）。 */
 static void paged_log_ext_verify(uint8_t ext_slot, uint32_t bin_len)
 {
+#if !BOOT_LOG_VERBOSE
+    (void)ext_slot;
+    (void)bin_len;
+#else
     uint8_t head[8];
     uint8_t tail[8];
     char line[96];
@@ -158,6 +162,7 @@ static void paged_log_ext_verify(uint8_t ext_slot, uint32_t bin_len)
                        (unsigned)tail[4], (unsigned)tail[5], (unsigned)tail[6], (unsigned)tail[7]);
         boot_log("%s", line);
     }
+#endif
 }
 
 /* 在完整 paged 头已合法后：擦除目标 SPI 槽、ACK、逐页收 UART+CRC、写外部 Flash、END、可选整包 CRC，并提交 meta。 */
@@ -196,11 +201,13 @@ static download_result_t paged_run_programming_session(const ota_paged_hdr_t *hd
 
     uint32_t n_pages = (hdr->bin_len + (uint32_t)BOOT_OTA_PAGE_SIZE - 1U) / (uint32_t)BOOT_OTA_PAGE_SIZE;
 
-    boot_log("[paged->ext] hdr host_slot=%u (ignored) dest_ext=%u abs=0x%08lX bin_len=%lu pages=%lu\r\n",
-             (unsigned)hdr->slot, (unsigned)ext_slot, (unsigned long)abs0, (unsigned long)hdr->bin_len,
-             (unsigned long)n_pages);
-    boot_log("[paged->ext] erasing SPI NOR slot %u (%lu B)...\r\n", (unsigned)ext_slot,
-             (unsigned long)EXT_OTA_SLOT_SIZE);
+    boot_log("[paged] SPI slot %u erase %lu B, %lu pages\r\n", (unsigned)ext_slot,
+             (unsigned long)hdr->bin_len, (unsigned long)n_pages);
+    boot_log_v("[paged->ext] hdr host_slot=%u (ignored) dest_ext=%u abs=0x%08lX bin_len=%lu pages=%lu\r\n",
+               (unsigned)hdr->slot, (unsigned)ext_slot, (unsigned long)abs0, (unsigned long)hdr->bin_len,
+               (unsigned long)n_pages);
+    boot_log_v("[paged->ext] erasing SPI NOR slot %u (%lu B)...\r\n", (unsigned)ext_slot,
+               (unsigned long)EXT_OTA_SLOT_SIZE);
 
     if (!ExtOtaStorage_EraseSlot(&hflash, ext_slot)) {
         boot_log("[paged->ext] EraseSlot FAIL\r\n");
@@ -209,7 +216,7 @@ static download_result_t paged_run_programming_session(const ota_paged_hdr_t *hd
         return DOWNLOAD_ERR_OTA_FLASH_FAILED;
     }
 
-    boot_log("[paged->ext] programming to external flash (full .ota: OTA magic @ SPI+0)...\r\n");
+    boot_log_v("[paged->ext] programming to external flash (full .ota: OTA magic @ SPI+0)...\r\n");
 
     paged_tx_u8(OTA_PAGED_ACK);
 
@@ -242,9 +249,9 @@ static download_result_t paged_run_programming_session(const ota_paged_hdr_t *hd
                     first_bad_calc = crc_calc;
                 }
                 crc_retx++;
-                boot_log("[paged] CRC mismatch page %lu try %lu/10: wire=0x%08lX calc=0x%08lX -> NACK\r\n",
-                         (unsigned long)(i + 1U), (unsigned long)(attempt + 1U), (unsigned long)crc_wire,
-                         (unsigned long)crc_calc);
+                boot_log_v("[paged] CRC mismatch page %lu try %lu/10: wire=0x%08lX calc=0x%08lX -> NACK\r\n",
+                           (unsigned long)(i + 1U), (unsigned long)(attempt + 1U), (unsigned long)crc_wire,
+                           (unsigned long)crc_calc);
                 BOOT_ERR(0x02, 0x07, "frame crc mismatch page=%lu try=%lu wire=0x%08lX calc=0x%08lX\r\n",
                          (unsigned long)(i + 1U), (unsigned long)(attempt + 1U), (unsigned long)crc_wire,
                          (unsigned long)crc_calc);
@@ -310,11 +317,11 @@ static download_result_t paged_run_programming_session(const ota_paged_hdr_t *hd
         }
 
         paged_tx_u8(OTA_PAGED_ACK);
-        boot_log("[paged->ext] page %lu/%lu -> ext off=%lu (%lu B)\r\n", (unsigned long)(i + 1U),
-                 (unsigned long)n_pages, (unsigned long)offset, (unsigned long)chunk);
+        boot_log_v("[paged->ext] page %lu/%lu -> ext off=%lu (%lu B)\r\n", (unsigned long)(i + 1U),
+                     (unsigned long)n_pages, (unsigned long)offset, (unsigned long)chunk);
     }
 
-    boot_log("[paged->ext] program done; readback check\r\n");
+    boot_log_v("[paged->ext] program done; readback check\r\n");
     paged_log_ext_verify(ext_slot, hdr->bin_len);
 
     uint8_t endb = 0U;
@@ -349,16 +356,16 @@ static download_result_t paged_run_programming_session(const ota_paged_hdr_t *hd
             paged_tx_u8(OTA_PAGED_NACK);
             return DOWNLOAD_ERR_OTA_FLASH_FAILED;
         }
-        boot_log("[paged] ext_crc: OK 0x%08lX (payload %lu B)\r\n", (unsigned long)c, (unsigned long)len);
+        boot_log("[paged] ext_crc OK 0x%08lX (%lu B payload)\r\n", (unsigned long)c, (unsigned long)len);
     } else {
-        boot_log("[paged] ext_crc: skipped (OTA flag off)\r\n");
+        boot_log_v("[paged] ext_crc: skipped (OTA flag off)\r\n");
     }
 
     paged_tx_u8(OTA_PAGED_ACK);
-    boot_log("[paged] CRC summary (enforced): ok=%lu bad=%lu retx=%lu\r\n", (unsigned long)crc_ok,
-             (unsigned long)crc_bad, (unsigned long)crc_retx);
+    boot_log("[paged] wire pages ok=%lu bad=%lu retx=%lu\r\n", (unsigned long)crc_ok, (unsigned long)crc_bad,
+             (unsigned long)crc_retx);
     if (first_bad_page != 0U) {
-        boot_log("[paged] CRC first bad page %lu: wire=0x%08lX calc=0x%08lX\r\n", (unsigned long)first_bad_page,
+        boot_log("[paged] first bad page %lu wire=0x%08lX calc=0x%08lX\r\n", (unsigned long)first_bad_page,
                  (unsigned long)first_bad_wire, (unsigned long)first_bad_calc);
     }
     *slot_out = ext_slot;
@@ -375,11 +382,11 @@ static download_result_t paged_run_programming_session(const ota_paged_hdr_t *hd
             boot_log("[ext_ota] meta: PENDING commit FAIL\r\n");
             return DOWNLOAD_ERR_OTA_FLASH_FAILED;
         }
-        boot_log("[ext_ota] meta: PENDING install next boot (len=%lu SPI slot %u); next_paged_slot=%u\r\n",
-                 (unsigned long)hdr->bin_len, (unsigned)ext_slot, (unsigned)bm.ext_ota_staging_cursor);
+        boot_log("[ext_ota] pending SPI%u len=%lu next_slot=%u\r\n", (unsigned)ext_slot,
+                 (unsigned long)hdr->bin_len, (unsigned)bm.ext_ota_staging_cursor);
     }
 
-    boot_log("[paged->ext] END ok; staged on SPI slot %u (install from SPI on next boot)\r\n", (unsigned)ext_slot);
+    boot_log("[paged] END ok -> staged SPI%u\r\n", (unsigned)ext_slot);
     return DOWNLOAD_OK;
 }
 
@@ -425,7 +432,7 @@ download_result_t download_paged_receive_and_program(uint8_t *page_buf, uint8_t 
     ota_paged_hdr_t hdr;
     memset(&hdr, 0, sizeof(hdr));
 
-    boot_log("[paged] wait header (%u B)...\r\n", (unsigned)sizeof(hdr));
+    boot_log_v("[paged] wait header (%u B)...\r\n", (unsigned)sizeof(hdr));
 
     if (HAL_UART_Receive(&huart3, (uint8_t *)&hdr, (uint16_t)sizeof(hdr), (uint32_t)BOOT_PAGED_CHUNK_TIMEOUT_MS)
         != HAL_OK) {

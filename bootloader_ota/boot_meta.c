@@ -3,7 +3,7 @@
  */
 #include "boot_meta.h"
 #include "boot_config.h"
-#include "boot_log.h"
+#include "uart_log.h"
 #include "ext_ota_layout.h"
 #include "fpt.h"
 
@@ -101,6 +101,7 @@ void boot_meta_dump(const boot_meta_t *m, bool valid_from_flash)
         return;
     }
 
+#if BOOT_LOG_VERBOSE
     boot_log("meta: %s (phase3)\r\n", valid_from_flash ? "from flash" : "defaults + preserved update_flag if any");
     boot_log("  magic 0x%08lX ver %lu\r\n", (unsigned long)m->magic, (unsigned long)m->version);
     boot_log("  active_slot %u pending %u attempts %u health_ok %u upgrade_state 0x%08lX\r\n",
@@ -114,6 +115,14 @@ void boot_meta_dump(const boot_meta_t *m, bool valid_from_flash)
     boot_log("  ext_ota: last_install_slot=%u (0xFF=none)\r\n", (unsigned)m->last_install_slot);
     boot_log("  ota_target_slot %u (legacy; single internal slot A)\r\n", (unsigned)m->ota_target_slot);
     boot_log("  update_flag 0x%08lX @ meta+0xFC\r\n", (unsigned long)m->update_flag);
+#else
+    (void)valid_from_flash;
+    boot_log(
+        "meta: ustate=0x%08lX ext=%lu@%u next=%u att=%u health=%u uf=0x%08lX\r\n",
+        (unsigned long)m->upgrade_state, (unsigned long)m->ext_staged_len, (unsigned)m->ext_staged_slot,
+        (unsigned)m->ext_ota_staging_cursor, (unsigned)m->boot_attempts, (unsigned)m->health_ok,
+        (unsigned long)m->update_flag);
+#endif
 }
 
 /* 擦除元数据页并按 doubleword 写入整份 meta（掉电安全依赖单页原子擦写策略）。 */
@@ -153,6 +162,6 @@ bool boot_meta_commit(const boot_meta_t *in)
     }
 
     HAL_FLASH_Lock();
-    boot_log("meta commit ok (%u B)\r\n", (unsigned)sizeof(boot_meta_t));
+    boot_log_v("meta commit ok (%u B)\r\n", (unsigned)sizeof(boot_meta_t));
     return true;
 }
